@@ -73,7 +73,7 @@ const drNjoGalleryIndex: Record<string, DrNjoGalleryImage> = {
   },
   handbookSecondEditionComingSoon: {
     id: "handbookSecondEditionComingSoon",
-    src: "/lovable-uploads/drnjo-2026/handbook-second-edition-coming-soon.webp",
+    src: "/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp",
     alt: "Announcement graphic for the expanded second edition of Dental Practice Transitions Handbook by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo",
     caption:
       "The expanded second edition of the Dental Practice Transitions Handbook, with a foreword by Dr. Glenn Vo, published on Kindle November 17, 2026.",
