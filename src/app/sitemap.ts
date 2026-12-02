@@ -23,7 +23,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/events/practice-transition-seminar/july-30-2027-san-francisco", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-06" },
   { path: "/events/practice-transition-seminar/october-15-2027-sacramento", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-06" },
 
-  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-11-06" },
+  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-12-01" },
   { path: "/services", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-09-27" },
   { path: "/services/value", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-06" },
   { path: "/services/selling", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-06" },
