@@ -42,7 +42,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/resources/dental-practice-transitions-handbook", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-09-01" },
   { path: "/resources/second-book", changeFrequency: "monthly", priority: 0.5, lastModified: "2026-11-30" },
   { path: "/resources/navigating-dental-insurance-podcast", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-09-01" },
-  { path: "/about", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-09-02" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-24" },
   { path: "/drnjo", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-30" },
   { path: "/events", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-11-16" },
   { path: "/events/practice-transition-seminar", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-11-06" },
