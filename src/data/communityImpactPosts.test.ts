@@ -11,6 +11,52 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the Next Level CEO TV feature with sourced links and Dr. Njo's portrait", () => {
+    const post = getPost("dr-michael-njo-featured-on-next-level-ceo-tv");
+    expect(post).toMatchObject({
+      id: 56,
+      date: "2026-12-01",
+      category: "Community Impact",
+      author: "Practice Transitions Institute",
+      featuredImage: "/lovable-uploads/7f7f714e-f3e5-4943-a190-b0a9ed982709.png",
+      featuredImageFit: "contain",
+      featuredImageAspect: "portrait",
+      featuredImageWidth: 383,
+      featuredImageHeight: 460,
+    });
+    expect(post.title).toBe("Dr. Michael Njo Featured on Next Level CEO TV");
+    expect(post.content).toContain("Dr. Michael Njo");
+    expect(post.content).toContain("Daymond John");
+    expect(post.content).toContain("https://cast.insidesuccesstv.com/michael-njo");
+    expect(post.content).toContain(
+      "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/"
+    );
+    expect(post.content).toContain(
+      "Start preparing for a transition while you still have choices"
+    );
+    expect(post.cta).toBeUndefined();
+    expect(post.sources).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          publisher: "The Courier-Journal",
+          url: "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+        }),
+        expect.objectContaining({
+          publisher: "EIN Presswire",
+          url: "https://www.einpresswire.com/article/960004636/dr-michael-njo-featured-on-next-level-ceo-tv",
+        }),
+        expect.objectContaining({
+          url: "https://cast.insidesuccesstv.com/michael-njo",
+        }),
+      ])
+    );
+    expect(existsSync(resolve(process.cwd(), `public${post.featuredImage}`))).toBe(true);
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    expect(getBlogMetaTitle(post)).not.toContain("...");
+    expect(getBlogMetaDescription(post)).not.toContain("...");
+  });
+
   it("publishes the Second Edition #1 Best Seller thank-you with the circled close-up and Amazon link", () => {
     const post = getPost("dental-practice-transitions-handbook-second-edition-bestseller");
     expect(post).toMatchObject({ id: 55, date: "2026-11-18", featuredImageWidth: 2000, featuredImageHeight: 1065 });
