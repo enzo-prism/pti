@@ -417,7 +417,7 @@ export const MultiDateEventCard = ({
                     </a>
                   </Button>
                 </>
-              ) : registrationLink.startsWith("mailto:") ? (
+              ) : requiresAvailabilityConfirmation ? (
                 <>
                   <Button size="sm" className="flex-1 sm:flex-none" asChild>
                     <a
@@ -427,28 +427,30 @@ export const MultiDateEventCard = ({
                       }
                     >
                       <Mail size={16} className="mr-2" />
-                      Email us to register
+                      Confirm Availability
                     </a>
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 sm:flex-none"
-                    asChild
-                  >
-                    <a
-                      href={EVENT_REGISTRATION_MAILTO}
-                      onClick={() =>
-                        trackEventRegistrationClick(
-                          normalizedEventName,
-                          "alternative_email",
-                        )
-                      }
+                  {type !== "dinner" && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 sm:flex-none"
+                      asChild
                     >
-                      <Mail size={16} className="mr-2" />
-                      Alternative Email
-                    </a>
-                  </Button>
+                      <a
+                        href={`tel:${PHONE_NUMBER_TEL}`}
+                        onClick={() =>
+                          trackEventRegistrationClick(
+                            normalizedEventName,
+                            "phone",
+                          )
+                        }
+                      >
+                        <Phone size={16} className="mr-2" />
+                        Call PTI
+                      </a>
+                    </Button>
+                  )}
                 </>
               ) : isInternalRegistrationLink ? (
                 <>

@@ -167,4 +167,22 @@ describe("buildSearchIndex", () => {
       expect(post.url).toMatch(/^\/blog\/[a-z0-9-]+$/);
     }
   });
+
+  it("indexes each 2027 Panel of Experts dinner", () => {
+    const excerpts = records
+      .filter(
+        (result) =>
+          result.type === "event" && result.title === "Panel of Experts Dinner",
+      )
+      .map((result) => result.excerpt);
+    expect(excerpts).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("January 21, 2027 in Orange County, CA"),
+        expect.stringContaining("May 20, 2027 in Thousand Oaks, CA"),
+        expect.stringContaining("July 15, 2027 in El Segundo, CA"),
+        expect.stringContaining("October 21, 2027 in Bakersfield, CA"),
+      ]),
+    );
+    expect(excerpts.join("\n")).not.toMatch(/Los Angeles|Pasadena|Sacramento/);
+  });
 });

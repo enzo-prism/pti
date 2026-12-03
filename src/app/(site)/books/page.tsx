@@ -1,4 +1,4 @@
-import { handbookEditions } from "@/lib/handbookSchema";
+import { handbookEditions, handbookTrailerVideo } from "@/lib/handbookSchema";
 import Books from "@/views/Books";
 import { StructuredData } from "@/components/StructuredData";
 import { buildPageJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -6,7 +6,7 @@ import { BOOKS_PATH } from "@/lib/constants";
 
 const title = "Dental Practice Transitions Handbook | Dr. Michael Njo";
 const description =
-  "Dr. Michael Njo's Dental Practice Transitions Handbook: the expanded Second Edition launching November 17, 2026, and the first edition on Amazon.";
+  "Dr. Michael Njo's Dental Practice Transitions Handbook: the expanded Second Edition, which reached #1 Best Seller in Dentistry on Amazon, and the first edition.";
 const path = BOOKS_PATH;
 
 export const metadata = buildPageMetadata({
@@ -23,7 +23,7 @@ export default function Page() {
           title,
           description,
           path,
-          structuredData: handbookEditions(),
+          structuredData: [...handbookEditions(), handbookTrailerVideo()],
         })}
       />
       <Books />
