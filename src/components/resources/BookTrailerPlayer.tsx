@@ -10,7 +10,7 @@ export function BookTrailerPlayer() {
         controls
         playsInline
         preload="metadata"
-        poster={HANDBOOK_TRAILER.posterPath}
+        poster={HANDBOOK_TRAILER.posterSrc}
         title={HANDBOOK_TRAILER.label}
         aria-label={HANDBOOK_TRAILER.label}
       >

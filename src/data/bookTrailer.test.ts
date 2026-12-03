@@ -40,12 +40,14 @@ describe("handbook second-edition personal video", () => {
     );
 
     expect(existsSync(posterFile)).toBe(true);
+    expect(statSync(posterFile).size).toBe(80_262);
     const poster = await sharp(posterFile).metadata();
     expect(poster.format).toBe("webp");
     expect(poster.width).toBe(1920);
     expect(poster.height).toBe(1080);
 
     expect(existsSync(posterJpgFile)).toBe(true);
+    expect(statSync(posterJpgFile).size).toBe(260_681);
     const posterJpg = await sharp(posterJpgFile).metadata();
     expect(posterJpg.format).toBe("jpeg");
     expect(posterJpg.width).toBe(1920);
@@ -89,7 +91,7 @@ describe("handbook second-edition personal video", () => {
 
       expect(video).toContain(`src="${HANDBOOK_TRAILER.src}"`);
       expect(video).toContain('type="video/mp4"');
-      expect(video).toContain(`poster="${HANDBOOK_TRAILER.posterPath}"`);
+      expect(video).toContain(`poster="${HANDBOOK_TRAILER.posterSrc}"`);
       expect(video).toContain(`src="${HANDBOOK_TRAILER.captionsPath}"`);
       expect(video).toContain('kind="captions"');
       expect(video).toMatch(/srclang="en"/i);
@@ -156,7 +158,7 @@ describe("handbook second-edition personal video", () => {
       contentUrl:
         "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
       thumbnailUrl:
-        "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp",
+        "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp?v=2",
       about: { "@id": SECOND_EDITION_BOOK_ID },
     });
     expect(video.description).toContain("Hy Smith");
@@ -183,7 +185,7 @@ describe("handbook second-edition personal video", () => {
         contentUrl:
           "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
         thumbnailUrl:
-          "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp",
+          "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp?v=2",
       });
     }
   });

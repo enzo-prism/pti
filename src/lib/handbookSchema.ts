@@ -74,7 +74,7 @@ export function handbookTrailerVideo() {
     "@id": `${buildAbsoluteUrl(SECOND_BOOK_PATH)}#book-trailer`,
     name: HANDBOOK_TRAILER.name,
     description: HANDBOOK_TRAILER.description,
-    thumbnailUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.posterPath),
+    thumbnailUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.posterSrc),
     contentUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.src),
     uploadDate: HANDBOOK_TRAILER.uploadDate,
     duration: HANDBOOK_TRAILER.durationIso,
