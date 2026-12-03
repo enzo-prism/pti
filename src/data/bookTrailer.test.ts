@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Books from "@/views/Books";
 import SecondBook from "@/views/SecondBook";
+import { leaders } from "@/views/About";
 import { buildPageJsonLd } from "@/lib/seo";
 import {
   handbookTrailerVideo,
@@ -25,10 +26,12 @@ const videoMarkup = (html: string) => {
   return match![0];
 };
 
-describe("handbook book trailer", () => {
-  it("ships the supplied mp4 unchanged, with a 16:9 poster", () => {
+describe("handbook second-edition personal video", () => {
+  it("ships the 720p mp4, WebP poster, JPG fallback, and English captions", async () => {
     const videoFile = publicPath(HANDBOOK_TRAILER.src);
     const posterFile = publicPath(HANDBOOK_TRAILER.posterPath);
+    const posterJpgFile = publicPath(HANDBOOK_TRAILER.posterJpgPath);
+    const captionsFile = publicPath(HANDBOOK_TRAILER.captionsPath);
 
     expect(existsSync(videoFile)).toBe(true);
     expect(statSync(videoFile).size).toBe(HANDBOOK_TRAILER.byteLength);
@@ -37,7 +40,33 @@ describe("handbook book trailer", () => {
     );
 
     expect(existsSync(posterFile)).toBe(true);
-    expect(statSync(posterFile).size).toBeGreaterThan(10_000);
+    const poster = await sharp(posterFile).metadata();
+    expect(poster.format).toBe("webp");
+    expect(poster.width).toBe(1920);
+    expect(poster.height).toBe(1080);
+
+    expect(existsSync(posterJpgFile)).toBe(true);
+    const posterJpg = await sharp(posterJpgFile).metadata();
+    expect(posterJpg.format).toBe("jpeg");
+    expect(posterJpg.width).toBe(1920);
+    expect(posterJpg.height).toBe(1080);
+
+    expect(existsSync(captionsFile)).toBe(true);
+    expect(readFileSync(captionsFile, "utf8")).toMatch(/^WEBVTT/m);
+    expect(readFileSync(captionsFile, "utf8")).toContain("Hy Smith");
+
+    expect(
+      existsSync(
+        publicPath("/videos/dental-practice-transitions-handbook-trailer.mp4"),
+      ),
+    ).toBe(false);
+    expect(
+      existsSync(
+        publicPath(
+          "/videos/dental-practice-transitions-handbook-trailer-poster.webp",
+        ),
+      ),
+    ).toBe(false);
   });
 
   it("ships a native-resolution Second Edition front cover, not an upscale", async () => {
@@ -53,13 +82,19 @@ describe("handbook book trailer", () => {
     expect(metadata.width).toBeLessThanOrEqual(512);
   });
 
-  it("renders a labeled 16:9 player with native controls and no autoplay", () => {
+  it("renders a labeled 16:9 player with captions, native controls, and no autoplay", () => {
     for (const view of [SecondBook, Books]) {
       const html = renderToStaticMarkup(createElement(view));
       const video = videoMarkup(html);
 
       expect(video).toContain(`src="${HANDBOOK_TRAILER.src}"`);
+      expect(video).toContain('type="video/mp4"');
       expect(video).toContain(`poster="${HANDBOOK_TRAILER.posterPath}"`);
+      expect(video).toContain(`src="${HANDBOOK_TRAILER.captionsPath}"`);
+      expect(video).toContain('kind="captions"');
+      expect(video).toMatch(/srclang="en"/i);
+      expect(video).toContain('label="English"');
+      expect(video).toMatch(/\sdefault(?:=""|\s|>)/);
       expect(video).toContain(`aria-label="${HANDBOOK_TRAILER.label}"`);
       expect(video).toContain(`title="${HANDBOOK_TRAILER.label}"`);
       expect(video).toContain("controls");
@@ -67,6 +102,19 @@ describe("handbook book trailer", () => {
       expect(video).toMatch(/playsinline/i);
       expect(video).toContain("aspect-video");
       expect(video).not.toContain("autoplay");
+      expect(video).not.toContain("loom.com");
+
+      expect(html).toContain('id="book-trailer"');
+      expect(html).toContain("scroll-mt-28");
+      expect(html).toContain(HANDBOOK_TRAILER.heading);
+      expect(html).toContain("Hy Smith");
+      expect(html).toContain("Amazon #1 ranking");
+      expect(html).toContain("Glenn Vo");
+      expect(html).toContain("70% of collections");
+      expect(html).not.toContain("book trailer");
+      expect(html).not.toContain(
+        "/videos/dental-practice-transitions-handbook-trailer.mp4",
+      );
 
       expect(html).toContain("handbook-second-edition-front-cover.webp");
       expect(html).toContain(`alt="${SECOND_EDITION_COVER.alt}"`);
@@ -79,20 +127,46 @@ describe("handbook book trailer", () => {
     }
   });
 
-  it("emits VideoObject JSON-LD on the book pages that already have structured data", () => {
-    const trailer = handbookTrailerVideo();
-    expect(trailer).toMatchObject({
+  it("keeps both covers and the first-edition listing on /books", () => {
+    const html = renderToStaticMarkup(createElement(Books));
+    expect(html).toContain("handbook-second-edition-front-cover.webp");
+    expect(html).toContain("handbook-second-edition-cover.webp");
+    expect(html).toContain("handbook-cover-spread.webp");
+    expect(html).toContain("First Edition");
+    expect(html).toContain(
+      "A published framework for high-stakes ownership decisions",
+    );
+  });
+
+  it("does not put the handbook video on About", () => {
+    expect(JSON.stringify(leaders)).not.toContain(HANDBOOK_TRAILER.src);
+    expect(JSON.stringify(leaders)).not.toContain("njo-handbook-second-edition");
+  });
+
+  it("emits VideoObject JSON-LD for the personal Second Edition video", () => {
+    const video = handbookTrailerVideo();
+    expect(video).toMatchObject({
       "@type": "VideoObject",
-      "@id": "https://practicetransitionsinstitute.com/resources/second-book#trailer",
-      name: HANDBOOK_TRAILER.label,
-      uploadDate: "2026-11-20",
-      duration: "PT31S",
+      "@id":
+        "https://practicetransitionsinstitute.com/resources/second-book#book-trailer",
+      name: "Dental Practice Transition Handbook Second Edition",
+      description: HANDBOOK_TRAILER.description,
+      uploadDate: "2026-12-03",
+      duration: "PT2M6S",
       contentUrl:
-        "https://practicetransitionsinstitute.com/videos/dental-practice-transitions-handbook-trailer.mp4",
+        "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
       thumbnailUrl:
-        "https://practicetransitionsinstitute.com/videos/dental-practice-transitions-handbook-trailer-poster.webp",
+        "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp",
       about: { "@id": SECOND_EDITION_BOOK_ID },
     });
+    expect(video.description).toContain("Hy Smith");
+    expect(video.description).toContain("Amazon #1");
+    expect(video.description).toContain("Glenn Vo");
+    expect(video.description).toContain("70% of collections");
+    expect(JSON.stringify(video)).not.toContain("2026-11-20");
+    expect(JSON.stringify(video)).not.toContain(
+      "dental-practice-transitions-handbook-trailer",
+    );
 
     for (const path of [SECOND_BOOK_PATH, BOOKS_PATH]) {
       const graph = buildPageJsonLd({
@@ -101,11 +175,15 @@ describe("handbook book trailer", () => {
         path,
         structuredData: [handbookTrailerVideo()],
       })["@graph"] as Array<Record<string, unknown>>;
-      const video = graph.find((node) => node["@type"] === "VideoObject");
-      expect(video).toMatchObject({
-        name: HANDBOOK_TRAILER.label,
-        uploadDate: "2026-11-20",
-        duration: "PT31S",
+      const node = graph.find((candidate) => candidate["@type"] === "VideoObject");
+      expect(node).toMatchObject({
+        name: HANDBOOK_TRAILER.name,
+        uploadDate: "2026-12-03",
+        duration: "PT2M6S",
+        contentUrl:
+          "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
+        thumbnailUrl:
+          "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp",
       });
     }
   });

@@ -67,12 +67,12 @@ export function handbookEditions() {
   ];
 }
 
-/** Trailer for the Second Edition. Stable @id lives on the second-edition page. */
+/** Dr. Njo's personal Second Edition video. Stable @id lives on the second-edition page. */
 export function handbookTrailerVideo() {
   return {
     "@type": "VideoObject",
-    "@id": `${buildAbsoluteUrl(SECOND_BOOK_PATH)}#trailer`,
-    name: HANDBOOK_TRAILER.label,
+    "@id": `${buildAbsoluteUrl(SECOND_BOOK_PATH)}#book-trailer`,
+    name: HANDBOOK_TRAILER.name,
     description: HANDBOOK_TRAILER.description,
     thumbnailUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.posterPath),
     contentUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.src),

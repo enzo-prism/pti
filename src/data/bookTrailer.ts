@@ -1,11 +1,19 @@
+/** Dr. Njo's personal intro to the Second Edition (self-hosted 720p). */
 export const HANDBOOK_TRAILER = {
-  src: "/videos/dental-practice-transitions-handbook-trailer.mp4",
-  posterPath: "/videos/dental-practice-transitions-handbook-trailer-poster.webp",
-  label: "Dental Practice Transitions Handbook book trailer",
+  src: "/videos/njo-handbook-second-edition.mp4",
+  posterPath: "/videos/njo-handbook-second-edition-poster.webp",
+  posterJpgPath: "/videos/njo-handbook-second-edition-poster.jpg",
+  captionsPath: "/videos/njo-handbook-second-edition.vtt",
+  name: "Dental Practice Transition Handbook Second Edition",
+  heading: "A personal video from Dr. Michael Njo",
+  label:
+    "A personal video from Dr. Michael Njo about Dental Practice Transition Handbook Second Edition",
   description:
-    "Book trailer for Dental Practice Transitions Handbook, Second Edition, by Dr. Michael Njo.",
-  uploadDate: "2026-11-20",
-  durationIso: "PT31S",
-  byteLength: 6_834_939,
-  sha256: "c9614074bb13d66d13666c26a8100600ab7e82c7acabaa3ced026d0a04fec42e",
+    "Dr. Michael Njo introduces the second edition of Dental Practice Transition Handbook, talks about carrying on Hy Smith's work, the Amazon #1 ranking, Dr. Glenn Vo's foreword, and the myth that a practice is worth 70% of collections.",
+  caption:
+    "Dr. Njo introduces the Second Edition, talks about carrying on Hy Smith's work, the Amazon #1 ranking, Dr. Glenn Vo's foreword, and the myth that a practice is worth 70% of collections.",
+  uploadDate: "2026-12-03",
+  durationIso: "PT2M6S",
+  byteLength: 12_316_462,
+  sha256: "e88134057414da8a2c28769da4cb8a7472fd013fc98ed1d4a306d6e773f35c69",
 } as const;

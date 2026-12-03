@@ -89,7 +89,7 @@ const SecondBook = () => {
         </div>
       </section>
 
-      <Section id="trailer">
+      <Section>
         <div className="mx-auto mb-10 max-w-5xl">
           <BookTrailerWithCover />
         </div>
