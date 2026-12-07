@@ -235,7 +235,7 @@ function PublishedBookCard({ book }: { book: PublishedBook }) {
               : "max-w-[220px] md:max-w-none",
           )}
         >
-          {book.bestSeller ? <BestSellerBadge className="left-1 top-1 px-2 text-[10px] sm:text-[10px]" /> : null}
+          {book.bestSeller ? <BestSellerBadge /> : null}
           <Image
             src={book.image}
             alt={book.title}

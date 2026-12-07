@@ -10,15 +10,18 @@ import { cn } from "@/lib/utils";
 export const BEST_SELLER_BADGE_LABEL = "Reached #1 in Dentistry";
 
 /**
- * Gold ribbon laid over a Second Edition cover. The parent must be
- * `relative`. Text-only (no Amazon logo) so it carries no third-party marks.
+ * Gold pill that sits in normal flow directly ABOVE Second Edition cover art,
+ * never on top of it: the art's title band is only ~5% of the cover height, so
+ * any overlay covers it at some width. Hosts render it as the first child of
+ * the element that wraps the art. Text-only (no Amazon logo) so it carries no
+ * third-party marks.
  */
 export function BestSellerBadge({ className }: { className?: string }) {
   return (
     <span
       data-best-seller-badge=""
       className={cn(
-        "pointer-events-none absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-gradient-to-r from-amber-400 to-yellow-300 px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-wide whitespace-nowrap text-slate-900 shadow-md sm:text-[11px]",
+        "mb-2 flex w-fit max-w-full items-center gap-1 rounded-full border border-amber-300 bg-gradient-to-r from-amber-400 to-yellow-300 px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-wide whitespace-nowrap text-slate-900 sm:text-[11px]",
         className,
       )}
     >

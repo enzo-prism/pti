@@ -34,17 +34,19 @@ export function BookTrailerWithCover() {
     <div id="book-trailer" className="scroll-mt-28">
       <h2 className="mb-4 text-2xl font-bold md:text-3xl">{HANDBOOK_PERSONAL_VIDEO.heading}</h2>
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)] md:gap-8">
-        <div className="relative mx-auto w-full max-w-[240px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm md:max-w-none">
+        <div className="mx-auto w-full max-w-[240px] md:max-w-none">
           <BestSellerBadge />
-          <Image
-            src={SECOND_EDITION_COVER.src}
-            alt={SECOND_EDITION_COVER.alt}
-            width={SECOND_EDITION_COVER.width}
-            height={SECOND_EDITION_COVER.height}
-            className="h-auto w-full object-contain"
-            sizes="(min-width: 768px) 220px, 240px"
-            priority
-          />
+          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <Image
+              src={SECOND_EDITION_COVER.src}
+              alt={SECOND_EDITION_COVER.alt}
+              width={SECOND_EDITION_COVER.width}
+              height={SECOND_EDITION_COVER.height}
+              className="h-auto w-full object-contain"
+              sizes="(min-width: 768px) 220px, 240px"
+              priority
+            />
+          </div>
         </div>
         <BookTrailerPlayer />
       </div>

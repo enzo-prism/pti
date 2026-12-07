@@ -179,7 +179,7 @@ describe("handbook second-edition personal video", () => {
       "@type": "VideoObject",
       "@id":
         "https://practicetransitionsinstitute.com/resources/second-book#book-trailer",
-      name: "Dental Practice Transition Handbook Second Edition",
+      name: "Dental Practice Transitions Handbook Second Edition",
       description: HANDBOOK_PERSONAL_VIDEO.description,
       uploadDate: "2026-12-03",
       duration: "PT2M6S",

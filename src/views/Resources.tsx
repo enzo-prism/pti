@@ -112,8 +112,8 @@ const Resources = () => {
           href={SECOND_BOOK_PATH}
           className="group mx-auto grid max-w-5xl items-center gap-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:p-8"
         >
-          <div className="relative">
-            <BestSellerBadge className="left-3 top-3" />
+          <div>
+            <BestSellerBadge />
             <Image
               src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
               alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo"
