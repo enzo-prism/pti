@@ -1,4 +1,5 @@
-import { BookTrailerPlayer } from "@/components/resources/BookTrailerPlayer";
+import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
+import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import { ContributedBooks } from "@/components/resources/ContributedBooks";
 import Link from "next/link";
@@ -40,11 +41,12 @@ const Books = () => {
       </section>
 
       <Section>
-        <div className="mx-auto mb-10 max-w-4xl">
-          <BookTrailerPlayer />
+        <div className="mx-auto mb-10 max-w-5xl">
+          <BookTrailerWithCover />
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="rounded-2xl border border-gray-200 bg-slate-50 p-4 shadow-sm sm:p-6">
+            <BestSellerBadge />
             <Image
               src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
               alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo"
@@ -159,6 +161,7 @@ const Books = () => {
               <Button asChild size="lg">
                 <a
                   href={DENTAL_TRANSITIONS_HANDBOOK_URL}
+                  aria-label="View on Amazon: Dental Practice Transitions Handbook, first edition"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
