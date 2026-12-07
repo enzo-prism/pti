@@ -1,4 +1,4 @@
-import { HANDBOOK_TRAILER } from "@/data/bookTrailer";
+import { HANDBOOK_PERSONAL_VIDEO } from "@/data/bookTrailer";
 import { buildAbsoluteUrl } from "@/lib/siteMetadata";
 import {
   DENTAL_TRANSITIONS_HANDBOOK_URL,
@@ -68,16 +68,16 @@ export function handbookEditions() {
 }
 
 /** Dr. Njo's personal Second Edition video. Stable @id lives on the second-edition page. */
-export function handbookTrailerVideo() {
+export function handbookPersonalVideo() {
   return {
     "@type": "VideoObject",
     "@id": `${buildAbsoluteUrl(SECOND_BOOK_PATH)}#book-trailer`,
-    name: HANDBOOK_TRAILER.name,
-    description: HANDBOOK_TRAILER.description,
-    thumbnailUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.posterSrc),
-    contentUrl: buildAbsoluteUrl(HANDBOOK_TRAILER.src),
-    uploadDate: HANDBOOK_TRAILER.uploadDate,
-    duration: HANDBOOK_TRAILER.durationIso,
+    name: HANDBOOK_PERSONAL_VIDEO.name,
+    description: HANDBOOK_PERSONAL_VIDEO.description,
+    thumbnailUrl: buildAbsoluteUrl(HANDBOOK_PERSONAL_VIDEO.posterSrc),
+    contentUrl: buildAbsoluteUrl(HANDBOOK_PERSONAL_VIDEO.src),
+    uploadDate: HANDBOOK_PERSONAL_VIDEO.uploadDate,
+    duration: HANDBOOK_PERSONAL_VIDEO.durationIso,
     inLanguage: "en",
     about: { "@id": SECOND_EDITION_BOOK_ID },
   };

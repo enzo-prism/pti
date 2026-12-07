@@ -9,11 +9,11 @@ import SecondBook from "@/views/SecondBook";
 import { leaders } from "@/views/About";
 import { buildPageJsonLd } from "@/lib/seo";
 import {
-  handbookTrailerVideo,
+  handbookPersonalVideo,
   SECOND_EDITION_BOOK_ID,
 } from "@/lib/handbookSchema";
 import { BOOKS_PATH, SECOND_BOOK_PATH } from "@/lib/constants";
-import { HANDBOOK_SHORT_TRAILER, HANDBOOK_TRAILER } from "./bookTrailer";
+import { HANDBOOK_SHORT_TRAILER, HANDBOOK_PERSONAL_VIDEO } from "./bookTrailer";
 import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
 import Resources from "@/views/Resources";
 import { SECOND_EDITION_COVER } from "./handbookCover";
@@ -29,16 +29,15 @@ const videoMarkup = (html: string) => {
 };
 
 describe("handbook second-edition personal video", () => {
-  it("ships the 720p mp4, WebP poster, JPG fallback, and English captions", async () => {
-    const videoFile = publicPath(HANDBOOK_TRAILER.src);
-    const posterFile = publicPath(HANDBOOK_TRAILER.posterPath);
-    const posterJpgFile = publicPath(HANDBOOK_TRAILER.posterJpgPath);
-    const captionsFile = publicPath(HANDBOOK_TRAILER.captionsPath);
+  it("ships the 720p mp4, WebP poster, and English captions", async () => {
+    const videoFile = publicPath(HANDBOOK_PERSONAL_VIDEO.src);
+    const posterFile = publicPath(HANDBOOK_PERSONAL_VIDEO.posterPath);
+    const captionsFile = publicPath(HANDBOOK_PERSONAL_VIDEO.captionsPath);
 
     expect(existsSync(videoFile)).toBe(true);
-    expect(statSync(videoFile).size).toBe(HANDBOOK_TRAILER.byteLength);
+    expect(statSync(videoFile).size).toBe(HANDBOOK_PERSONAL_VIDEO.byteLength);
     expect(createHash("sha256").update(readFileSync(videoFile)).digest("hex")).toBe(
-      HANDBOOK_TRAILER.sha256,
+      HANDBOOK_PERSONAL_VIDEO.sha256,
     );
 
     expect(existsSync(posterFile)).toBe(true);
@@ -48,12 +47,7 @@ describe("handbook second-edition personal video", () => {
     expect(poster.width).toBe(1920);
     expect(poster.height).toBe(1080);
 
-    expect(existsSync(posterJpgFile)).toBe(true);
-    expect(statSync(posterJpgFile).size).toBe(260_681);
-    const posterJpg = await sharp(posterJpgFile).metadata();
-    expect(posterJpg.format).toBe("jpeg");
-    expect(posterJpg.width).toBe(1920);
-    expect(posterJpg.height).toBe(1080);
+    expect(existsSync(publicPath("/videos/njo-handbook-second-edition-poster.jpg"))).toBe(false);
 
     expect(existsSync(captionsFile)).toBe(true);
     expect(readFileSync(captionsFile, "utf8")).toMatch(/^WEBVTT/m);
@@ -122,16 +116,16 @@ describe("handbook second-edition personal video", () => {
       const html = renderToStaticMarkup(createElement(view));
       const video = videoMarkup(html);
 
-      expect(video).toContain(`src="${HANDBOOK_TRAILER.src}"`);
+      expect(video).toContain(`src="${HANDBOOK_PERSONAL_VIDEO.src}"`);
       expect(video).toContain('type="video/mp4"');
-      expect(video).toContain(`poster="${HANDBOOK_TRAILER.posterSrc}"`);
-      expect(video).toContain(`src="${HANDBOOK_TRAILER.captionsPath}"`);
+      expect(video).toContain(`poster="${HANDBOOK_PERSONAL_VIDEO.posterSrc}"`);
+      expect(video).toContain(`src="${HANDBOOK_PERSONAL_VIDEO.captionsPath}"`);
       expect(video).toContain('kind="captions"');
       expect(video).toMatch(/srclang="en"/i);
       expect(video).toContain('label="English"');
       expect(video).toMatch(/\sdefault(?:=""|\s|>)/);
-      expect(video).toContain(`aria-label="${HANDBOOK_TRAILER.label}"`);
-      expect(video).toContain(`title="${HANDBOOK_TRAILER.label}"`);
+      expect(video).toContain(`aria-label="${HANDBOOK_PERSONAL_VIDEO.label}"`);
+      expect(video).toContain(`title="${HANDBOOK_PERSONAL_VIDEO.label}"`);
       expect(video).toContain("controls");
       expect(video).toContain('preload="metadata"');
       expect(video).toMatch(/playsinline/i);
@@ -141,12 +135,12 @@ describe("handbook second-edition personal video", () => {
 
       expect(html).toContain('id="book-trailer"');
       expect(html).toContain("scroll-mt-28");
-      expect(html).toContain(HANDBOOK_TRAILER.heading);
+      expect(html).toContain(HANDBOOK_PERSONAL_VIDEO.heading);
       expect(html).toContain("Hy Smith");
       expect(html).toContain("Amazon #1 ranking");
       expect(html).toContain("Glenn Vo");
       expect(html).toContain("70% of collections");
-      expect(html.indexOf(HANDBOOK_TRAILER.src)).toBeLessThan(
+      expect(html.indexOf(HANDBOOK_PERSONAL_VIDEO.src)).toBeLessThan(
         html.indexOf(HANDBOOK_SHORT_TRAILER.src),
       );
       expect(html).toContain('data-best-seller-badge=""');
@@ -155,10 +149,10 @@ describe("handbook second-edition personal video", () => {
       expect(html).toContain("handbook-second-edition-front-cover.webp");
       expect(html).toContain(`alt="${SECOND_EDITION_COVER.alt}"`);
       expect(html).toContain(
-        "md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)]",
+        "md:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)]",
       );
       expect(html.indexOf("handbook-second-edition-front-cover.webp")).toBeLessThan(
-        html.indexOf(HANDBOOK_TRAILER.src),
+        html.indexOf(HANDBOOK_PERSONAL_VIDEO.src),
       );
     }
   });
@@ -175,18 +169,18 @@ describe("handbook second-edition personal video", () => {
   });
 
   it("does not put the handbook video on About", () => {
-    expect(JSON.stringify(leaders)).not.toContain(HANDBOOK_TRAILER.src);
+    expect(JSON.stringify(leaders)).not.toContain(HANDBOOK_PERSONAL_VIDEO.src);
     expect(JSON.stringify(leaders)).not.toContain("njo-handbook-second-edition");
   });
 
   it("emits VideoObject JSON-LD for the personal Second Edition video", () => {
-    const video = handbookTrailerVideo();
+    const video = handbookPersonalVideo();
     expect(video).toMatchObject({
       "@type": "VideoObject",
       "@id":
         "https://practicetransitionsinstitute.com/resources/second-book#book-trailer",
       name: "Dental Practice Transition Handbook Second Edition",
-      description: HANDBOOK_TRAILER.description,
+      description: HANDBOOK_PERSONAL_VIDEO.description,
       uploadDate: "2026-12-03",
       duration: "PT2M6S",
       contentUrl:
@@ -209,11 +203,11 @@ describe("handbook second-edition personal video", () => {
         title: "Handbook",
         description: "Handbook",
         path,
-        structuredData: [handbookTrailerVideo()],
+        structuredData: [handbookPersonalVideo()],
       })["@graph"] as Array<Record<string, unknown>>;
       const node = graph.find((candidate) => candidate["@type"] === "VideoObject");
       expect(node).toMatchObject({
-        name: HANDBOOK_TRAILER.name,
+        name: HANDBOOK_PERSONAL_VIDEO.name,
         uploadDate: "2026-12-03",
         duration: "PT2M6S",
         contentUrl:

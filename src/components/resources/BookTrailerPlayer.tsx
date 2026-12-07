@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HANDBOOK_SHORT_TRAILER, HANDBOOK_TRAILER } from "@/data/bookTrailer";
+import { HANDBOOK_SHORT_TRAILER, HANDBOOK_PERSONAL_VIDEO } from "@/data/bookTrailer";
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { SECOND_EDITION_COVER } from "@/data/handbookCover";
 
@@ -11,14 +11,14 @@ export function BookTrailerPlayer() {
         controls
         playsInline
         preload="metadata"
-        poster={HANDBOOK_TRAILER.posterSrc}
-        title={HANDBOOK_TRAILER.label}
-        aria-label={HANDBOOK_TRAILER.label}
+        poster={HANDBOOK_PERSONAL_VIDEO.posterSrc}
+        title={HANDBOOK_PERSONAL_VIDEO.label}
+        aria-label={HANDBOOK_PERSONAL_VIDEO.label}
       >
-        <source src={HANDBOOK_TRAILER.src} type="video/mp4" />
+        <source src={HANDBOOK_PERSONAL_VIDEO.src} type="video/mp4" />
         <track
           kind="captions"
-          src={HANDBOOK_TRAILER.captionsPath}
+          src={HANDBOOK_PERSONAL_VIDEO.captionsPath}
           srcLang="en"
           label="English"
           default
@@ -32,8 +32,8 @@ export function BookTrailerPlayer() {
 export function BookTrailerWithCover() {
   return (
     <div id="book-trailer" className="scroll-mt-28">
-      <h2 className="mb-4 text-2xl font-bold md:text-3xl">{HANDBOOK_TRAILER.heading}</h2>
-      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-8">
+      <h2 className="mb-4 text-2xl font-bold md:text-3xl">{HANDBOOK_PERSONAL_VIDEO.heading}</h2>
+      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)] md:gap-8">
         <div className="relative mx-auto w-full max-w-[240px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm md:max-w-none">
           <BestSellerBadge />
           <Image
@@ -48,7 +48,7 @@ export function BookTrailerWithCover() {
         </div>
         <BookTrailerPlayer />
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-gray-600">{HANDBOOK_TRAILER.caption}</p>
+      <p className="mt-4 text-sm leading-relaxed text-gray-600">{HANDBOOK_PERSONAL_VIDEO.caption}</p>
       <HandbookShortTrailer />
     </div>
   );

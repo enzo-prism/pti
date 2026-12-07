@@ -59,7 +59,7 @@ export function ContributedBooks() {
                 <p className="mt-4 text-base leading-relaxed text-gray-600">{book.description}</p>
                 <div className="mt-6">
                   <Button asChild>
-                    <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={book.amazonUrl} aria-label={`View on Amazon: ${book.title}`} target="_blank" rel="noopener noreferrer">
                       View on Amazon
                       <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
                     </a>

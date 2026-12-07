@@ -281,6 +281,7 @@ function PublishedBookCard({ book }: { book: PublishedBook }) {
           >
             <a
               href={book.url}
+              aria-label={amazonLink ? `View on Amazon: ${book.title}` : undefined}
               target={amazonLink ? "_blank" : undefined}
               rel={amazonLink ? "noopener noreferrer" : undefined}
             >

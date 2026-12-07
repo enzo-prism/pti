@@ -161,6 +161,7 @@ const Books = () => {
               <Button asChild size="lg">
                 <a
                   href={DENTAL_TRANSITIONS_HANDBOOK_URL}
+                  aria-label="View on Amazon: Dental Practice Transitions Handbook, first edition"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
