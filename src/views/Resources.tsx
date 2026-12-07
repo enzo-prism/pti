@@ -1,3 +1,4 @@
+import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { TransitionStories } from "@/components/TransitionStories";
 import Link from "next/link";
 import Image from "next/image";
@@ -111,14 +112,17 @@ const Resources = () => {
           href={SECOND_BOOK_PATH}
           className="group mx-auto grid max-w-5xl items-center gap-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:p-8"
         >
-          <Image
-            src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
-            alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo"
-            width={1120}
-            height={1400}
-            className="h-auto w-full rounded-xl object-contain"
-            sizes="(min-width: 768px) 360px, 100vw"
-          />
+          <div className="relative">
+            <BestSellerBadge className="left-3 top-3" />
+            <Image
+              src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
+              alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo"
+              width={1120}
+              height={1400}
+              className="h-auto w-full rounded-xl object-contain"
+              sizes="(min-width: 768px) 360px, 100vw"
+            />
+          </div>
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80">
               Published <time dateTime="2026-11-17">November 17, 2026</time>

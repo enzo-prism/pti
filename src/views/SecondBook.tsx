@@ -1,3 +1,4 @@
+import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import Link from "next/link";
@@ -94,7 +95,8 @@ const SecondBook = () => {
           <BookTrailerWithCover />
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="rounded-2xl border border-gray-200 bg-slate-50 p-4 shadow-sm sm:p-6">
+          <div className="relative rounded-2xl border border-gray-200 bg-slate-50 p-4 shadow-sm sm:p-6">
+            <BestSellerBadge className="left-4 top-4" />
             <Image
               src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
               alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo"

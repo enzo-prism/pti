@@ -56,6 +56,7 @@ export const leaders: Leader[] = [
           "A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates. Expanded second edition, now on Kindle, with a foreword by Dr. Glenn Vo.",
         url: SECOND_EDITION_KINDLE_URL ?? SECOND_BOOK_PATH,
         eyebrow: "Published Resource",
+        bestSeller: true,
       },
       {
         image: FIRST_EDITION_COVER.src,

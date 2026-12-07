@@ -13,7 +13,9 @@ import {
   SECOND_EDITION_BOOK_ID,
 } from "@/lib/handbookSchema";
 import { BOOKS_PATH, SECOND_BOOK_PATH } from "@/lib/constants";
-import { HANDBOOK_TRAILER } from "./bookTrailer";
+import { HANDBOOK_SHORT_TRAILER, HANDBOOK_TRAILER } from "./bookTrailer";
+import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
+import Resources from "@/views/Resources";
 import { SECOND_EDITION_COVER } from "./handbookCover";
 import sharp from "sharp";
 
@@ -59,16 +61,47 @@ describe("handbook second-edition personal video", () => {
 
     expect(
       existsSync(
-        publicPath("/videos/dental-practice-transitions-handbook-trailer.mp4"),
-      ),
-    ).toBe(false);
-    expect(
-      existsSync(
         publicPath(
           "/videos/dental-practice-transitions-handbook-trailer-poster.webp",
         ),
       ),
     ).toBe(false);
+  });
+
+  it("keeps the byte-identical 31s trailer as a secondary player with the cover poster", async () => {
+    const trailerFile = publicPath(HANDBOOK_SHORT_TRAILER.src);
+    expect(statSync(trailerFile).size).toBe(HANDBOOK_SHORT_TRAILER.byteLength);
+    expect(createHash("sha256").update(readFileSync(trailerFile)).digest("hex")).toBe(
+      HANDBOOK_SHORT_TRAILER.sha256,
+    );
+    const poster = await sharp(publicPath(HANDBOOK_SHORT_TRAILER.posterSrc)).metadata();
+    expect(poster.format).toBe("webp");
+    expect([poster.width, poster.height]).toEqual([1920, 1080]);
+
+    for (const view of [SecondBook, Books]) {
+      const html = renderToStaticMarkup(createElement(view));
+      const videos = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/g) ?? [];
+      expect(videos).toHaveLength(2);
+      const trailer = videos[1];
+      expect(trailer).toContain(`src="${HANDBOOK_SHORT_TRAILER.src}"`);
+      expect(trailer).toContain(`poster="${HANDBOOK_SHORT_TRAILER.posterSrc}"`);
+      expect(trailer).toContain(`aria-label="${HANDBOOK_SHORT_TRAILER.label}"`);
+      expect(trailer).toContain('preload="metadata"');
+      expect(trailer).not.toContain("autoplay");
+      expect(html).toContain(HANDBOOK_SHORT_TRAILER.heading);
+    }
+  });
+
+  it("shows the #1 Best Seller badge on Second Edition covers, never on the first edition", () => {
+    for (const view of [Books, SecondBook, Resources]) {
+      const html = renderToStaticMarkup(createElement(view));
+      expect(html).toContain('data-best-seller-badge=""');
+      expect(html).toContain(BEST_SELLER_BADGE_LABEL);
+    }
+    const secondEdition = leaders.flatMap((leader) => leader.books ?? []).find((book) => book.image === SECOND_EDITION_COVER.src);
+    const firstEdition = leaders.flatMap((leader) => leader.books ?? []).find((book) => book.image !== SECOND_EDITION_COVER.src);
+    expect(secondEdition?.bestSeller).toBe(true);
+    expect(firstEdition?.bestSeller).toBeFalsy();
   });
 
   it("ships a native-resolution Second Edition front cover, not an upscale", async () => {
@@ -113,10 +146,11 @@ describe("handbook second-edition personal video", () => {
       expect(html).toContain("Amazon #1 ranking");
       expect(html).toContain("Glenn Vo");
       expect(html).toContain("70% of collections");
-      expect(html).not.toContain("book trailer");
-      expect(html).not.toContain(
-        "/videos/dental-practice-transitions-handbook-trailer.mp4",
+      expect(html.indexOf(HANDBOOK_TRAILER.src)).toBeLessThan(
+        html.indexOf(HANDBOOK_SHORT_TRAILER.src),
       );
+      expect(html).toContain('data-best-seller-badge=""');
+      expect(html).toContain(BEST_SELLER_BADGE_LABEL);
 
       expect(html).toContain("handbook-second-edition-front-cover.webp");
       expect(html).toContain(`alt="${SECOND_EDITION_COVER.alt}"`);

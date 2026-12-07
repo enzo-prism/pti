@@ -5,6 +5,7 @@ import { BookMeetingButton } from "@/components/BookMeetingButton";
 import { BookReviewCard } from "./book-review-card";
 import { amazonBookReviews } from "@/data/amazonReviews";
 import Image from "next/image";
+import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 
 export type PublishedBook = {
   image: string;
@@ -15,6 +16,7 @@ export type PublishedBook = {
   url: string;
   eyebrow?: string;
   compact?: boolean;
+  bestSeller?: boolean;
 };
 
 interface RecommendationCardProps {
@@ -227,12 +229,13 @@ function PublishedBookCard({ book }: { book: PublishedBook }) {
       >
         <div
           className={cn(
-            "mx-auto w-full",
+            "relative mx-auto w-full",
             book.compact
               ? "max-w-[11rem] sm:max-w-none"
               : "max-w-[220px] md:max-w-none",
           )}
         >
+          {book.bestSeller ? <BestSellerBadge className="left-1 top-1 px-2 text-[10px] sm:text-[10px]" /> : null}
           <Image
             src={book.image}
             alt={book.title}
