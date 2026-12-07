@@ -11,6 +11,19 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review without third-party photos", () => {
+    const post = getPost("dr-howard-farran-reviews-second-edition");
+    expect(post).toMatchObject({ id: 57, date: "2026-12-07", author: "Michael Njo, DDS" });
+    expect(post.content).toContain("Dr. Howard Farran’s review of the second edition");
+    expect(post.content).toContain("Most dentists will sell a practice once.");
+    expect(post.content).toContain("https://www.amazon.com/dp/B0HRL1C1LZ");
+    expect(post.content).not.toMatch(/dentaltown\.com/i);
+    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp");
+    expect(existsSync(resolve(process.cwd(), `public${post.featuredImage}`))).toBe(true);
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+  });
+
   it("publishes the Next Level CEO TV feature with sourced links and Dr. Njo's portrait", () => {
     const post = getPost("dr-michael-njo-featured-on-next-level-ceo-tv");
     expect(post).toMatchObject({

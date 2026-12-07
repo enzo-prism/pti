@@ -1,6 +1,7 @@
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
+import { ContributedBooks } from "@/components/resources/ContributedBooks";
 import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
@@ -174,6 +175,8 @@ const Books = () => {
           </div>
         </div>
       </Section>
+
+      <ContributedBooks />
 
       <Section>
         <div className="mx-auto max-w-3xl text-center">
