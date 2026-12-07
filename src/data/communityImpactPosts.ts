@@ -4,6 +4,37 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 57,
+    title: "Dr. Howard Farran Reviews the Second Edition of My Handbook",
+    excerpt:
+      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
+    category: "Community Impact",
+    date: "2026-12-07",
+    readTime: "2 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "dr-howard-farran-reviews-second-edition",
+    author: "Michael Njo, DDS",
+    metaTitle: "Dr. Howard Farran Reviews the Second Edition | PTI",
+    metaDescription:
+      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
+    featuredImage: "/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp",
+    featuredImageAlt:
+      "Cover artwork for Dental Practice Transitions Handbook, Second Edition, by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo",
+    featuredImageFit: "contain",
+    featuredImageAspect: "portrait",
+    featuredImageWidth: 1120,
+    featuredImageHeight: 1400,
+    content: `I was genuinely moved to read Dr. Howard Farran’s review of the second edition of my Dental Practice Transitions Handbook on Dentaltown. Seeing the book reach #1 in Dentistry on Amazon was a thrill. Reading Howard’s take on it was especially meaningful to me.
+
+Howard opened with an observation that stayed with me: “Most dentists will sell a practice once. The buyer across the table may do it for a living.” He went on to explain why two practices with the same annual collections can be worth very different amounts, what sellers should look for beyond the headline price in a DSO offer, and what associates should ask before buying into a practice.
+
+As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, you give yourself more time to decide what matters to you and your family when you start that conversation early. That’s why I wrote the book.
+
+Thank you, Howard. I’ve admired you for a long time. Through Dentaltown, you’ve given dentists a place to ask questions they might hesitate to ask anywhere else and get honest answers from colleagues who’ve been there. It means a great deal to me that you shared my work with the community you’ve built.
+
+[Dental Practice Transitions Handbook, Second Edition, on Amazon](https://www.amazon.com/dp/B0HRL1C1LZ)`,
+  },
+  {
     id: 56,
     title: "Dr. Michael Njo Featured on Next Level CEO TV",
     excerpt:
