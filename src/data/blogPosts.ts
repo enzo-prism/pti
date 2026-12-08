@@ -50,6 +50,45 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 58,
+    title: "Why Every Dentist Is an IP Company: Building Value Beyond the Chair",
+    metaTitle: "Why Every Dentist Is an IP Company | Dr. Michael Njo",
+    excerpt: "Dr. Michael Njo explains how a dental practice can capture the value of its systems, training and protocols so that knowledge can be passed on.",
+    date: "2026-12-07",
+    author: "Michael Njo, DDS",
+    category: "Practice Management",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-blue-600 to-cyan-500",
+    slug: "why-every-dentist-is-an-ip-company",
+    content: `Most dentists believe their greatest asset is their practice. The reality is that the true value often lies in the intellectual property they create throughout their careers.
+
+## What is intellectual property in dentistry?
+
+Intellectual property includes systems, protocols, training programs, leadership frameworks, educational content, branding, and proprietary methodologies.
+
+## Why IP matters
+
+IP creates enterprise value, differentiates your practice, and provides opportunities for growth beyond clinical production.
+
+## How Dental Strategies uses IP
+
+Dental Strategies transforms expertise into frameworks, systems, and educational resources that help dentists achieve sustainable success.
+
+## How Practice Transitions Institute uses IP
+
+Practice Transitions Institute leverages proven transition methodologies and decades of experience to improve outcomes for buyers and sellers.
+
+## Five steps to build your dental IP
+
+1. Identify your unique expertise.
+2. Document systems.
+3. Protect assets.
+4. Package knowledge.
+5. Scale and monetize.
+
+Every dentist is an intellectual property company. The future belongs to those who intentionally create, capture, and leverage their knowledge.`,
+  },
+  {
     id: 41,
     title: "How to Sell a Dental Practice: A Step-by-Step Guide",
     excerpt:
