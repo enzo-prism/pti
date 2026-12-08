@@ -410,6 +410,18 @@ describe("events dataset", () => {
     expect(sacramentoIndex).toBeLessThan(firstPastIndex);
   });
 
+  it("closes the Insurance Untangled webinar at 11 AM Pacific without claiming a sellout", () => {
+    const id = "insurance-untangled-2027-playbook";
+    const before = new Date("2026-12-09T10:59:59-08:00");
+    const after = new Date("2026-12-09T11:00:01-08:00");
+    expect(getUpcomingRawEvents(before).some((event) => event.id === id)).toBe(true);
+    expect(getUpcomingRawEvents(after).some((event) => event.id === id)).toBe(false);
+    expect(buildEventListing(after).find((event) => event.id === id)).toMatchObject({
+      isPast: true,
+      soldOut: false,
+    });
+  });
+
   it("marks every past listing entry as sold out and never an upcoming one", () => {
     const listing = buildEventListing(new Date("2026-11-03T12:00:00-08:00"));
 

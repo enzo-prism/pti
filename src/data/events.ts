@@ -53,6 +53,9 @@ export interface RawEvent {
   flyerImageAlt?: string;
   subtitle?: string;
   standalone?: boolean;
+  /** For programs with a confirmed closing time, archive at that instant. */
+  endsAt?: string;
+  pastStatus?: "Completed";
   speakers?: Array<{
     name: string;
     title: string;
@@ -127,6 +130,18 @@ const practiceTransitionEvents: RawEvent[] = practiceTransitionSeminarEvents.map
 );
 
 export const rawEvents: RawEvent[] = [
+  {
+    id: "insurance-untangled-2027-playbook",
+    title: "The 2027 Insurance Playbook",
+    date: "December 9, 2026",
+    time: "9:00 AM - 11:00 AM PT",
+    endsAt: "2026-12-09T11:00:00-08:00",
+    pastStatus: "Completed",
+    location: "Online · Noon to 2:00 PM Eastern",
+    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. Two CE credits. Contact Dr. Njo for registration details.",
+    type: "webinar",
+    registrationLink: `mailto:${MICHAEL_NJO_EMAIL}?subject=The%202027%20Insurance%20Playbook`,
+  },
   // Keep the Sacramento Panel of Experts dinner off PTI until after the seminar.
   {
     id: "panel-of-experts-orange-county-jan-2027",
@@ -316,11 +331,14 @@ export const rawEvents: RawEvent[] = [
 const compareDinnerPriority = (a: RawEvent, b: RawEvent): number =>
   Number(a.type === "dinner") - Number(b.type === "dinner");
 
+const hasEventEnded = (event: RawEvent, now: Date) =>
+  event.endsAt ? now.getTime() >= Date.parse(event.endsAt) : isEventPast(event.date, now);
+
 export const getUpcomingRawEvents = (
   referenceDate: Date = new Date()
 ): RawEvent[] =>
   sortEventDates(
-    rawEvents.filter((event) => !isEventPast(event.date, referenceDate))
+    rawEvents.filter((event) => !hasEventEnded(event, referenceDate))
   )
     .sort(compareDinnerPriority)
     .map((event) => {
@@ -341,7 +359,7 @@ export interface ListedEventDate {
 
 export interface ListedEvent extends RawEvent {
   isPast: boolean;
-  /** Past events are presented as sold out on /events. */
+  /** Whether the archive displays a sold-out badge for this program. */
   soldOut: boolean;
   isEventGroup?: boolean;
   eventDates?: ListedEventDate[];
@@ -357,11 +375,11 @@ export const buildEventListing = (
   referenceDate: Date = new Date()
 ): ListedEvent[] => {
   const processedEvents: ListedEvent[] = rawEvents.map((event) => {
-    const isPast = isEventPast(event.date, referenceDate);
+    const isPast = hasEventEnded(event, referenceDate);
     return {
       ...event,
       isPast,
-      soldOut: isPast,
+      soldOut: isPast && event.pastStatus !== "Completed",
     };
   });
 
