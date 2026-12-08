@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Section, SectionTitle, SectionSubtitle } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
@@ -68,6 +69,27 @@ export function ContributedBooks() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-8 space-y-3">
+          <h3 className="text-xl font-semibold">An endorsement for Dr. Len Tau</h3>
+          <blockquote className="max-w-3xl border-l-2 border-current pl-4">
+            “Dr. Len Tau provides a practical roadmap for turning satisfied patients into raving
+            advocates, creating sustainable growth and a stronger, more valuable practice.”
+            <footer className="mt-2 text-sm">Michael A. Njo, DDS</footer>
+          </blockquote>
+        </div>
+        <div className="mt-8 space-y-3">
+          <h3 className="text-xl font-semibold">Selected writing by Dr. Njo</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link className="underline underline-offset-4" href="/blog/creating-culture-todays-dental-offices">Creating Culture in Today’s Dental Offices</Link> — written for <i>The Mouthpiece</i> of the San Mateo County Dental Society.</li>
+            <li><Link className="underline underline-offset-4" href="/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</Link> — on giving back to the dental profession.</li>
+            <li><Link className="underline underline-offset-4" href="/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</Link> — on passing practice knowledge to the next owner.</li>
+          </ul>
+          <h3 className="pt-4 text-xl font-semibold">Reviews and features</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Howard Farran’s Dentaltown review</Link> — Dr. Njo shares what the review meant to him.</li>
+            <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
+          </ul>
         </div>
       </div>
     </Section>

@@ -14,8 +14,8 @@ export const HANDBOOK_PERSONAL_VIDEO = {
     "Dr. Njo introduces the Second Edition, talks about carrying on Hy Smith's work, the Amazon #1 ranking, Dr. Glenn Vo's foreword, and the myth that a practice is worth 70% of collections.",
   uploadDate: "2026-12-03",
   durationIso: "PT2M6S",
-  byteLength: 12_316_462,
-  sha256: "e88134057414da8a2c28769da4cb8a7472fd013fc98ed1d4a306d6e773f35c69",
+  byteLength: 16_956_513,
+  sha256: "2f99b610b4043dcb54a86a978d3e85961499af019cbf866500685ff7b4762292",
 } as const;
 
 /**
