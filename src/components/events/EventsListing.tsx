@@ -102,8 +102,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
               <div key="previous-events-heading" className="pt-10 pb-2">
                 <SectionTitle>Previous Events</SectionTitle>
                 <SectionSubtitle>
-                  Every program below has already taken place and sold out,
-                  including our 2025 events.
+                  Browse previous programs and event dates.
                 </SectionSubtitle>
               </div>
             ) : null;
@@ -152,7 +151,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
               {/* Status Banner */}
               {event.isPast ? (
                 <div className="absolute top-0 left-0 right-0 z-20 rounded-t-xl bg-gray-700 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-                  Sold Out
+                  {event.soldOut ? "Sold Out" : "Completed"}
                 </div>
               ) : (
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary/70"></div>
@@ -178,7 +177,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                       </span>
                       {event.isPast ? (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gray-700 text-white border border-gray-700">
-                          Sold Out
+                          {event.soldOut ? "Sold Out" : "Completed"}
                         </span>
                       ) : (
                         <span
