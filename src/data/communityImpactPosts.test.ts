@@ -13,7 +13,12 @@ const getPost = (slug: string) => {
 describe("community impact posts", () => {
   it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review with his December 10 Dentaltown graphic and social links", () => {
     const post = getPost("dr-howard-farran-reviews-second-edition");
-    expect(post).toMatchObject({ id: 57, date: "2026-12-07", author: "Michael Njo, DDS" });
+    expect(post).toMatchObject({
+      id: 57,
+      title: "Howard Farran Dentaltown Review",
+      date: "2026-12-10",
+      author: "Michael Njo, DDS",
+    });
     expect(post.byline).toBe("Dr. Njo");
     expect(post.content).toContain("Dr. Howard Farran’s review of the second edition");
     expect(post.content).toContain("Most dentists will sell a practice once.");
@@ -30,6 +35,11 @@ describe("community impact posts", () => {
       expect(post.content).toContain(url);
     }
     expect(existsSync(resolve(process.cwd(), `public${post.featuredImage}`))).toBe(true);
+    expect(
+      existsSync(
+        resolve(process.cwd(), "public/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.png")
+      )
+    ).toBe(true);
     expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
     expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
   });

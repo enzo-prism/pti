@@ -5,20 +5,20 @@ export const communityImpactPosts: Array<
 > = [
   {
     id: 57,
-    title: "Dr. Howard Farran Reviews the Second Edition of My Handbook",
+    title: "Howard Farran Dentaltown Review",
     excerpt:
-      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
+      "Dr. Njo thanks Dr. Howard Farran for his Dentaltown review of the Second Edition and for urging dentists to ask transition questions early.",
     category: "Community Impact",
-    date: "2026-12-07",
+    date: "2026-12-10",
     readTime: "2 min read",
     gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
     slug: "dr-howard-farran-reviews-second-edition",
     dateModified: "2026-12-10",
     author: "Michael Njo, DDS",
     byline: "Dr. Njo",
-    metaTitle: "Dr. Howard Farran Reviews the Second Edition | PTI",
+    metaTitle: "Howard Farran Dentaltown Review",
     metaDescription:
-      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
+      "Dr. Njo thanks Dr. Howard Farran for his Dentaltown review of the Second Edition and for urging dentists to ask transition questions early.",
     featuredImage: "/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.webp",
     featuredImageAlt:
       "Dentaltown graphic with Dr. Howard Farran and the quote “If the selling dentist leaves on Friday, how much of the business will still be there on Monday?” beside the Dental Practice Transitions Handbook, Second Edition",
