@@ -2,6 +2,7 @@ import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
 import {
   SecondEditionFormatLinks,
+  SecondEditionPublishedEyebrow,
   SecondEditionPurchaseButtons,
 } from "@/components/resources/SecondEditionFormats";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
@@ -20,8 +21,6 @@ import {
   HANDBOOK_PATH,
   SECOND_BOOK_PATH,
   SECOND_EDITION_KINDLE_URL,
-  SECOND_EDITION_PUBLISHED_ISO,
-  SECOND_EDITION_PUBLISHED_LABEL,
 } from "@/lib/constants";
 
 const Books = () => {
@@ -70,10 +69,7 @@ const Books = () => {
 
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:text-sm">
-              Second Edition · Published{" "}
-              <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
-                {SECOND_EDITION_PUBLISHED_LABEL}
-              </time>
+              Second Edition · <SecondEditionPublishedEyebrow />
             </p>
             <SectionTitle className="mb-4 text-left">
               The Second Edition, Paperback &amp; Kindle

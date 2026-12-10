@@ -18,9 +18,11 @@ import {
   BOOKS_PATH,
   SECOND_BOOK_PATH,
   SECOND_EDITION_KINDLE_URL,
-  SECOND_EDITION_PAPERBACK_ASIN,
-  SECOND_EDITION_PAPERBACK_ISBN13,
-  SECOND_EDITION_PAPERBACK_URL,
+    SECOND_EDITION_PAPERBACK_ASIN,
+    SECOND_EDITION_PAPERBACK_ISBN13,
+    SECOND_EDITION_PAPERBACK_PUBLISHED_ISO,
+    SECOND_EDITION_PAPERBACK_URL,
+    SECOND_EDITION_PUBLISHED_ISO,
 } from "@/lib/constants";
 import { HANDBOOK_PERSONAL_VIDEO } from "./bookTrailer";
 import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
@@ -207,13 +209,19 @@ describe("handbook second-edition personal video", () => {
     );
   });
 
-  it("lists Paperback & Kindle with separate Amazon ASINs", () => {
+  it("lists Paperback & Kindle with separate Amazon ASINs and dates", () => {
     const html = renderToStaticMarkup(createElement(Books));
     expect(html).toContain("Paperback &amp; Kindle");
     expect(html).toContain(`href="${SECOND_EDITION_PAPERBACK_URL}"`);
     expect(html).toContain(`href="${SECOND_EDITION_KINDLE_URL}"`);
     expect(html).toContain("Buy paperback");
     expect(html).toContain("Buy Kindle");
+    expect(html).toContain(`dateTime="${SECOND_EDITION_PAPERBACK_PUBLISHED_ISO}"`);
+    expect(html).toContain(`dateTime="${SECOND_EDITION_PUBLISHED_ISO}"`);
+    const paperbackTime = html.indexOf(`dateTime="${SECOND_EDITION_PAPERBACK_PUBLISHED_ISO}"`);
+    const kindleTime = html.indexOf(`dateTime="${SECOND_EDITION_PUBLISHED_ISO}"`);
+    expect(paperbackTime).toBeGreaterThan(-1);
+    expect(kindleTime).toBeGreaterThan(paperbackTime);
   });
 
   it("does not put the handbook video on About", () => {
@@ -272,8 +280,10 @@ describe("handbook second-edition personal video", () => {
       workExample: Array<Record<string, unknown>>;
       sameAs: string[];
       bookFormat?: string;
+      datePublished?: string;
     };
     expect(second.bookFormat).toBeUndefined();
+    expect(second.datePublished).toBe(SECOND_EDITION_PAPERBACK_PUBLISHED_ISO);
     expect(second.sameAs).toEqual(
       expect.arrayContaining([
         SECOND_EDITION_KINDLE_URL,
@@ -291,12 +301,17 @@ describe("handbook second-edition personal video", () => {
     expect(paperback).toMatchObject({
       isbn: SECOND_EDITION_PAPERBACK_ISBN13,
       url: SECOND_EDITION_PAPERBACK_URL,
+      datePublished: SECOND_EDITION_PAPERBACK_PUBLISHED_ISO,
       identifier: {
         "@type": "PropertyValue",
         propertyID: "ASIN",
         value: SECOND_EDITION_PAPERBACK_ASIN,
       },
     });
+    const kindle = second.workExample.find(
+      (example) => example.bookFormat === "https://schema.org/EBook",
+    );
+    expect(kindle).toMatchObject({ datePublished: SECOND_EDITION_PUBLISHED_ISO });
     expect(JSON.stringify(second)).not.toMatch(/"price"/i);
     expect(JSON.stringify(second)).not.toContain("Offer");
   });

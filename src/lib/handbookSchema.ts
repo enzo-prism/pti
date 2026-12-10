@@ -101,7 +101,7 @@ export function handbookEditions() {
       name: `${HANDBOOK_NAME}, Second Edition`,
       alternativeHeadline: HANDBOOK_SUBTITLE,
       bookEdition: "Second edition",
-      datePublished: SECOND_EDITION_PUBLISHED_ISO,
+      datePublished: SECOND_EDITION_PAPERBACK_PUBLISHED_ISO,
       inLanguage: "en",
       url: buildAbsoluteUrl(SECOND_BOOK_PATH),
       ...(sameAs.length ? { sameAs } : {}),

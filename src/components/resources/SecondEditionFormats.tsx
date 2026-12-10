@@ -3,8 +3,28 @@ import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   SECOND_EDITION_KINDLE_URL,
+  SECOND_EDITION_PAPERBACK_PUBLISHED_ISO,
+  SECOND_EDITION_PAPERBACK_PUBLISHED_LABEL,
   SECOND_EDITION_PAPERBACK_URL,
+  SECOND_EDITION_PUBLISHED_ISO,
+  SECOND_EDITION_PUBLISHED_LABEL,
 } from "@/lib/constants";
+
+/** Format-specific Amazon publication dates; do not date both formats as Kindle. */
+export function SecondEditionPublishedEyebrow() {
+  return (
+    <>
+      Paperback{" "}
+      <time dateTime={SECOND_EDITION_PAPERBACK_PUBLISHED_ISO}>
+        {SECOND_EDITION_PAPERBACK_PUBLISHED_LABEL}
+      </time>
+      {" · "}Kindle{" "}
+      <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
+        {SECOND_EDITION_PUBLISHED_LABEL}
+      </time>
+    </>
+  );
+}
 
 /** Linked “Paperback & Kindle” line for Second Edition purchase copy. */
 export function SecondEditionFormatLinks({

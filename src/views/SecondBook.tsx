@@ -2,6 +2,7 @@ import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
 import {
   SecondEditionFormatLinks,
+  SecondEditionPublishedEyebrow,
   SecondEditionPurchaseButtons,
 } from "@/components/resources/SecondEditionFormats";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
@@ -75,11 +76,7 @@ const SecondBook = () => {
       <section className="bg-gradient-to-b from-accent to-white px-4 pt-10 pb-12 md:pt-16 md:pb-16">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:text-sm">
-            Published{" "}
-            <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
-              {SECOND_EDITION_PUBLISHED_LABEL}
-            </time>{" "}
-            · Paperback &amp; Kindle
+            <SecondEditionPublishedEyebrow />
           </p>
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             Dental Practice Transitions Handbook, Second Edition

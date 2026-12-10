@@ -1,4 +1,5 @@
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
+import { SecondEditionPublishedEyebrow } from "@/components/resources/SecondEditionFormats";
 import { TransitionStories } from "@/components/TransitionStories";
 import Link from "next/link";
 import Image from "next/image";
@@ -37,7 +38,7 @@ const resources = [
     icon: <BookOpen className="h-6 w-6 text-slate-600" />,
     title: "Handbook, Second Edition",
     description:
-      "Now on Kindle: the expanded handbook, with a foreword by Dr. Glenn Vo, new advisor material, and new appendices.",
+      "Paperback and Kindle: the expanded handbook, with a foreword by Dr. Glenn Vo, new advisor material, and new appendices.",
     href: SECOND_BOOK_PATH,
     cta: "About the second edition",
   },
@@ -125,7 +126,7 @@ const Resources = () => {
           </div>
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80">
-              Published <time dateTime="2026-11-17">November 17, 2026</time>
+              <SecondEditionPublishedEyebrow />
             </p>
             <h2 className="text-2xl font-bold leading-tight md:text-3xl">
               Dental Practice Transitions Handbook, Second Edition
