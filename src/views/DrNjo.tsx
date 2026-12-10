@@ -91,7 +91,8 @@ const DrNjo = () => {
                   >
                     Dental Practice Transitions Handbook, Second Edition
                   </a>{" "}
-                  is now on Kindle and reached #1 Best Seller in Dentistry on
+                  is now in paperback and Kindle and reached #1 Best Seller in
+                  Dentistry on
                   Amazon. Compare both editions on the{" "}
                   <a
                     href={BOOKS_PATH}
@@ -275,7 +276,7 @@ const DrNjo = () => {
                   <a href={HANDBOOK_PATH}>View the Handbook</a>
                 </Button>
                 <Button asChild variant="outline">
-                  <a href={SECOND_BOOK_PATH}>Second edition, now on Kindle</a>
+                  <a href={SECOND_BOOK_PATH}>Second edition, paperback &amp; Kindle</a>
                 </Button>
                 <Button asChild variant="outline" className="sm:col-span-2">
                   <a href={PODCAST_INTERVIEW_PATH}>

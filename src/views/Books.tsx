@@ -1,5 +1,9 @@
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
+import {
+  SecondEditionFormatLinks,
+  SecondEditionPurchaseButtons,
+} from "@/components/resources/SecondEditionFormats";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import { ContributedBooks } from "@/components/resources/ContributedBooks";
 import Link from "next/link";
@@ -15,7 +19,6 @@ import {
   DENTAL_TRANSITIONS_HANDBOOK_URL,
   HANDBOOK_PATH,
   SECOND_BOOK_PATH,
-  SECOND_EDITION_KINDLE_PRICE,
   SECOND_EDITION_KINDLE_URL,
   SECOND_EDITION_PUBLISHED_ISO,
   SECOND_EDITION_PUBLISHED_LABEL,
@@ -29,8 +32,12 @@ const Books = () => {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:text-sm">
             Books by Dr. Michael Njo
           </p>
-          <h1 className="text-3xl font-bold leading-tight md:text-5xl">
-            Dental Practice Transitions Handbook
+          <h1 className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-3xl font-bold leading-tight md:text-5xl">
+            <span>Dental Practice Transitions Handbook</span>
+            <BestSellerBadge
+              variant="hero"
+              href={SECOND_EDITION_KINDLE_URL}
+            />
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
             Dr. Michael Njo&apos;s practical guide to buying, selling, and
@@ -46,7 +53,7 @@ const Books = () => {
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="rounded-2xl border border-gray-200 bg-slate-50 p-4 shadow-sm sm:p-6">
-            <BestSellerBadge />
+            <BestSellerBadge href={SECOND_EDITION_KINDLE_URL} />
             <Image
               src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
               alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo"
@@ -69,60 +76,31 @@ const Books = () => {
               </time>
             </p>
             <SectionTitle className="mb-4 text-left">
-              The Second Edition, now on Kindle
+              The Second Edition, Paperback &amp; Kindle
             </SectionTitle>
             <SectionSubtitle className="mb-6 text-left">
               A Blueprint for Buying and Selling Healthcare Practices in
               Different Economic Climates. The title and subtitle stay the
               same. The content grows.
             </SectionSubtitle>
-            <p className="mb-6 text-base leading-relaxed text-gray-600">
+            <p className="mb-4 text-base leading-relaxed text-gray-600">
               A substantially expanded and rewritten 6 x 9 edition of the
               handbook, with a new foreword by Dr. Glenn Vo, new advisor
               material, and new appendices of practical checklists and
               reference material for the current market. Edited by Catrise
               Austin, it reached #1 Best Seller in Dentistry on Amazon shortly
-              after launch. The Kindle edition is currently{" "}
-              {SECOND_EDITION_KINDLE_PRICE}.
+              after launch.
             </p>
-            {SECOND_EDITION_KINDLE_URL ? (
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg">
-                  <a
-                    href={SECOND_EDITION_KINDLE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Buy on Kindle
-                    <ExternalLink
-                      className="ml-2 h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </Button>
+            <SecondEditionFormatLinks className="mb-6 text-base leading-relaxed text-gray-600" />
+            <SecondEditionPurchaseButtons
+              extra={
                 <Button asChild size="lg" variant="outline">
                   <Link href={SECOND_BOOK_PATH}>
                     About the Second Edition
                   </Link>
                 </Button>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <Button asChild size="lg">
-                    <Link href={SECOND_BOOK_PATH}>
-                      About the Second Edition
-                    </Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <Link href="/contact">Ask about the second edition</Link>
-                  </Button>
-                </div>
-                <p className="mt-4 text-sm text-gray-500">
-                  Ask Dr. Njo&apos;s team for the current purchase link.
-                </p>
-              </>
-            )}
+              }
+            />
           </div>
         </div>
       </Section>

@@ -7,7 +7,7 @@ import { SECOND_BOOK_PATH } from "@/lib/constants";
 
 const title = "Dental Practice Transitions Handbook, Second Edition";
 const description =
-  "Dr. Michael Njo's expanded handbook, now on Kindle. It reached #1 Best Seller in Dentistry on Amazon and adds a foreword by Dr. Glenn Vo.";
+  "Dr. Michael Njo's expanded handbook, in paperback and Kindle. It reached #1 Best Seller in Dentistry on Amazon and adds a foreword by Dr. Glenn Vo.";
 const path = SECOND_BOOK_PATH;
 const faqSchema = buildFAQSchema(secondBookFaqs);
 

@@ -132,7 +132,8 @@ const Resources = () => {
             </h2>
             <p className="mt-3 text-gray-600 leading-relaxed">
               The expanded second edition of Dr. Michael Njo&apos;s handbook is
-              now on Kindle and reached #1 Best Seller in Dentistry on Amazon.
+              now in paperback and Kindle and reached #1 Best Seller in
+              Dentistry on Amazon.
               It adds a new foreword by Dr. Glenn Vo, new advisor material, and
               new appendices.
             </p>

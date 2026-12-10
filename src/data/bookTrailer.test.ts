@@ -1,19 +1,28 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Books from "@/views/Books";
 import SecondBook from "@/views/SecondBook";
 import { leaders } from "@/views/About";
+import About from "@/views/About";
 import { buildPageJsonLd } from "@/lib/seo";
 import {
+  handbookEditions,
   handbookPersonalVideo,
   SECOND_EDITION_BOOK_ID,
 } from "@/lib/handbookSchema";
-import { BOOKS_PATH, SECOND_BOOK_PATH } from "@/lib/constants";
-import { HANDBOOK_SHORT_TRAILER, HANDBOOK_PERSONAL_VIDEO } from "./bookTrailer";
+import {
+  BOOKS_PATH,
+  SECOND_BOOK_PATH,
+  SECOND_EDITION_KINDLE_URL,
+  SECOND_EDITION_PAPERBACK_ASIN,
+  SECOND_EDITION_PAPERBACK_ISBN13,
+  SECOND_EDITION_PAPERBACK_URL,
+} from "@/lib/constants";
+import { HANDBOOK_PERSONAL_VIDEO } from "./bookTrailer";
 import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
 import Resources from "@/views/Resources";
 import { SECOND_EDITION_COVER } from "./handbookCover";
@@ -27,6 +36,14 @@ const videoMarkup = (html: string) => {
   expect(match, "expected a native video player").not.toBeNull();
   return match![0];
 };
+
+const TRAILER_LEFTOVERS = [
+  "HANDBOOK_SHORT_TRAILER",
+  "book-trailer-short",
+  "The right time to buy",
+  "Watch the book trailer",
+  "dental-practice-transitions-handbook-trailer",
+];
 
 describe("handbook second-edition personal video", () => {
   it("ships the 720p mp4, WebP poster, and English captions", async () => {
@@ -52,38 +69,63 @@ describe("handbook second-edition personal video", () => {
     expect(existsSync(captionsFile)).toBe(true);
     expect(readFileSync(captionsFile, "utf8")).toMatch(/^WEBVTT/m);
     expect(readFileSync(captionsFile, "utf8")).toContain("Hy Smith");
+  });
 
+  it("does not ship or render the 31s trailer or its posters on /books or /about", () => {
+    expect(
+      existsSync(publicPath("/videos/dental-practice-transitions-handbook-trailer.mp4")),
+    ).toBe(false);
+    expect(
+      existsSync(
+        publicPath("/videos/dental-practice-transitions-handbook-trailer-poster.webp"),
+      ),
+    ).toBe(false);
     expect(
       existsSync(
         publicPath(
-          "/videos/dental-practice-transitions-handbook-trailer-poster.webp",
+          "/videos/dental-practice-transitions-handbook-trailer-cover-poster.webp",
         ),
       ),
     ).toBe(false);
+
+    for (const view of [SecondBook, Books, About]) {
+      const html = renderToStaticMarkup(createElement(view));
+      expect(html).not.toContain("book-trailer-short");
+      expect(html).not.toContain("Watch the book trailer");
+      expect(html).not.toContain("The right time to buy");
+      expect(html).not.toContain("dental-practice-transitions-handbook-trailer");
+      const videos = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/g) ?? [];
+      if (view === About) {
+        expect(videos).toHaveLength(0);
+      } else {
+        expect(videos).toHaveLength(1);
+        expect(videos[0]).toContain(HANDBOOK_PERSONAL_VIDEO.src);
+      }
+    }
   });
 
-  it("keeps the byte-identical 31s trailer as a secondary player with the cover poster", async () => {
-    const trailerFile = publicPath(HANDBOOK_SHORT_TRAILER.src);
-    expect(statSync(trailerFile).size).toBe(HANDBOOK_SHORT_TRAILER.byteLength);
-    expect(createHash("sha256").update(readFileSync(trailerFile)).digest("hex")).toBe(
-      HANDBOOK_SHORT_TRAILER.sha256,
-    );
-    const poster = await sharp(publicPath(HANDBOOK_SHORT_TRAILER.posterSrc)).metadata();
-    expect(poster.format).toBe("webp");
-    expect([poster.width, poster.height]).toEqual([1920, 1080]);
-
-    for (const view of [SecondBook, Books]) {
-      const html = renderToStaticMarkup(createElement(view));
-      const videos = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/g) ?? [];
-      expect(videos).toHaveLength(2);
-      const trailer = videos[1];
-      expect(trailer).toContain(`src="${HANDBOOK_SHORT_TRAILER.src}"`);
-      expect(trailer).toContain(`poster="${HANDBOOK_SHORT_TRAILER.posterSrc}"`);
-      expect(trailer).toContain(`aria-label="${HANDBOOK_SHORT_TRAILER.label}"`);
-      expect(trailer).toContain('preload="metadata"');
-      expect(trailer).not.toContain("autoplay");
-      expect(html).toContain(HANDBOOK_SHORT_TRAILER.heading);
+  it("leaves no trailer identifier in source, except this test file", () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+        entry.isDirectory()
+          ? walk(join(dir, entry.name))
+          : [join(dir, entry.name)],
+      );
+    const roots = [join(process.cwd(), "src"), join(process.cwd(), "public")];
+    const hits: string[] = [];
+    for (const root of roots) {
+      for (const file of walk(root)) {
+        if (file.endsWith(".mp4") || file.endsWith(".webp") || file.endsWith(".jpg")) continue;
+        if (file.endsWith("bookTrailer.test.ts")) continue;
+        const text = readFileSync(file, "utf8");
+        for (const leftover of TRAILER_LEFTOVERS) {
+          if (text.includes(leftover)) {
+            hits.push(`${relative(process.cwd(), file)}: ${leftover}`);
+          }
+        }
+      }
     }
+    expect(hits).toEqual([]);
   });
 
   it("shows the #1 Best Seller badge on Second Edition covers, never on the first edition", () => {
@@ -140,9 +182,6 @@ describe("handbook second-edition personal video", () => {
       expect(html).toContain("Amazon #1 ranking");
       expect(html).toContain("Glenn Vo");
       expect(html).toContain("70% of collections");
-      expect(html.indexOf(HANDBOOK_PERSONAL_VIDEO.src)).toBeLessThan(
-        html.indexOf(HANDBOOK_SHORT_TRAILER.src),
-      );
       expect(html).toContain('data-best-seller-badge=""');
       expect(html).toContain(BEST_SELLER_BADGE_LABEL);
 
@@ -166,6 +205,15 @@ describe("handbook second-edition personal video", () => {
     expect(html).toContain(
       "A published framework for high-stakes ownership decisions",
     );
+  });
+
+  it("lists Paperback & Kindle with separate Amazon ASINs", () => {
+    const html = renderToStaticMarkup(createElement(Books));
+    expect(html).toContain("Paperback &amp; Kindle");
+    expect(html).toContain(`href="${SECOND_EDITION_PAPERBACK_URL}"`);
+    expect(html).toContain(`href="${SECOND_EDITION_KINDLE_URL}"`);
+    expect(html).toContain("Buy paperback");
+    expect(html).toContain("Buy Kindle");
   });
 
   it("does not put the handbook video on About", () => {
@@ -216,5 +264,40 @@ describe("handbook second-edition personal video", () => {
           "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition-poster.webp?v=2",
       });
     }
+  });
+
+  it("emits Paperback and Kindle workExample nodes on the Second Edition Book", () => {
+    const editions = handbookEditions();
+    const second = editions.find((book) => book["@id"] === SECOND_EDITION_BOOK_ID) as {
+      workExample: Array<Record<string, unknown>>;
+      sameAs: string[];
+      bookFormat?: string;
+    };
+    expect(second.bookFormat).toBeUndefined();
+    expect(second.sameAs).toEqual(
+      expect.arrayContaining([
+        SECOND_EDITION_KINDLE_URL,
+        SECOND_EDITION_PAPERBACK_URL,
+      ]),
+    );
+    const formats = second.workExample.map((example) => example.bookFormat);
+    expect(formats).toEqual([
+      "https://schema.org/EBook",
+      "https://schema.org/Paperback",
+    ]);
+    const paperback = second.workExample.find(
+      (example) => example.bookFormat === "https://schema.org/Paperback",
+    );
+    expect(paperback).toMatchObject({
+      isbn: SECOND_EDITION_PAPERBACK_ISBN13,
+      url: SECOND_EDITION_PAPERBACK_URL,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "ASIN",
+        value: SECOND_EDITION_PAPERBACK_ASIN,
+      },
+    });
+    expect(JSON.stringify(second)).not.toMatch(/"price"/i);
+    expect(JSON.stringify(second)).not.toContain("Offer");
   });
 });

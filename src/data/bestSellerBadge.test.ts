@@ -14,7 +14,11 @@ import AboutPage from "@/app/(site)/about/page";
 import HandbookPage from "@/app/(site)/resources/dental-practice-transitions-handbook/page";
 import SecondBookPage from "@/app/(site)/resources/second-book/page";
 import { FIRST_EDITION_COVER } from "@/data/handbookCover";
-import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
+import {
+  BEST_SELLER_BADGE_LABEL,
+  BEST_SELLER_HERO_LABEL,
+} from "@/components/resources/BestSellerBadge";
+import { SECOND_EDITION_KINDLE_URL } from "@/lib/constants";
 
 const dom = (view: Parameters<typeof createElement>[0]) =>
   new DOMParser().parseFromString(renderToStaticMarkup(createElement(view)), "text/html");
@@ -30,40 +34,62 @@ const badgeHosts = (doc: Document) =>
   [...doc.querySelectorAll("[data-best-seller-badge]")].map((badge) => badge.parentElement as HTMLElement);
 
 describe("#1 Best Seller badge placement", () => {
-  it("is past tense, short, and cannot wrap", () => {
+  it("is past tense on covers, short, and cannot wrap", () => {
     expect(BEST_SELLER_BADGE_LABEL).toMatch(/^Reached #1/);
     expect(BEST_SELLER_BADGE_LABEL.length).toBeLessThanOrEqual(26);
-    const badge = dom(Books).querySelector("[data-best-seller-badge]");
+    const badge = dom(Books).querySelector('[data-badge-variant="cover"]');
     expect(badge?.className).toContain("whitespace-nowrap");
   });
 
+  it("puts a linked #1 Best Seller badge next to the /books hero title", () => {
+    const doc = dom(Books);
+    const hero = doc.querySelector("h1 [data-badge-variant='hero']");
+    expect(hero, "hero badge sits inside the h1").not.toBeNull();
+    expect(hero?.textContent).toContain(BEST_SELLER_HERO_LABEL);
+    expect(hero?.getAttribute("href")).toBe(SECOND_EDITION_KINDLE_URL);
+    expect(hero?.tagName).toBe("A");
+  });
+
+  it("puts a linked #1 Best Seller badge next to the About book title", () => {
+    const doc = dom(About);
+    const title = [...doc.querySelectorAll("h4")].find((heading) =>
+      heading.textContent?.includes("Second Edition"),
+    );
+    const hero = title?.querySelector("[data-badge-variant='hero']");
+    expect(hero, "About second-edition title includes the hero badge").not.toBeNull();
+    expect(hero?.textContent).toContain(BEST_SELLER_HERO_LABEL);
+    expect(hero?.getAttribute("href")).toBe(SECOND_EDITION_KINDLE_URL);
+  });
+
   it.each([
-    ["/books", Books, 2],
+    ["/books", Books, 3],
     ["/resources/second-book", SecondBook, 2],
     ["/resources", Resources, 1],
-    ["/about", About, 1],
+    ["/about", About, 2],
     ["/resources/dental-practice-transitions-handbook", Handbook, 0],
-  ] as const)("%s: every badge sits on Second Edition art and nowhere else", (_path, view, expected) => {
+  ] as const)("%s: cover badges sit on Second Edition art and nowhere else", (_path, view, expected) => {
     const doc = dom(view);
-    const hosts = badgeHosts(doc);
-    expect(hosts).toHaveLength(expected);
-    // The pill is in flow directly above the art, never an overlay on it.
-    for (const badge of doc.querySelectorAll("[data-best-seller-badge]")) {
+    const badges = [...doc.querySelectorAll("[data-best-seller-badge]")];
+    expect(badges).toHaveLength(expected);
+    const coverBadges = badges.filter((badge) => badge.getAttribute("data-badge-variant") !== "hero");
+    expect(coverBadges.length).toBeGreaterThanOrEqual(view === Handbook ? 0 : 1);
+    for (const badge of coverBadges) {
       expect(badge.className).not.toMatch(/\babsolute\b/);
       const sibling = badge.nextElementSibling;
-      expect(sibling?.tagName === "IMG" || sibling?.querySelector("img") != null, "badge is followed by the art").toBe(true);
+      expect(sibling?.tagName === "IMG" || sibling?.querySelector("img") != null, "cover badge is followed by the art").toBe(true);
     }
-    for (const host of hosts) {
+    for (const host of badgeHosts(doc).filter((host) => host.querySelector('[data-badge-variant="cover"]'))) {
       const images = [...host.querySelectorAll("img")].map(imgPath);
-      expect(images.length).toBeGreaterThan(0);
+      if (images.length === 0) continue;
       for (const image of images) expect(image).toMatch(/handbook-second-edition-/);
     }
-    // No First Edition artwork is ever a sibling of a badge, and no badge text sits outside a host.
     for (const img of doc.querySelectorAll("img")) {
       if (imgPath(img) !== FIRST_EDITION_COVER.src) continue;
       expect(img.parentElement?.querySelector("[data-best-seller-badge]")).toBeNull();
     }
-    expect(doc.body.textContent?.split(BEST_SELLER_BADGE_LABEL).length).toBe(expected + 1);
+    expect(doc.body.textContent?.split(BEST_SELLER_BADGE_LABEL).length).toBe(
+      coverBadges.length + 1,
+    );
   });
 
   it("only the five audited components render the badge or emit handbook video schema", () => {

@@ -72,7 +72,7 @@ const Handbook = () => {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href={SECOND_BOOK_PATH}>Second edition, now on Kindle</Link>
+                <Link href={SECOND_BOOK_PATH}>Second edition, paperback &amp; Kindle</Link>
               </Button>
             </div>
           </div>
