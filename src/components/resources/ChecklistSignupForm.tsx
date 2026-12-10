@@ -1,7 +1,7 @@
 "use client";
 
 import { addLeadAttribution } from "@/lib/leadAttribution";
-import { submitLeadForm } from "@/lib/formSubmission";
+import { liveLeadFormAction, submitLeadForm } from "@/lib/formSubmission";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { BookMeetingButton } from "@/components/BookMeetingButton";
+import { PreviewFormNotice } from "@/components/forms/PreviewFormNotice";
 import { PrintChecklistButton } from "@/components/resources/PrintChecklistButton";
 import { PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/lib/constants";
 import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
@@ -107,6 +108,7 @@ export const ChecklistSignupForm = () => {
           clean PDF immediately. You can also talk through your readiness with
           Dr. Njo.
         </p>
+        <PreviewFormNotice className="mx-auto mt-4 max-w-md text-left" />
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <PrintChecklistButton />
           <BookMeetingButton
@@ -121,7 +123,7 @@ export const ChecklistSignupForm = () => {
 
   return (
     <form
-      action={FORMSPREE_ENDPOINT}
+      action={liveLeadFormAction(FORMSPREE_ENDPOINT)}
       method="POST"
       onSubmit={onSubmit}
       onFocusCapture={handleFirstInteraction}
@@ -134,6 +136,7 @@ export const ChecklistSignupForm = () => {
         Enter your email to unlock the print and Save as PDF button immediately.
         Educational emails are optional.
       </p>
+      <PreviewFormNotice className="mt-4" />
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">

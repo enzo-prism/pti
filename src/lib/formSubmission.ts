@@ -1,5 +1,15 @@
+import { isDevPreviewSite } from "@/lib/siteEnv";
+
+/** Native form action for no-JS fallback. Preview never points at Formspree. */
+export const liveLeadFormAction = (endpoint: string): string | undefined =>
+  isDevPreviewSite() ? undefined : endpoint;
+
 /** An HTML redirect/error page with a 200 status must not count as a lead. */
 export const submitLeadForm = async (endpoint: string, body: FormData | string) => {
+  if (isDevPreviewSite()) {
+    return;
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { Accept: "application/json", ...(typeof body === "string" ? { "Content-Type": "application/json" } : {}) },

@@ -1,22 +1,9 @@
 import type { MetadataRoute } from "next";
 import { CANONICAL_SITE_URL, buildAbsoluteUrl } from "@/lib/siteMetadata";
-
-const isProductionDeployment = () => {
-  const deploymentEnv =
-    process.env.NEXT_PUBLIC_VERCEL_ENV?.trim().toLowerCase() ??
-    process.env.VERCEL_ENV?.trim().toLowerCase();
-
-  if (deploymentEnv) {
-    return deploymentEnv === "production";
-  }
-
-  return process.env.NODE_ENV === "production";
-};
+import { isIndexableDeployment } from "@/lib/siteEnv";
 
 export default function robots(): MetadataRoute.Robots {
-  const isProduction = isProductionDeployment();
-
-  if (!isProduction) {
+  if (!isIndexableDeployment()) {
     return {
       rules: [
         {

@@ -1,5 +1,6 @@
 import { CANONICAL_SITE_URL } from "@/lib/siteMetadata";
 import { getAnalyticsConsent, isGoogleAnalyticsAllowed } from "@/lib/consent";
+import { isDevPreviewSite } from "@/lib/siteEnv";
 
 type GtagFunction = (
   command: "js" | "config" | "event" | "consent",
@@ -35,6 +36,10 @@ const RESERVED_CUSTOM_EVENT_NAMES = new Set(["click", "page_view"]);
 const CANONICAL_HOSTNAME = new URL(CANONICAL_SITE_URL).hostname.toLowerCase();
 
 const resolveProductionMode = (): boolean => {
+  if (isDevPreviewSite()) {
+    return false;
+  }
+
   const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV?.trim().toLowerCase();
   if (vercelEnv) {
     return vercelEnv === "production";
@@ -121,12 +126,14 @@ const ensureGtagBridge = (): AnalyticsWindow => {
  * deployments and local builds never report traffic to any provider.
  */
 export const isCanonicalProductionHost = (): boolean =>
+  !isDevPreviewSite() &&
   isProduction &&
   typeof window !== "undefined" &&
   isCanonicalHostname(window.location.hostname);
 
 export const shouldEnableAnalytics = (): boolean => {
   if (
+    isDevPreviewSite() ||
     !isProduction ||
     typeof window === "undefined" ||
     !isGoogleAnalyticsAllowed() ||
