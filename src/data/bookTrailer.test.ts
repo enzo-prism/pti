@@ -224,6 +224,21 @@ describe("handbook second-edition personal video", () => {
     expect(kindleTime).toBeGreaterThan(paperbackTime);
   });
 
+  it("adds a Press & Reviews card that links the Farran Dentaltown post", () => {
+    const html = renderToStaticMarkup(createElement(Books));
+    expect(html).toContain("Press &amp; Reviews");
+    expect(html).toContain("/blog/dr-howard-farran-reviews-second-edition");
+    expect(html).toContain("howard-farran-dentaltown-review.webp");
+    expect(html).toContain("howard-farran-dentaltown-review.png");
+    expect(html).toContain('type="image/webp"');
+    expect(html.indexOf("handbook-cover-spread.webp")).toBeLessThan(
+      html.indexOf("howard-farran-dentaltown-review.webp"),
+    );
+    expect(html.indexOf("howard-farran-dentaltown-review.webp")).toBeLessThan(
+      html.indexOf("contributed-books"),
+    );
+  });
+
   it("does not put the handbook video on About", () => {
     expect(JSON.stringify(leaders)).not.toContain(HANDBOOK_PERSONAL_VIDEO.src);
     expect(JSON.stringify(leaders)).not.toContain("njo-handbook-second-edition");

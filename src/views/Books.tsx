@@ -151,6 +151,52 @@ const Books = () => {
         </div>
       </Section>
 
+      <Section padding="compact">
+        <div className="mx-auto max-w-5xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:text-sm">
+            Press & Reviews
+          </p>
+          <SectionTitle className="mb-6 text-left">
+            Howard Farran on Dentaltown
+          </SectionTitle>
+          <article className="grid items-center gap-6 rounded-2xl border border-gray-200 bg-slate-50 p-5 shadow-sm md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:p-6">
+            <div className="overflow-hidden rounded-xl border border-gray-100 bg-white">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.webp"
+                />
+                <img
+                  src="/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.png"
+                  alt="Dentaltown graphic with Dr. Howard Farran and the quote “If the selling dentist leaves on Friday, how much of the business will still be there on Monday?” beside the Dental Practice Transitions Handbook, Second Edition"
+                  width={1080}
+                  height={1350}
+                  className="h-auto w-full object-contain"
+                />
+              </picture>
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-xl font-bold text-gray-900 md:text-2xl">
+                Howard Farran Dentaltown Review
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-gray-600">
+                Dr. Howard Farran reviewed the Second Edition on Dentaltown.
+                Read Dr. Njo&apos;s note on why that review, and the questions
+                Howard asked dentists to consider early, meant a great deal to
+                him.
+              </p>
+              <div className="mt-6">
+                <Button asChild size="lg">
+                  <Link href="/blog/dr-howard-farran-reviews-second-edition">
+                    Read the post
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </Section>
+
       <ContributedBooks />
 
       <Section>
