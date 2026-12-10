@@ -304,6 +304,14 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                   )}
                 </div>
 
+                {event.relatedLinks && (
+                  <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    {event.relatedLinks.map((link) => (
+                      <a key={link.href} href={link.href} className="font-semibold text-primary underline underline-offset-4">{link.label}</a>
+                    ))}
+                  </div>
+                )}
+
                 {event.speakers && event.speakers.length > 0 && (
                     <div className="mb-6">
                       <h4

@@ -47,6 +47,7 @@ export interface RawEvent {
   type: "webinar" | "seminar" | "workshop" | "conference" | "dinner";
   registrationLink: string;
   detailPath?: string;
+  relatedLinks?: { label: string; href: string }[];
   offerPrice?: number;
   offerPriceCurrency?: string;
   flyerImage?: string;
@@ -131,14 +132,46 @@ const practiceTransitionEvents: RawEvent[] = practiceTransitionSeminarEvents.map
 
 export const rawEvents: RawEvent[] = [
   {
+    id: "dental-entrepreneur-fest-2027",
+    title: "Dental Entrepreneur Fest 2027",
+    date: "January 16, 2027",
+    time: "Saturday program, 8 AM–5 PM Eastern",
+    timeZone: "America/New_York",
+    location: "Orlando, FL",
+    description: "Dr. Michael Njo is a panelist on Saturday, January 16, at Dental Entrepreneur Fest in Orlando. The weekend program continues on Sunday, January 17.",
+    type: "conference",
+    registrationLink: "https://dentalentrepreneurfest.com/",
+    pastStatus: "Completed",
+    relatedLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7535713930191548416/",
+      },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0mmhUgZeG6rufZwjpoyBASWqkM7s7e3MmhFosTg4BPKLHyrxNnPg6gZxmmDmKcDSAl&id=61585387898445",
+      },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/p/Dgpp-x_uucT/",
+      },
+    ],
+  },
+  {
     id: "insurance-untangled-2027-playbook",
+    relatedLinks: [
+      {
+        label: "Read the December 9 webinar reminder",
+        href: "/blog/insurance-playbook-webinar-reminder",
+      },
+    ],
     title: "The 2027 Insurance Playbook",
     date: "December 9, 2026",
     time: "9:00 AM - 11:00 AM PT",
     endsAt: "2026-12-09T11:00:00-08:00",
     pastStatus: "Completed",
     location: "Online · Noon to 2:00 PM Eastern",
-    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. Two CE credits. Contact Dr. Njo for registration details.",
+    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. The December 9 program offered two CE credits.",
     type: "webinar",
     registrationLink: `mailto:${MICHAEL_NJO_EMAIL}?subject=The%202027%20Insurance%20Playbook`,
   },

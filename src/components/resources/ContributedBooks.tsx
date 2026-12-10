@@ -101,8 +101,18 @@ export function ContributedBooks() {
             <li><Link className="underline underline-offset-4" href="/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</Link> — on giving back to the dental profession.</li>
             <li><Link className="underline underline-offset-4" href="/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</Link> — on passing practice knowledge to the next owner.</li>
           </ul>
+          <h3 className="pt-4 text-xl font-semibold">Books Dr. Njo recommends</h3>
+          <ul className="list-disc space-y-3 pl-5">
+            <li><a className="font-semibold underline underline-offset-4" href="https://michaelnjodds.com/resources/the-unlocked-practice">The Unlocked Practice</a> by Monica Cappelli, Anthony Jurjevic and Duane Tinker. Protecting a practice against data breaches, embezzlement and compliance risks.
+              <div className="mt-1 flex flex-wrap gap-x-4"><a className="underline" href="https://www.linkedin.com/feed/update/urn:li:activity:7516207750377517056/">LinkedIn</a><a className="underline" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0Rqi7hKmqK4eBsLcwTKhYhXCcrwEwYz4TcpcDDfVb2pZ9Q6uZhCnixTQMSrdq9oz6l&id=61585387898445">Facebook</a><a className="underline" href="https://www.instagram.com/p/DefELXpkuJz/">Instagram</a></div>
+            </li>
+            <li><a className="font-semibold underline underline-offset-4" href="https://michaelnjodds.com/blog/irreplaceable-leah-roling">IrReplaceable</a> by Leah Roling. Building an accountable team so every decision does not fall to the owner.
+              <div className="mt-1 flex flex-wrap gap-x-4"><a className="underline" href="https://www.linkedin.com/feed/update/urn:li:activity:7518778893554667520/">LinkedIn</a><a className="underline" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0enXd3RwJ1dNfKoHjmRSofc6TpNFB8ewjgDWqrbrku4mwTVRyZtD8BVnWsAShKr2hl&id=61585387898445">Facebook</a><a className="underline" href="https://www.instagram.com/p/DexVbUTkkZo/">Instagram</a></div>
+            </li>
+          </ul>
           <h3 className="pt-4 text-xl font-semibold">Book coverage and features</h3>
           <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/handbook-70-percent-of-collections" className="underline underline-offset-4">Why Dr. Njo challenges the 70% of collections rule</Link> — coverage of the second edition and the November 23 press release.</li>
             <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Njo’s response to Howard Farran’s Dentaltown review</Link>
               <p className="mt-1">In his November 23 review, Farran asks what a buyer actually acquires when the selling dentist leaves. He considers how much patient loyalty stays with the team, which portions of a DSO offer depend on future performance, and who controls decisions after an associate buys in.</p></li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
