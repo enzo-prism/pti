@@ -53,7 +53,7 @@ export const leaders: Leader[] = [
         imageHeight: SECOND_EDITION_COVER.height,
         title: "Dental Practice Transitions Handbook, Second Edition",
         description:
-          "A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates. Expanded second edition, now on Kindle, with a foreword by Dr. Glenn Vo.",
+          "A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates. Expanded second edition, in paperback and Kindle, with a foreword by Dr. Glenn Vo.",
         url: SECOND_EDITION_KINDLE_URL ?? SECOND_BOOK_PATH,
         eyebrow: "Published Resource",
         bestSeller: true,

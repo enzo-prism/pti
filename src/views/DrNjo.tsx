@@ -20,12 +20,11 @@ import {
   PODCAST_INTERVIEW_PATH,
   SECOND_BOOK_PATH,
   BOOKS_PATH,
-  SECOND_EDITION_PUBLISHED_ISO,
-  SECOND_EDITION_PUBLISHED_LABEL,
   PHONE_NUMBER,
   PHONE_NUMBER_TEL,
 } from "@/lib/constants";
 import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
+import { SecondEditionPublishedEyebrow } from "@/components/resources/SecondEditionFormats";
 
 const [
   handbookCoverSpread,
@@ -78,10 +77,7 @@ const DrNjo = () => {
 
               <div className="mx-auto max-w-lg rounded-xl border border-primary/20 bg-white/80 p-4 text-left md:mx-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80">
-                  New: Second Edition, published{" "}
-                  <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
-                    {SECOND_EDITION_PUBLISHED_LABEL}
-                  </time>
+                  New: Second Edition · <SecondEditionPublishedEyebrow />
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   The expanded{" "}
@@ -91,7 +87,8 @@ const DrNjo = () => {
                   >
                     Dental Practice Transitions Handbook, Second Edition
                   </a>{" "}
-                  is now on Kindle and reached #1 Best Seller in Dentistry on
+                  is now in paperback and Kindle and reached #1 Best Seller in
+                  Dentistry on
                   Amazon. Compare both editions on the{" "}
                   <a
                     href={BOOKS_PATH}
@@ -275,7 +272,7 @@ const DrNjo = () => {
                   <a href={HANDBOOK_PATH}>View the Handbook</a>
                 </Button>
                 <Button asChild variant="outline">
-                  <a href={SECOND_BOOK_PATH}>Second edition, now on Kindle</a>
+                  <a href={SECOND_BOOK_PATH}>Second edition, paperback &amp; Kindle</a>
                 </Button>
                 <Button asChild variant="outline" className="sm:col-span-2">
                   <a href={PODCAST_INTERVIEW_PATH}>

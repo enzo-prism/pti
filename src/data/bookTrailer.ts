@@ -17,20 +17,3 @@ export const HANDBOOK_PERSONAL_VIDEO = {
   byteLength: 16_956_513,
   sha256: "2f99b610b4043dcb54a86a978d3e85961499af019cbf866500685ff7b4762292",
 } as const;
-
-/**
- * The original 31-second book trailer (Nov 20, 2026), kept as a second,
- * smaller player under Dr. Njo's personal video. Poster is the Second Edition
- * front cover on navy, per Dr. Njo's Dec 3 request to replace the
- * "right time to buy" frame with the book cover. MP4 is byte-identical to
- * the supplied file; do not re-encode.
- */
-export const HANDBOOK_SHORT_TRAILER = {
-  src: "/videos/dental-practice-transitions-handbook-trailer.mp4",
-  posterSrc: "/videos/dental-practice-transitions-handbook-trailer-cover-poster.webp",
-  heading: "Watch the book trailer",
-  label: "Dental Practice Transitions Handbook book trailer",
-  durationIso: "PT31S",
-  byteLength: 6_834_939,
-  sha256: "c9614074bb13d66d13666c26a8100600ab7e82c7acabaa3ced026d0a04fec42e",
-} as const;

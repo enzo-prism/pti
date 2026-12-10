@@ -1,5 +1,10 @@
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { BookTrailerWithCover } from "@/components/resources/BookTrailerPlayer";
+import {
+  SecondEditionFormatLinks,
+  SecondEditionPublishedEyebrow,
+  SecondEditionPurchaseButtons,
+} from "@/components/resources/SecondEditionFormats";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +13,6 @@ import {
   SectionTitle,
   SectionSubtitle,
 } from "@/components/ui/section";
-import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   BOOKS_PATH,
@@ -42,17 +46,17 @@ export const secondBookFaqs = [
   {
     question: "When was the second edition published?",
     answer:
-      "The Second Edition of Dental Practice Transitions Handbook was published as a Kindle edition on November 17, 2026. Shortly after launch, it reached #1 Best Seller in Dentistry on Amazon.",
+      "The Second Edition of Dental Practice Transitions Handbook was published in paperback on November 10, 2026 and as a Kindle edition on November 17, 2026. Shortly after launch, it reached #1 Best Seller in Dentistry on Amazon.",
   },
   {
     question: "Where can I buy the second edition?",
     answer:
-      "The Second Edition is available as a Kindle edition on Amazon (ASIN B0HRL1C1LZ). The first-edition Amazon listing is a separate, earlier edition.",
+      "The Second Edition is available in paperback (ASIN 0998174432) and Kindle (ASIN B0HRL1C1LZ) on Amazon. The first-edition Amazon listing is a separate, earlier edition.",
   },
   {
     question: "What is new in the second edition?",
     answer:
-      "It is substantially expanded and rewritten, with a new foreword by Dr. Glenn Vo, new material from featured advisors who work alongside dentists on the financial, legal, and operational side of a transition, and new appendices of practical checklists and reference material for the current market. The Kindle edition runs 273 pages and was edited by Catrise Austin.",
+      "It is substantially expanded and rewritten, with a new foreword by Dr. Glenn Vo, new material from featured advisors who work alongside dentists on the financial, legal, and operational side of a transition, and new appendices of practical checklists and reference material for the current market. The Kindle edition runs 273 pages, the paperback 279, and it was edited by Catrise Austin.",
   },
   {
     question: "How is it different from the first edition?",
@@ -72,11 +76,7 @@ const SecondBook = () => {
       <section className="bg-gradient-to-b from-accent to-white px-4 pt-10 pb-12 md:pt-16 md:pb-16">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:text-sm">
-            Published{" "}
-            <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
-              {SECOND_EDITION_PUBLISHED_LABEL}
-            </time>{" "}
-            · Now on Kindle
+            <SecondEditionPublishedEyebrow />
           </p>
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             Dental Practice Transitions Handbook, Second Edition
@@ -96,7 +96,7 @@ const SecondBook = () => {
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="rounded-2xl border border-gray-200 bg-slate-50 p-4 shadow-sm sm:p-6">
-            <BestSellerBadge />
+            <BestSellerBadge href={SECOND_EDITION_KINDLE_URL} />
             <Image
               src="/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp"
               alt="Second edition announcement graphic for Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo"
@@ -133,38 +133,27 @@ const SecondBook = () => {
                 </li>
               ))}
             </ul>
-            <p className="mb-6 text-base leading-relaxed text-gray-600">
-              The Second Edition was published on Kindle on{" "}
+            <p className="mb-4 text-base leading-relaxed text-gray-600">
+              The Second Edition Kindle listing was published on{" "}
               <time dateTime={SECOND_EDITION_PUBLISHED_ISO}>
                 {SECOND_EDITION_PUBLISHED_LABEL}
               </time>
-              . The Kindle edition runs 273 pages and was edited by Catrise
-              Austin.
+              . The Kindle edition runs 273 pages, the paperback 279, and both
+              were edited by Catrise Austin.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              {SECOND_EDITION_KINDLE_URL ? (
-                <Button asChild size="lg">
-                  <a
-                    href={SECOND_EDITION_KINDLE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Buy on Kindle
-                    <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
-                  </a>
-                </Button>
-              ) : (
-                <Button asChild size="lg">
-                  <Link href="/contact">Ask about the second edition</Link>
-                </Button>
-              )}
-              <Button asChild size="lg" variant="outline">
-                <Link href={HANDBOOK_PATH}>Read about the first edition</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href={BOOKS_PATH}>Compare both editions</Link>
-              </Button>
-            </div>
+            <SecondEditionFormatLinks className="mb-6 text-base leading-relaxed text-gray-600" />
+            <SecondEditionPurchaseButtons
+              extra={
+                <>
+                  <Button asChild size="lg" variant="outline">
+                    <Link href={HANDBOOK_PATH}>Read about the first edition</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link href={BOOKS_PATH}>Compare both editions</Link>
+                  </Button>
+                </>
+              }
+            />
           </div>
         </div>
       </Section>

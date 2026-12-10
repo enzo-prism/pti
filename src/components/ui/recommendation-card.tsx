@@ -6,6 +6,7 @@ import { BookReviewCard } from "./book-review-card";
 import { amazonBookReviews } from "@/data/amazonReviews";
 import Image from "next/image";
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
+import { SECOND_EDITION_KINDLE_URL } from "@/lib/constants";
 
 export type PublishedBook = {
   image: string;
@@ -235,7 +236,9 @@ function PublishedBookCard({ book }: { book: PublishedBook }) {
               : "max-w-[220px] md:max-w-none",
           )}
         >
-          {book.bestSeller ? <BestSellerBadge /> : null}
+          {book.bestSeller ? (
+            <BestSellerBadge href={SECOND_EDITION_KINDLE_URL} />
+          ) : null}
           <Image
             src={book.image}
             alt={book.title}
@@ -259,11 +262,17 @@ function PublishedBookCard({ book }: { book: PublishedBook }) {
           </p>
           <h4
             className={cn(
-              "mb-2 font-semibold text-gray-900",
-              book.compact ? "text-lg" : "text-xl",
+              "mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-semibold text-gray-900",
+              book.compact ? "text-lg sm:justify-start" : "text-xl md:justify-start",
             )}
           >
-            {book.title}
+            <span>{book.title}</span>
+            {book.bestSeller ? (
+              <BestSellerBadge
+                variant="hero"
+                href={SECOND_EDITION_KINDLE_URL}
+              />
+            ) : null}
           </h4>
           <p
             className={cn(
