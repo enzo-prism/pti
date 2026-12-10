@@ -20,6 +20,8 @@ export interface BlogPost {
   featuredImageFit?: "cover" | "contain";
   // Portrait IG graphics: skip the default 16:9 hero box so contain does not letterbox.
   featuredImageAspect?: "portrait";
+  featuredImageWidth?: number;
+  featuredImageHeight?: number;
   sources?: {
     name: string;
     publisher: string;
@@ -49,6 +51,120 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    id: 59,
+    title: "Why the handbook challenges the 70% of collections rule",
+    excerpt: "Dr. Michael Njo’s second edition uses two practices with the same collections to show why a buyer also needs to understand profit and risk.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "handbook-70-percent-of-collections",
+    author: "Practice Transitions Institute",
+    metaTitle: "Why the handbook challenges the 70% of collections rule",
+    featuredImage: "/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp",
+    featuredImageAlt: "Dental Practice Transitions Handbook, Second Edition, by Dr. Michael Njo",
+    featuredImageFit: "contain",
+    featuredImageAspect: "portrait",
+    featuredImageWidth: 1120,
+    featuredImageHeight: 1400,
+    content: `On December 8, Dr. Michael Njo shared the November 23 press release for the second edition of his Dental Practice Transitions Handbook. It asks a buyer to compare two practices that each collect $1.5 million a year. A fixed percentage would give both the same price. The handbook shows why their earnings, hygiene programs, team stability and facilities can lead to different valuations.
+
+[Read the November 23 press release](https://www.einpresswire.com/article/958386706/dr-michael-njo-s-new-handbook-challenges-the-70-of-collections-rule-for-dental-practice-sales) · [Explore the handbook](/books) · [LinkedIn](https://www.linkedin.com/posts/michael-njo-dds_excited-to-share-our-new-press-release-share-7536078086145069056-EjiE/) · [Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid021AHvgCqqRHfPwdusZPEUKrQZAoF4ZSSgmknwUuLCJpFbJykYPvpqXxNoSLvTJAkQl&id=61585387898445) · [Instagram](https://www.instagram.com/p/DgsPfn2RSTq/)`,
+  },
+  {
+    id: 60,
+    title: "The 2027 Insurance Playbook webinar reminder",
+    excerpt: "Dr. Njo shared this reminder on December 9, 2026, before the Insurance Untangled panel. The live session has ended.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "insurance-playbook-webinar-reminder",
+    author: "Practice Transitions Institute",
+    metaTitle: "The 2027 Insurance Playbook webinar reminder",
+    featuredImage: "/lovable-uploads/drnjo-2026/insurance-playbook-banner.png",
+    featuredImageAlt: "The 2027 Insurance Playbook panel with Dr. Njo, Laura Johnston, Sharyn Weiss, Tessina Bullock and Courtney Staiger",
+    featuredImageFit: "contain",
+    featuredImageWidth: 640,
+    featuredImageHeight: 200,
+    content: `Dr. Njo’s December 9 social post, shared before the webinar:
+
+“Today’s the day! I’m on the panel for Insurance Untangled’s live webinar, The 2027 Insurance Playbook, this morning from 9 to 11 AM Pacific (12 to 2 PM Eastern), with 2 CE credits. I’ll be joining Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger. I hope you’ll join us.”
+
+[Facebook](https://www.facebook.com/photo/?fbid=122159429019179596&set=a.122119981017179596) · [Instagram](https://www.instagram.com/p/Dguz5DoM3qf/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7536439596448894976/) · [View the square Instagram graphic](/lovable-uploads/drnjo-2026/insurance-playbook-square-instagram.png)`,
+  },
+  {
+    id: 61,
+    title: "Dr. Michael Njo joins the FinVerified Advisory Board",
+    excerpt: "Dr. Njo announced his advisory board role with FinVerified, a company focused on how practices handle patient payments.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "finverified-advisory-board",
+    author: "Practice Transitions Institute",
+    metaTitle: "Dr. Michael Njo joins the FinVerified Advisory Board",
+    content: `Dr. Michael Njo announced his membership on November 18. In his work with dental practice owners, he sees the importance of being able to trace a payment. FinVerified’s work includes documenting patient identity, consent and payment records.
+
+[About FinVerified](https://www.finverified.ai/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7528890265508679680/) · [Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02TzRfxK9CEopZ5U1zixcF2JzdKGBrwZiXxQP2jVeaAALmjQkNcc4BL7pBbnEEZA79l&id=61585387898445) · [Instagram](https://www.instagram.com/p/Df5LOWGvhio/)`,
+  },
+  {
+    id: 62,
+    title: "Teaching practice transitions at Dugoni, in Utah and at The Phillips Group",
+    excerpt: "Dr. Njo shares three moments from his teaching and speaking work with dental students and colleagues.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "teaching-dental-practice-transitions",
+    author: "Practice Transitions Institute",
+    metaTitle: "Teaching Practice Transitions | Dr. Michael Njo",
+    content: `At the Arthur A. Dugoni School of Dentistry, Dr. Njo led a workshop on practice transitions. He also joined the Panel of Experts at the Utah Leadership Conference and shared a presentation at The Phillips Group.
+
+[Dugoni transitions workshop on Instagram](https://www.instagram.com/p/DXC1AMWEjdU/) · [Utah Leadership Conference panel on Instagram](https://www.instagram.com/p/DXC1MqLkjav/) · [The Phillips Group presentation on Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid0umjQnTsYuPuzKnqRjH8jP8o4mEE2BeVazsxDT6FRZHJ4KTEgyLbmqQTbpyZjWyz5l&id=61585387898445)`,
+  },
+  {
+    id: 63,
+    title: "Backstage Business Spotlight features Dr. Michael Njo",
+    excerpt: "The Backstage community featured Dr. Njo’s journey from clinical dentistry to helping practice owners and buyers plan a transition.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "backstage-business-spotlight-michael-njo",
+    author: "Practice Transitions Institute",
+    metaTitle: "Backstage Business Spotlight features Dr. Michael Njo",
+    featuredImage: "/lovable-uploads/drnjo-2026/backstage-business-spotlight-michael-njo.webp",
+    featuredImageAlt: "Backstage Business Spotlight featuring Dr. Michael Njo",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1024,
+    featuredImageHeight: 1024,
+    content: `Backstage highlighted the work Dr. Michael Njo took up after a neck injury ended his clinical career. Through Dental Strategies, he helps dentists evaluate practices, plan partnerships and prepare for a sale. The profile traces how his experience as a dentist informs those conversations.
+
+[Read the complete spotlight](https://michaelnjodds.com/blog/backstage-business-spotlight-michael-njo) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7511258241151152128/) · [Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid0CJverxFN3iRGn5RFPR66PnCBtxRfgoWjiwcKhokeQAgTDH7uKQbAoFij3N8sXTSfl&id=61585387898445) · [Instagram](https://www.instagram.com/p/Dd74tIkEiqF/)`,
+  },
+  {
+    id: 64,
+    title: "Dental Lifestyles Magazine names Dr. Njo a 2026 40 Over 40 honoree",
+    excerpt: "Dental Lifestyles Magazine recognized Dr. Michael Njo among its 2026 40 Over 40 awardees.",
+    category: "Community Impact",
+    date: "2026-12-09",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "dental-lifestyles-40-over-40-2026",
+    author: "Practice Transitions Institute",
+    metaTitle: "Dr. Michael Njo Named a 40 Over 40 Honoree",
+    featuredImage: "/lovable-uploads/drnjo-2026/dental-lifestyles-40-over-40-honoree-2026.webp",
+    featuredImageAlt: "Dental Lifestyles Magazine 2026 40 Over 40 honoree Dr. Michael Njo",
+    featuredImageFit: "contain",
+    featuredImageAspect: "portrait",
+    featuredImageWidth: 1247,
+    featuredImageHeight: 1261,
+    content: `The magazine’s 16th issue recognizes Dr. Njo’s work in dentistry. In sharing the honor, he thanked his colleagues and the Nifty Thrifty Dentists community and reflected on more than 30 years in the profession.
+
+[Read the 16th issue](https://dentallifestylesmagazine.com/dental-lifestyles-magazine-16th-issue/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7519454537594662912/) · [Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid07tpzBhPs28cCL34QkUxAAhbD9NXHbA5G42WHceJmxm65FutKwDebwpx5dA7ctGxil&id=61585387898445) · [Instagram](https://www.instagram.com/p/De2USMQhgDM/)`,
+  },
   {
     id: 58,
     title: "Why Every Dentist Is an IP Company: Building Value Beyond the Chair",
