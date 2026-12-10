@@ -11,6 +11,10 @@ export interface BlogPost {
   gradient: string;
   slug: string;
   author: string;
+  // Visible byline override for one post, when it should differ from the
+  // shared author profile name (e.g. "Dr. Njo"). The author profile, JSON-LD
+  // @id and links still come from author.
+  byline?: string;
   content: string;
   metaTitle?: string;
   metaDescription?: string;

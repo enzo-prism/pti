@@ -54,7 +54,7 @@ interface BlogPostViewProps {
 
 export const BlogPostView = ({ post }: BlogPostViewProps) => {
   const authorProfile = getAuthorProfile(post.author);
-  const authorName = authorProfile?.name ?? post.author;
+  const authorName = post.byline ?? authorProfile?.name ?? post.author;
   const authorRole = authorProfile?.role;
   const authorBio =
     authorProfile?.bio ??
@@ -582,7 +582,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
 
                     <CardContent className="px-5 pb-6 pt-0">
                       <div className="flex items-center justify-between text-xs text-slate-500">
-                        <span>By {relatedPost.author}</span>
+                        <span>By {relatedPost.byline ?? relatedPost.author}</span>
                         <span className="inline-flex items-center gap-1 text-primary font-medium">
                           Read more
                           <ArrowRight className="h-3 w-3" />

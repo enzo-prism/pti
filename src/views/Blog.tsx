@@ -334,7 +334,7 @@ const Blog = ({ posts }: BlogProps) => {
                         sizes="40px"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">{featuredPost.author}</p>
+                        <p className="font-medium text-gray-900">{featuredPost.byline ?? featuredPost.author}</p>
                         <p className="text-sm text-gray-500">Practice Transitions Expert</p>
                       </div>
                     </div>
@@ -422,7 +422,7 @@ const Blog = ({ posts }: BlogProps) => {
                       {formatLocalDate(post.date, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>
                     <div className="text-xs text-gray-600">
-                      By {post.author}
+                      By {post.byline ?? post.author}
                     </div>
                   </div>
                   

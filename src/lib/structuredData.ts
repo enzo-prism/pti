@@ -254,7 +254,7 @@ export const buildBlogPostingSchema = (
         ...(authorProfile.type === "Person" && authorProfile.url
           ? { "@id": buildPersonId(authorProfile.url) }
           : {}),
-        name: authorProfile.name,
+        name: post.byline ?? authorProfile.name,
         ...(authorProfile.url
           ? { url: resolveAbsoluteUrl(authorProfile.url) }
           : {}),
@@ -262,7 +262,7 @@ export const buildBlogPostingSchema = (
       }
     : {
         "@type": "Person",
-        name: post.author,
+        name: post.byline ?? post.author,
       };
 
   return {
