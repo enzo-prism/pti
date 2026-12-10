@@ -14,6 +14,7 @@ describe("community impact posts", () => {
   it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review with his December 10 Dentaltown graphic and social links", () => {
     const post = getPost("dr-howard-farran-reviews-second-edition");
     expect(post).toMatchObject({ id: 57, date: "2026-12-07", author: "Michael Njo, DDS" });
+    expect(post.byline).toBe("Dr. Njo");
     expect(post.content).toContain("Dr. Howard Farran’s review of the second edition");
     expect(post.content).toContain("Most dentists will sell a practice once.");
     expect(post.content).toContain("https://www.amazon.com/dp/B0HRL1C1LZ");

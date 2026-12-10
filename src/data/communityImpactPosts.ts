@@ -15,6 +15,7 @@ export const communityImpactPosts: Array<
     slug: "dr-howard-farran-reviews-second-edition",
     dateModified: "2026-12-10",
     author: "Michael Njo, DDS",
+    byline: "Dr. Njo",
     metaTitle: "Dr. Howard Farran Reviews the Second Edition | PTI",
     metaDescription:
       "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
