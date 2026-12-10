@@ -13,26 +13,29 @@ export const communityImpactPosts: Array<
     readTime: "2 min read",
     gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
     slug: "dr-howard-farran-reviews-second-edition",
+    dateModified: "2026-12-10",
     author: "Michael Njo, DDS",
     metaTitle: "Dr. Howard Farran Reviews the Second Edition | PTI",
     metaDescription:
       "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
-    featuredImage: "/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp",
+    featuredImage: "/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.webp",
     featuredImageAlt:
-      "Cover artwork for Dental Practice Transitions Handbook, Second Edition, by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo",
+      "Dentaltown graphic with Dr. Howard Farran and the quote “If the selling dentist leaves on Friday, how much of the business will still be there on Monday?” beside the Dental Practice Transitions Handbook, Second Edition",
     featuredImageFit: "contain",
     featuredImageAspect: "portrait",
-    featuredImageWidth: 1120,
-    featuredImageHeight: 1400,
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1350,
     content: `I was genuinely moved to read Dr. Howard Farran’s review of the second edition of my Dental Practice Transitions Handbook on Dentaltown. Seeing the book reach #1 in Dentistry on Amazon was a thrill. Reading Howard’s take on it was especially meaningful to me.
 
 Howard opened with an observation that stayed with me: “Most dentists will sell a practice once. The buyer across the table may do it for a living.” He went on to explain why two practices with the same annual collections can be worth very different amounts, what sellers should look for beyond the headline price in a DSO offer, and what associates should ask before buying into a practice.
 
-As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, you give yourself more time to decide what matters to you and your family when you start that conversation early. That’s why I wrote the book.
+As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, starting that conversation early gives you more time to decide what matters to you and your family. That’s why I wrote the book.
 
 Thank you, Howard. I’ve admired you for a long time. Through Dentaltown, you’ve given dentists a place to ask questions they might hesitate to ask anywhere else and get honest answers from colleagues who’ve been there. It means a great deal to me that you shared my work with the community you’ve built.
 
-[Dental Practice Transitions Handbook, Second Edition, on Amazon](https://www.amazon.com/dp/B0HRL1C1LZ)`,
+[Dental Practice Transitions Handbook, Second Edition, on Amazon](https://www.amazon.com/dp/B0HRL1C1LZ)
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445) · [Instagram](https://www.instagram.com/p/DgxYtv0pbXc/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/)`,
   },
   {
     id: 56,
