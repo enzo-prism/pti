@@ -14,6 +14,7 @@ import {
   DEFAULT_LOCALE,
   buildAbsoluteUrl,
 } from "@/lib/siteMetadata";
+import { isIndexableDeployment } from "@/lib/siteEnv";
 
 const TITLE_MAX_LENGTH = 65;
 const SHORT_SITE_NAME = "PTI";
@@ -68,12 +69,7 @@ const resolveAbsoluteUrl = (value: string): string =>
   isAbsoluteUrl(value) ? value : buildAbsoluteUrl(value);
 
 const buildRobotsMetadata = (noindex?: boolean): Metadata["robots"] => {
-  const deploymentEnv =
-    process.env.NEXT_PUBLIC_VERCEL_ENV?.trim().toLowerCase() ??
-    process.env.VERCEL_ENV?.trim().toLowerCase();
-  const isProduction = deploymentEnv
-    ? deploymentEnv === "production"
-    : process.env.NODE_ENV === "production";
+  const isProduction = isIndexableDeployment();
   const shouldIndex = isProduction && !noindex;
   // A noindexed production page still passes its links on; previews do not.
   const shouldFollow = isProduction;

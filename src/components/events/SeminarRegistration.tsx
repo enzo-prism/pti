@@ -20,6 +20,7 @@ import {
 } from "@/data/practiceTransitionSeminar";
 import { PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/lib/constants";
 import { trackContactFormStart, trackContactFormSubmit, trackEvent, trackPhoneCallClick } from "@/lib/analytics";
+import { PreviewFormNotice } from "@/components/forms/PreviewFormNotice";
 import { SeminarPricing } from "./SeminarPricing";
 import { nextSeminarRefreshDelay } from "@/lib/seminarClock";
 import {
@@ -361,6 +362,7 @@ export const SeminarRegistration = ({
             Call now to register <span className="whitespace-nowrap">{PHONE_NUMBER}</span>
           </a>
           <p className="text-base text-muted-foreground">Or complete the short form below and we will call you.</p>
+          <PreviewFormNotice />
           <SeminarPricing
             event={getPracticeTransitionSeminarEvent(values.selectedEvent, formEvents) ?? formEvents[0]}
             referenceDate={displayedAt}
@@ -394,7 +396,12 @@ export const SeminarRegistration = ({
               ? "Registration call requested"
               : "Check your registration"}
           </AlertTitle>
-          <AlertDescription>{submitMessage}</AlertDescription>
+          <AlertDescription>
+            {submitMessage}
+            {submitStatus === "success" ? (
+              <PreviewFormNotice className="mt-3" />
+            ) : null}
+          </AlertDescription>
         </Alert>
       )}
 

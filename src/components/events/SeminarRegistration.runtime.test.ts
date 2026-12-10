@@ -55,6 +55,7 @@ afterEach(async () => {
   container.remove();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  delete process.env.NEXT_PUBLIC_SITE_ENV;
 });
 
 describe("live registration quote", () => {
@@ -111,6 +112,16 @@ describe("live registration quote", () => {
     await setField("seminar-attendee-count", "5+");
     expect(container.textContent).toContain("PTI will confirm your group total by phone");
     expect(container.textContent).not.toContain("Total for 5");
+  });
+
+  it("does not send a lead from the public preview site", async () => {
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+    await completeForm();
+    await submit();
+    expect(post).not.toHaveBeenCalled();
+    expect(container.textContent).toContain("Preview site: this form isn't sent");
+    expect(container.textContent).toContain("Registration call requested");
+    expect(trackContactFormSubmit).toHaveBeenCalled();
   });
 
   it("rejects an event that expired while the tab was open", async () => {

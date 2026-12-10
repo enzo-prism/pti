@@ -131,6 +131,26 @@ npm run rss:check
 
 See `docs/deployment-runbook.md` for release and live-smoke procedures.
 
+## Dev / client preview workflow
+
+A long-lived public preview lives at [https://dev.practicetransitionsinstitute.com](https://dev.practicetransitionsinstitute.com). It is a **separate Vercel project** that deploys the `dev` branch with `NEXT_PUBLIC_SITE_ENV=dev`. The production project (`pti` on `main`) must leave that variable unset or set to `production` so live behavior stays unchanged.
+
+Do not point `NEXT_PUBLIC_CANONICAL_SITE_URL` at the preview host. Canonical URLs, `metadataBase`, and Open Graph URLs always stay on `https://practicetransitionsinstitute.com`.
+
+When `NEXT_PUBLIC_SITE_ENV=dev`:
+
+- Every response sends `X-Robots-Tag: noindex, nofollow`. Pages emit matching robots metadata. `robots.txt` is `Disallow: /` with no sitemap reference.
+- GA4 (`gtag`), Hotjar, and Vercel Analytics do not load. There is no GTM container or Meta Pixel in this codebase; the same preview gate covers `AnalyticsProviders` so new providers cannot load on the preview host by default.
+- Contact, checklist, and seminar Formspree submissions short-circuit to a success state with “Preview site: this form isn't sent.” Native form actions omit Formspree. There are no lead-sending API routes today; `submitLeadForm` is the shared choke point and refuses to POST on preview.
+- A fixed “Preview site, not live” pill links to the production site.
+- Responses include `x-vercel-skip-toolbar: 1`. Also turn the Vercel toolbar off in that project’s settings if it still appears.
+
+**How work moves:**
+
+1. Open feature PRs against `dev`, or merge approved work into `dev`.
+2. Clients review at [https://dev.practicetransitionsinstitute.com](https://dev.practicetransitionsinstitute.com).
+3. To promote, open a PR from `dev` to `main` (or merge the already-approved feature PR to `main`). Production deploys from `main` as today.
+
 ## Coding Standards
 
 - TypeScript is required for production code, with 2-space indentation enforced by ESLint and the repo configuration.
