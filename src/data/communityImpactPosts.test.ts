@@ -11,14 +11,23 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
-  it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review without third-party photos", () => {
+  it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review with his December 10 Dentaltown graphic and social links", () => {
     const post = getPost("dr-howard-farran-reviews-second-edition");
     expect(post).toMatchObject({ id: 57, date: "2026-12-07", author: "Michael Njo, DDS" });
     expect(post.content).toContain("Dr. Howard Farran’s review of the second edition");
     expect(post.content).toContain("Most dentists will sell a practice once.");
     expect(post.content).toContain("https://www.amazon.com/dp/B0HRL1C1LZ");
     expect(post.content).not.toMatch(/dentaltown\.com/i);
-    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/handbook-second-edition-cover.webp");
+    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/howard-farran-dentaltown-review.webp");
+    expect(post).toMatchObject({ featuredImageWidth: 1080, featuredImageHeight: 1350, dateModified: "2026-12-10" });
+    expect(post.content).toContain("starting that conversation early gives you more time to decide what matters to you and your family.");
+    for (const url of [
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445",
+      "https://www.instagram.com/p/DgxYtv0pbXc/",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/",
+    ]) {
+      expect(post.content).toContain(url);
+    }
     expect(existsSync(resolve(process.cwd(), `public${post.featuredImage}`))).toBe(true);
     expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
     expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
