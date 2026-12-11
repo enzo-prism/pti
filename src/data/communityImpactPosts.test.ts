@@ -11,6 +11,35 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes Dr. Njo's TPDS 2027 Leadership Council post with his square graphic and social links, under the default byline", () => {
+    const post = getPost("tpds-2027-leadership-council");
+    expect(post).toMatchObject({
+      id: 65,
+      title: "TPDS 2027 Leadership Council",
+      category: "Community Impact",
+      date: "2026-12-10",
+      author: "Michael Njo, DDS",
+    });
+    expect(post.byline).toBeUndefined();
+    expect(post.content).toContain("appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS)");
+    expect(post.content).toContain("Dr. Jennifer Silvers");
+    expect(post.content).toContain("#PeninsulaDentalSociety #TPDS #Leadership #Dentistry #DentalCommunity");
+    for (const url of [
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid0rq3E574QuE2xwiiRpPin1Toqe82T5D6ZHp9WzixAcE9GgXUwyyg4h64ynKHcx7epl&id=61585387898445",
+      "https://www.instagram.com/p/DgyBwK-hKxE/",
+      "https://www.linkedin.com/posts/michael-njo-dds_peninsuladentalsociety-tpds-leadership-share-7536891890923909120-NEa7",
+    ]) {
+      expect(post.content).toContain(url);
+    }
+    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/tpds-2027-leadership-council.webp");
+    expect(post).toMatchObject({ featuredImageWidth: 1080, featuredImageHeight: 1080 });
+    expect(existsSync(resolve(process.cwd(), "public" + post.featuredImage))).toBe(true);
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    const ids = [...communityImpactPosts, ...blogPosts].map((candidate) => candidate.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("publishes Dr. Njo's thank-you for Dr. Howard Farran's Second Edition review with his December 10 Dentaltown graphic and social links", () => {
     const post = getPost("dr-howard-farran-reviews-second-edition");
     expect(post).toMatchObject({
