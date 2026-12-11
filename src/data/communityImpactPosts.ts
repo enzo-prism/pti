@@ -4,6 +4,36 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 65,
+    title: "TPDS 2027 Leadership Council",
+    excerpt:
+      "Dr. Njo shares that he has been appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS).",
+    category: "Community Impact",
+    date: "2026-12-10",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "tpds-2027-leadership-council",
+    author: "Michael Njo, DDS",
+    metaTitle: "TPDS 2027 Leadership Council",
+    metaDescription:
+      "Dr. Njo shares that he has been appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS).",
+    featuredImage: "/lovable-uploads/drnjo-2026/tpds-2027-leadership-council.webp",
+    featuredImageAlt:
+      "Navy graphic with a portrait of Dr. Njo and the words “Honored to Serve, 2027 Leadership Council, The Peninsula Dental Society” above “Michael Njo, DDS”",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1080,
+    content: `I’m honored to share that I’ve been appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS).
+
+Thank you to our 2027 President, Dr. Jennifer Silvers, and the TPDS Board of Directors for this appointment. I look forward to contributing my time, experience, and perspective from 3+ decades in dentistry, and to working alongside my fellow council members to serve our dental community in the year ahead.
+
+Congratulations to all of the 2027 Leadership Council members!
+
+#PeninsulaDentalSociety #TPDS #Leadership #Dentistry #DentalCommunity
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid0rq3E574QuE2xwiiRpPin1Toqe82T5D6ZHp9WzixAcE9GgXUwyyg4h64ynKHcx7epl&id=61585387898445) · [Instagram](https://www.instagram.com/p/DgyBwK-hKxE/) · [LinkedIn](https://www.linkedin.com/posts/michael-njo-dds_peninsuladentalsociety-tpds-leadership-share-7536891890923909120-NEa7)`,
+  },
+  {
     id: 57,
     title: "Howard Farran Dentaltown Review",
     excerpt:
