@@ -19,7 +19,7 @@ const legacyRedirects = redirects.filter((redirect) => !redirect.has);
 
 describe("vercel.json redirects", () => {
   it("sends every legacy path to its final page in one permanent hop", () => {
-    const sources = new Set(redirects.map((redirect) => redirect.source));
+    const sources = new Set(legacyRedirects.map((redirect) => redirect.source));
     const livePaths = new Set(sitemap().map((entry) => entry.url.replace(APEX, "") || "/"));
 
     for (const redirect of legacyRedirects) {
@@ -46,14 +46,12 @@ describe("vercel.json redirects", () => {
   });
 
   it("applies legacy paths before the www host redirect", () => {
-    const hostIndex = redirects.findIndex((redirect) => redirect.has);
-    expect(hostIndex).toBe(redirects.length - 1);
-    expect(redirects[hostIndex]).toMatchObject({
-      source: "/:path*",
-      destination: `${APEX}/:path*`,
-      permanent: true,
-      has: [{ type: "host", value: "www.practicetransitionsinstitute.com" }],
-    });
+    const www = [{ type: "host", value: "www.practicetransitionsinstitute.com" }];
+    // The path wildcard alone did not redirect the bare www homepage on Vercel.
+    expect(redirects.slice(legacyRedirects.length)).toEqual([
+      { source: "/", destination: `${APEX}/`, permanent: true, has: www },
+      { source: "/:path*", destination: `${APEX}/:path*`, permanent: true, has: www },
+    ]);
   });
 });
 
