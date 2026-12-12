@@ -1469,7 +1469,7 @@ const documentReviews: ReviewRecord[] = [
     category: "consulting",
     rating: 5,
     quote:
-      "I highly recommend Dr. Njo for dental consulting services. He is bright and frank and his…",
+      "I highly recommend Dr. Njo for dental consulting services.",
     sourceAuthorName: "Parisa Shahi",
     displayAuthorName: "Parisa Shahi",
     role: "Consulting Client",
