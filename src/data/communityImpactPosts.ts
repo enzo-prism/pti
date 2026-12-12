@@ -4,6 +4,66 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 67,
+    title: "Grok Bot Shout-Out: Thank You, Dr. Glenn Vo",
+    excerpt:
+      "Dr. Njo shares how his team of Grok Bots helps him, and thanks Dr. Glenn Vo of Nifty Thrifty Dentists for introducing him to Grok Bot.",
+    category: "Community Impact",
+    date: "2026-12-11",
+    readTime: "2 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "grok-bot-shout-out-thank-you-dr-glenn-vo",
+    author: "Michael Njo, DDS",
+    metaTitle: "Grok Bot Shout-Out: Thank You, Dr. Glenn Vo",
+    metaDescription:
+      "Dr. Njo shares how his team of Grok Bots helps him, and thanks Dr. Glenn Vo of Nifty Thrifty Dentists for introducing him to Grok Bot.",
+    featuredImage: "/lovable-uploads/drnjo-2026/grok-bot-shout-out-thank-you-dr-glenn-vo.webp",
+    featuredImageAlt:
+      "Navy graphic with a portrait of Dr. Njo and the words “My Grok Bot Team. Good help makes all the difference. They draft. I review. I decide.” above “Thank you, Dr. Glenn Vo of Nifty Thrifty Dentists!”",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1080,
+    content: `I’ll be honest: I’m amazed at how well my Grok Bots are working for me.
+
+I have a whole team of them, and each one has a job. One gives me a morning briefing with my day’s appointments, the emails that need a reply, and the decisions that need me. One files client emails into the right OneNote notebooks. One posts to my Facebook, Instagram, and LinkedIn every morning, and another drafts my Constant Contact emails. Others draft outreach to dental leads and keep my trackers and contacts current, build valuation workbooks and engagement packets, and help me prep for my Inside Success documentary. There’s even one that helps me practice piano.
+
+The best part? Nothing goes out without my approval. They draft, I review, and I decide.
+
+And a special shout-out and thank-you to Dr. Glenn Vo of Nifty Thrifty Dentists! Glenn wrote the foreword to my Dental Practice Transitions Handbook, Second Edition, and he’s the one who introduced me to Grok Bot through his Nifty Thrifty podcast. Thank you, Glenn, for getting me started!
+
+After 3+ decades in dentistry, I can tell you: good help makes all the difference.
+
+#GrokBot #AI #DentalPractice #Dentistry #NiftyThriftyDentists #PracticeTransitions
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid031CNLf1Utpn7Yc1od2utixKjg9VjzQf5EtUQmQ9MzjgDs6A7cCAZSKWbjLuUAgRSLl&id=61585387898445) · [Instagram](https://www.instagram.com/p/Dg0pjNUOwa0/) · [LinkedIn](https://www.linkedin.com/posts/michael-njo-dds_grokbot-ai-dentalpractice-share-7537192490890702848-QRQ9/)`,
+  },
+  {
+    id: 66,
+    title: "Hy Smith Loom Video",
+    excerpt:
+      "Dr. Njo talks about his mentor and friend Hy Smith, why he wrote the Second Edition, and the lessons from Hy that shaped it.",
+    category: "Community Impact",
+    date: "2026-12-11",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "hy-smith-loom-video",
+    author: "Michael Njo, DDS",
+    metaTitle: "Hy Smith Loom Video",
+    metaDescription:
+      "Dr. Njo talks about his mentor and friend Hy Smith, why he wrote the Second Edition, and the lessons from Hy that shaped it.",
+    featuredImage: "/lovable-uploads/drnjo-2026/hy-smith-loom-video.webp",
+    featuredImageAlt:
+      "Still from Dr. Njo’s Loom video about his mentor and friend Hy Smith and the Dental Practice Transitions Handbook, Second Edition",
+    featuredImageFit: "contain",
+    featuredImageWidth: 480,
+    featuredImageHeight: 270,
+    content: `My mentor and friend Hy Smith spent more than forty years at the Pride Institute, and a lot of what I teach comes from what I learned from him. In this short video, I talk about why I wrote the Second Edition of the Dental Practice Transitions Handbook, and the lessons from Hy that shaped it.
+
+[Watch the video on Loom](https://www.loom.com/share/7ad6f36081534b06bb17a1f0883db0ab)
+
+[Facebook](https://www.facebook.com/reel/1180405291144310) · [Instagram](https://www.instagram.com/njodentalstrategies/reel/Dgz-0zePGvX/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7537165189016719360/)`,
+  },
+  {
     id: 65,
     title: "TPDS 2027 Leadership Council",
     excerpt:

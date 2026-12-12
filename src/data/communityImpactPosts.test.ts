@@ -11,6 +11,47 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes Dr. Njo's December 11 Grok Bot shout-out and Hy Smith Loom video posts with his text, graphics and social links, under the default byline", () => {
+    const grok = getPost("grok-bot-shout-out-thank-you-dr-glenn-vo");
+    expect(grok).toMatchObject({ id: 67, title: "Grok Bot Shout-Out: Thank You, Dr. Glenn Vo", category: "Community Impact", date: "2026-12-11", author: "Michael Njo, DDS" });
+    expect(grok.byline).toBeUndefined();
+    for (const text of [
+      "I’ll be honest: I’m amazed at how well my Grok Bots are working for me.",
+      "There’s even one that helps me practice piano.",
+      "And a special shout-out and thank-you to Dr. Glenn Vo of Nifty Thrifty Dentists!",
+      "After 3+ decades in dentistry, I can tell you: good help makes all the difference.",
+      "#GrokBot #AI #DentalPractice #Dentistry #NiftyThriftyDentists #PracticeTransitions",
+    ]) expect(grok.content).toContain(text);
+    for (const url of [
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid031CNLf1Utpn7Yc1od2utixKjg9VjzQf5EtUQmQ9MzjgDs6A7cCAZSKWbjLuUAgRSLl&id=61585387898445",
+      "https://www.instagram.com/p/Dg0pjNUOwa0/",
+      "https://www.linkedin.com/posts/michael-njo-dds_grokbot-ai-dentalpractice-share-7537192490890702848-QRQ9/",
+    ]) expect(grok.content).toContain(url);
+    expect(grok).toMatchObject({ featuredImage: "/lovable-uploads/drnjo-2026/grok-bot-shout-out-thank-you-dr-glenn-vo.webp", featuredImageWidth: 1080, featuredImageHeight: 1080 });
+
+    const hy = getPost("hy-smith-loom-video");
+    expect(hy).toMatchObject({ id: 66, title: "Hy Smith Loom Video", category: "Community Impact", date: "2026-12-11", author: "Michael Njo, DDS" });
+    expect(hy.byline).toBeUndefined();
+    expect(hy.content).toContain("My mentor and friend Hy Smith spent more than forty years at the Pride Institute, and a lot of what I teach comes from what I learned from him. In this short video, I talk about why I wrote the Second Edition of the Dental Practice Transitions Handbook, and the lessons from Hy that shaped it.");
+    expect(hy.content).toContain("https://www.loom.com/share/7ad6f36081534b06bb17a1f0883db0ab");
+    expect(hy.content).not.toContain("<iframe");
+    for (const url of [
+      "https://www.facebook.com/reel/1180405291144310",
+      "https://www.instagram.com/njodentalstrategies/reel/Dgz-0zePGvX/",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7537165189016719360/",
+    ]) expect(hy.content).toContain(url);
+    expect(hy.content).not.toContain("2100361597338220");
+    expect(hy.featuredImage).toBe("/lovable-uploads/drnjo-2026/hy-smith-loom-video.webp");
+
+    for (const post of [grok, hy]) {
+      expect(existsSync(resolve(process.cwd(), "public" + post.featuredImage))).toBe(true);
+      expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+      expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    }
+    const ids = [...communityImpactPosts, ...blogPosts].map((candidate) => candidate.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("publishes Dr. Njo's TPDS 2027 Leadership Council post with his square graphic and social links, under the default byline", () => {
     const post = getPost("tpds-2027-leadership-council");
     expect(post).toMatchObject({
