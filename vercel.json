@@ -18,6 +18,17 @@
     {"source": "/updates/:splat", "destination": "https://practicetransitionsinstitute.com/blog/:splat", "permanent": true},
     {"source": "/updates/:splat/", "destination": "https://practicetransitionsinstitute.com/blog/:splat", "permanent": true},
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.practicetransitionsinstitute.com"
+        }
+      ],
+      "destination": "https://practicetransitionsinstitute.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

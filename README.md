@@ -113,7 +113,7 @@ The canonical production source is GitHub [`enzo-prism/pti`](https://github.com/
 
 - **Build command**: `npm run build`
 - **Output directory**: `.next/`
-- **Redirects**: All redirects are defined in `vercel.json`. Legacy paths come first and point at absolute apex URLs (both plain and trailing-slash sources), and the www→apex host rule is last, so every redirect is a single hop.
+- **Redirects**: All redirects are defined in `vercel.json`. Legacy paths come first and point at absolute apex URLs (both plain and trailing-slash sources), followed by separate www rules for the homepage and all other paths. Each redirect takes one hop.
 - **Security**: HSTS, content-type, framing, referrer, permissions, and opener policies are defined in `next.config.mjs`.
 - **Search Console**: HTML verification files are rewritten in `next.config.mjs` to `src/app/api/google-site-verification/`, which answers only for the tokens listed in `src/lib/googleSiteVerification.ts`. Do not drop that rewrite during chrome or UX work, and add a new owner's token there rather than loosening the match.
 - **Production host**: `https://practicetransitionsinstitute.com` (`www` permanently redirects to apex).
