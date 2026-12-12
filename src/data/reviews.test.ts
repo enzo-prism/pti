@@ -24,8 +24,30 @@ describe("reviews dataset", () => {
   });
 
   it("sorts the newest undated Google review first", () => {
-    expect(reviews[0]?.id).toBe("google-valentina-holina");
-    expect(reviews[1]?.id).toBe("google-tanya-harris");
+    expect(reviews.filter((r) => r.source === "google").slice(0, 5).map((r) => r.id)).toEqual([
+      "google-kevin-gremillion",
+      "google-guillermo-arreguin",
+      "google-gloria-clarke",
+      "google-valentina-holina",
+      "google-tanya-harris",
+    ]);
+  });
+
+  it.each([
+    ["kevin-gremillion-practice-sale", "Kevin Gremillion", 1171],
+    ["guillermo-arreguin-practice-purchase", "Guillermo Arreguin", 507],
+    ["gloria-clarke-practice-sale", "Gloria Clarke", 1078],
+    ["eric-kaleka-practice-growth", "Eric Kaleka", 2103],
+    ["mikki-zbikowski-practice-transition", "Mikki Zbikowski", 1641],
+    ["tiffany-nguyenfa-practice-acquisition", "Tiffany Nguyenfa", 225],
+    ["stephen-practice-sale", "Stephen", 378],
+    ["aidan-flynn-dugoni-mentorship", "Aidan Flynn", 1158],
+    ["andrew-lim-dugoni-mentorship", "Andrew Lim", 936],
+  ] as const)("keeps the full undated Google review for %s", (slug, author, length) => {
+    const review = getReviewBySlug(slug);
+    expect(review).toMatchObject({ source: "google", rating: 5, sourceAuthorName: author });
+    expect(review?.sourceDateISO).toBeUndefined();
+    expect(review?.quote).toHaveLength(length);
   });
 
   it("keeps Valentina Holina's Google review quote-only with source paragraphs", () => {
