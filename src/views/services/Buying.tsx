@@ -1,3 +1,4 @@
+import { TransitionVideo } from "@/components/TransitionVideo";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import { TransitionStories } from "@/components/TransitionStories";
 import Link from "next/link";
@@ -109,6 +110,7 @@ const Buying = () => (
 
     <Section background="light">
       <SectionTitle centered>How PTI supports dental practice buyers</SectionTitle>
+    <TransitionVideo audience="buyer" />
       <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2">
         {buyingSteps.map((step) => (
           <article

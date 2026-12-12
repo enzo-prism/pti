@@ -1,3 +1,4 @@
+import { TransitionVideo } from "@/components/TransitionVideo";
 import { TransitionReadingPaths } from "@/components/resources/TransitionReadingPaths";
 import { TransitionStories } from "@/components/TransitionStories";
 
@@ -80,6 +81,7 @@ const Selling = () => {
       {/* Process Section */}
       <Section background="light">
         <SectionTitle centered>How PTI Guides a Practice Sale</SectionTitle>
+      <TransitionVideo audience="seller" />
         
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 animate-fade-in">
