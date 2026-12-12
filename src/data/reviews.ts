@@ -38,6 +38,132 @@ export interface ReviewRecord {
 
 const googleReviews: ReviewRecord[] = [
   {
+    id: "google-kevin-gremillion",
+    slug: "kevin-gremillion-practice-sale",
+    source: "google",
+    category: "seller",
+    rating: 5,
+    quote:
+      "I would like to sincerely thank Michael of Dental Strategies for his exceptional service and professionalism throughout the sale of my dental practice. After owning and operating my practice for many years, making the decision to sell was a significant milestone in my career. Michael made the entire process as smooth and stress-free as possible. His extensive knowledge of the dental industry, attention to detail, and excellent communication gave me confidence every step of the way. He was always available to answer questions, provide guidance, and ensure that my best interests were represented.\nI am extremely grateful for Michael's dedication, honesty, and commitment to making the sale of my practice a success. He truly understands the importance of finding the right buyer and making the transition a positive experience for everyone involved. I would highly recommend Michael and Dental Strategies to any dentist considering selling their practice. His professionalism, integrity, and genuine care for his clients are second to none. Thank you, Michael, for helping me successfully close this chapter of my career and move forward into the next.\n— Dr. Kevin G",
+    sourceAuthorName: "Kevin Gremillion",
+    displayAuthorName: "Kevin Gremillion",
+    role: "Practice Seller",
+    // Google Business Profile notification received 2026-11-22.
+    sortOrder: -5,
+  },
+  {
+    id: "google-guillermo-arreguin",
+    slug: "guillermo-arreguin-practice-purchase",
+    source: "google",
+    category: "buyer",
+    rating: 5,
+    quote:
+      "Working with Michael Njo on the purchase of my new office was an excellent experience from start to finish. He referred me to the right people at every step and guided me through the entire process. His experience and knowledge were extremely valuable to me, and he was professional and courteous the whole way through. I couldn't have asked for a better guide in acquiring my practice. Thank you, Michael!\n— Dr. Guillermo Arreguin, Arreguin Dental Corporation, Dino Smiles Children's Dentistry, Atwater, CA",
+    sourceAuthorName: "Guillermo Arreguin",
+    displayAuthorName: "Guillermo Arreguin",
+    role: "Practice Buyer",
+    // Google Business Profile notification received 2026-11-17.
+    sortOrder: -4,
+  },
+  {
+    id: "google-gloria-clarke",
+    slug: "gloria-clarke-practice-sale",
+    source: "google",
+    category: "seller",
+    rating: 5,
+    quote:
+      "I had a pre-selected buyer and thought selling my practice would be a simple transaction.  I thought the most difficult part of selling a dental practice was finding the perfect buyer.  After 5 months of trying to sell my practice on my own, I was frustrated and decided perhaps I would benefit working with a broker.\nI had not taken into account the disdvantages of not working with a broker. We had no relationships with lenders. I was basically an absentee owner so the practice numbers needed to be presented showing the true value of the business.\nAfter a few calls I was referred to Dr. Michael Njo, and things finally began to come together.\nMichael brought the right advisors together, developed a clear transition plan, and kept the process moving. With his guidance and follow-through, we completed the sale just a few months later.\nThank you, Michael, for your thoroughness, responsiveness, and expertise. Having you coordinate the process made all the difference. I would highly recommend you to any dentist preparing to transition their practice.\n—Dr. Gloria Clarke",
+    sourceAuthorName: "Gloria Clarke",
+    displayAuthorName: "Gloria Clarke",
+    role: "Practice Seller",
+    // Google Business Profile notification received 2026-11-08.
+    sortOrder: -3,
+  },
+  {
+    id: "google-eric-kaleka",
+    slug: "eric-kaleka-practice-growth",
+    source: "google",
+    category: "consulting",
+    rating: 5,
+    quote:
+      "I have worked with Michael Njo since 2012, when I was a young dentist just out of dental school and starting my first practice. Over the past 14 years, Michael has been alongside me through virtually every major stage of my professional and business journey.\n\nDuring that time, I have purchased a practice from a retiring dentist in El Segundo, built a new office from the ground up, sold my original practice, acquired another dental practice, and successfully merged that practice into our current operation. Through every acquisition, transition, expansion, and difficult decision, Michael has been an integral part of the process.\n\nWhat I value most about Michael is that his guidance has never been limited to simply helping me grow revenue. We have experienced consistent year-over-year growth, but more importantly, he helped me build a better business.\n\nEarly in my career, I was the type of business owner whose practice depended heavily on my personal involvement. If I wasn't there driving things forward, the business suffered. Michael helped me transition from that model into an organization with the systems, leadership, and structure to function successfully with or without me. That transformation has given me something even more valuable than financial growth: time and freedom. I now have the ability to pursue other interests both within and outside of dentistry without sacrificing the success of my practice.\n\nMichael has been a trusted advisor for nearly my entire professional career. He has been involved in many of the biggest decisions I have made in dentistry, and his strategic advice, perspective, and guidance have helped shape the business owner I am today.\n\nWhen I look back at where I started in 2012 and where my practice and career are today, I can confidently say that Michael has played an important role in that success. I am incredibly grateful for our relationship and would highly recommend him to any dentist who is serious not only about growing a successful practice, but about building a business that ultimately gives them greater freedom and opportunity.",
+    sourceAuthorName: "Eric Kaleka",
+    displayAuthorName: "Eric Kaleka",
+    role: "Practice Owner",
+    // Google Business Profile notification received 2026-09-03.
+    sortOrder: -0.9,
+  },
+  {
+    id: "google-mikki-zbikowski",
+    slug: "mikki-zbikowski-practice-transition",
+    source: "google",
+    category: "seller",
+    rating: 5,
+    quote:
+      "Working with Michael Njo on the sale of my dental practice was one of the best decisions I made during my transition into retirement. I had tried working with a few brokers without success. Then I was referred to Michael Njo who founded Dental Strategies. He receives client’s only by direct referral. Which to me was impressive. Selling a practice you have spent years building is about much more than numbers. It is about finding the right person to care for your patients, support your team, and carry forward the reputation and legacy of the practice. Michael understood that from the very beginning.\nMichael introduced me to Dr. Madison Brown, a former dental student he had mentored and someone he knew both personally and professionally. His knowledge of Madison’s character, clinical abilities, and goals gave me confidence that she was the right person to become the next owner of my practice.\nThroughout the transition, Michael served as a trusted advisor and intermediary. He helped us navigate the many business, financial, and personal considerations involved in a practice sale while keeping the process moving forward. His experience, honesty, and ability to communicate with everyone involved were invaluable.\nMost importantly, Michael cared about creating a successful outcome for both Madison and me. He was not simply trying to complete a transaction; he was helping one dentist conclude an important chapter while helping another begin hers.\nI am grateful for Michael’s guidance and friendship, and I would highly recommend him to any dentist considering the sale or transition of a dental practice.\nDr. Bill Crafton, DDS",
+    sourceAuthorName: "Mikki Zbikowski",
+    displayAuthorName: "Dr. Bill Crafton (via Mikki Zbikowski)",
+    role: "Practice Seller",
+    // Google Business Profile notification received 2026-08-10.
+    sortOrder: -0.8,
+  },
+  {
+    id: "google-tiffany-nguyenfa",
+    slug: "tiffany-nguyenfa-practice-acquisition",
+    source: "google",
+    category: "buyer",
+    rating: 5,
+    quote:
+      "Michael helped us with our practice acquisition. He is well connected in both SoCal and NorCal, and his recommendations for representation were valuable. He was reassuring throughout the process and we appreciate his support.",
+    sourceAuthorName: "Tiffany Nguyenfa",
+    displayAuthorName: "Tiffany Nguyenfa",
+    role: "Practice Buyer",
+    // Google Business Profile notification received 2026-07-03.
+    sortOrder: -0.7,
+  },
+  {
+    id: "google-stephen",
+    slug: "stephen-practice-sale",
+    source: "google",
+    category: "seller",
+    rating: 5,
+    quote:
+      "Selling a dental practice is a daunting and highly emotional endeavor.  Michael Njo kept the entire process smooth, organized and on track.  He was always quick to answer my questions and provided excellent solutions.  He has a high level of expertise and is very professional.  I can’t thank Michael Njo enough for the outstanding job he did appraising and selling my practice.",
+    sourceAuthorName: "Stephen",
+    displayAuthorName: "Stephen",
+    role: "Practice Seller",
+    // Google Business Profile notification received 2026-07-01.
+    sortOrder: -0.6,
+  },
+  {
+    id: "google-aidan-flynn",
+    slug: "aidan-flynn-dugoni-mentorship",
+    source: "google",
+    category: "consulting",
+    rating: 5,
+    quote:
+      "I am recent grad of the Dugoni School of Denistry class of 2025.\u00a0 My time in dental school was fantastic but it was made all the better by my experience with the Dugoni Business Club and Dr. Michael Njo. I joined the club my first year having had no experience in the business world and no real knowledge of what it takes to run and manage a dental practice. The first event I went to was immediately informative and I knew this was a club that had a lot to offer and that Michael’s mentorship would be an invaluable asset to me in the future. Through Michael’s guidance and events he facilitated I was able to gained the connections to obtain a job upon graduation. It also provided me with the opportunity to purchase a practice, and the knowledge to know that practice was not right for me. With his help I am currently in talks to gain partnership in my current associateship with opportunities for ownership in other practices in the future. Michael has been a great mentor, friend and advisor to me since the day that I \u00a0met him and I would strongly recommend any dentist to seek his help if they are looking to acquire a practice or need a consultant.",
+    sourceAuthorName: "Aidan Flynn",
+    displayAuthorName: "Aidan Flynn",
+    role: "Dugoni Business Club Member",
+    // Google Business Profile notification received 2026-07-01.
+    sortOrder: -0.5,
+  },
+  {
+    id: "google-andrew-lim",
+    slug: "andrew-lim-dugoni-mentorship",
+    source: "google",
+    category: "consulting",
+    rating: 5,
+    quote:
+      "Dr. Njo has been a steady presence throughout my time at Dugoni School of Dentistry, serving as the advisor to our Business Club for the past two years. Coming from a family with no dentists, I had no idea what the business side of this profession looked like and his advice and guidance were instrumental to my growth and to the club's success. He never missed a single meeting, which says a lot about how committed he was.\nBeyond his role as club advisor, Dr. Njo became a real mentor to me. He gave me an honest look at how the business of dentistry works, saving me from having to learn a lot of it the hard way. By the time I graduated in June 2026, I'd come to see him as more than just an experienced practice transition advisor, he's a genuinely caring, generous person who invests in the people he works with.\nI'm grateful for everything he's taught me, and I know any dentist would be lucky to have him as a mentor or advisor.",
+    sourceAuthorName: "Andrew Lim",
+    displayAuthorName: "Andrew Lim",
+    role: "Dugoni Business Club Member",
+    // Google Business Profile notification received 2026-06-30.
+    sortOrder: -0.4,
+  },
+  {
     id: "google-valentina-holina",
     slug: "valentina-holina-practice-sale",
     source: "google",
@@ -478,9 +604,8 @@ const documentReviews: ReviewRecord[] = [
     sourceAuthorName: "John Senat",
     displayAuthorName: "John Senat",
     role: "Practice Buyer",
-    // Forwarded by Dr. Njo on Nov 1, 2026. The fractional order slots this
-    // new testimonial near the top without renumbering the library.
-    sortOrder: 0.5,
+    // Received October 31, before the November reviews.
+    sortOrder: -2.5,
   },
   {
     id: "google-peter-igler",
@@ -1184,7 +1309,7 @@ const documentReviews: ReviewRecord[] = [
       "University of the Pacific, Arthur A. Dugoni School of Dentistry",
     // Featured placement: the fractional order slots this entry near the top
     // of the testimonials listing without renumbering the library.
-    sortOrder: 1.5,
+    sortOrder: -2.25,
     longForm: {
       heading: "Letter of recommendation, January 6, 2026",
       body: "To Whom It May Concern;\n\nThis letter is in support of the abilities and contributions that Dr. Michael Njo voluntarily brought to University of the Pacific, Arthur A. Dugoni School of Dentistry and, in particular, the Dugoni Business Club.\n\nI am Dr. Craig Yarborough, former executive associate dean, associate dean for admissions, development and alumni relations, and director of the Center for Success at the Dugoni School which overlooked Dr. Njo's oversight with the Dugoni Business Club (DBC). Our relationship began in 2019 when former dean, Dr. Nader Nadershahi, brought him in as an asset and resource. I was fortunate to sit down with him early on to see what he could do with our fledgling but energetic and foundationally skilled DBC. The student members were educated in business and passionate but lacked focus, governance and direction. Dr. Njo immediately assessed the situation, implementing a strategic plan and the governance to sustain the consistent turnover of members that naturally occurred with graduation.\n\nHis contributions were notable and impressive, organizing and creating infrastructure for success, implementing:\n• Bylaws\n• Creating roles and officers\n• Governing body - running the meeting like a \"real\" board... providing life experiences so that they are prepared to go right into leadership in their offices, communities and organized dentistry!\n• Succession plan\n• Standard Operating Procedures, SOP's, for events\n• Calendar of events\n\nThis required broad communications among members and the communities they collaborated with, one of many strengths of Dr. Njo. Membership in the DBC increased six-fold, a tribute to his organizational skills, charisma, inspiration, motivation and passion for students, alumni, stakeholders and the profession.\n\nOne of Michael's many strengths is his ability to collaborate and bring people together. This was represented by him establishing events and protocols such as inaugurating Dugoni Mixers at our Annual Alumni meeting, drawing initially 25 attendees in independent activity to 180 students, alumni and business entities and now sponsored by our Alumni Association. Additionally, he instituted an Annual Symposium, a kickoff for membership drive and fund raising from industry vendors to sponsor and support the club. With the increased in membership fees, speaker and sponsor contributions and other fund-raising, he encouraged and accomplished philanthropy among its members. This created a surplus of $15K, reducing membership fees and allowing the Club to adopt the habit of giving back. This started with a first-time gift of $1K to the Arthur Dugoni Scholarship with intent to make this an annual commitment.\n\nIf you are looking for someone to engage your stakeholders, assess the organization's strengths and weaknesses, form a strategic plan and successfully implement it, Dr. Michael Njo is your man. I am happy to provide any additional comments upon request.\n\nRespectfully,\nCraig S. Yarborough, DDS, MBA\nFormer Associate Dean and Director, Center for Success, University of the Pacific, Arthur A. Dugoni School of Dentistry\nPresident-Elect, USA-ICD Section, International College of Dentists",
