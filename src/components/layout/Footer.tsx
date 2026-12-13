@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import { PTI_BRAND } from "@/lib/brand";
 import Link from "next/link";
 import Image from "next/image";
@@ -178,6 +179,7 @@ const Footer = () => {
             <CookiePreferencesButton />
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );
