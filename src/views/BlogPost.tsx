@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EpisodePlayer } from "@/components/EpisodePlayer";
 import {
   ArrowLeft,
   Calendar,
@@ -285,20 +286,29 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
             <div
               className={cn(
                 "overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 sm:rounded-[2.25rem] md:rounded-[2.75rem]",
-                isIntrinsicHero
-                  ? "relative mx-auto w-full max-w-lg bg-white"
-                  : cn(
-                      "w-full",
-                      post.featuredImage
-                        ? cn(
-                            "relative bg-white",
-                            isContainHero ? "aspect-[4/3]" : "aspect-video",
-                          )
-                        : "aspect-video",
-                    ),
+                post.youtubeId
+                  ? "w-full bg-white"
+                  : isIntrinsicHero
+                    ? "relative mx-auto w-full max-w-lg bg-white"
+                    : cn(
+                        "w-full",
+                        post.featuredImage
+                          ? cn(
+                              "relative bg-white",
+                              isContainHero ? "aspect-[4/3]" : "aspect-video",
+                            )
+                          : "aspect-video",
+                      ),
               )}
             >
-              {post.featuredImage ? (
+              {post.youtubeId && post.featuredImage ? (
+                <EpisodePlayer
+                  videoId={post.youtubeId}
+                  title={post.title}
+                  poster={post.featuredImage}
+                  alt={post.featuredImageAlt ?? post.title}
+                />
+              ) : post.featuredImage ? (
                 isIntrinsicHero ? (
                   <Image
                     src={post.featuredImage}

@@ -67,6 +67,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const review = getReviewBySlug(slug);
   if (!review) notFound();
+  const { rating } = review;
 
   const path = `/testimonials/${review.slug}`;
   const adjacent = getAdjacentReviewsBySlug(review.slug);
@@ -131,15 +132,17 @@ export default async function Page({ params }: { params: Promise<Params> }) {
               {review.storyTitle ?? review.displayAuthorName}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-2 text-amber-500">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star
-                  key={`${review.id}-${index}`}
-                  className={`h-5 w-5 ${index < review.rating ? "fill-current" : ""}`}
-                />
-              ))}
-              <span className="text-sm text-gray-600 ml-1">{review.rating}.0</span>
-            </div>
+            {rating !== null && (
+              <div className="flex flex-wrap items-center gap-2 text-amber-500">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star
+                    key={`${review.id}-${index}`}
+                    className={`h-5 w-5 ${index < rating ? "fill-current" : ""}`}
+                  />
+                ))}
+                <span className="text-sm text-gray-600 ml-1">{rating}.0</span>
+              </div>
+            )}
 
             {(review.role || review.company) && (
               <p className="text-base text-gray-600">

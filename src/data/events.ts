@@ -56,7 +56,8 @@ export interface RawEvent {
   standalone?: boolean;
   /** For programs with a confirmed closing time, archive at that instant. */
   endsAt?: string;
-  pastStatus?: "Completed";
+  /** Use Sold Out only for a date confirmed to have reached capacity. */
+  pastStatus?: "Completed" | "Sold Out";
   speakers?: Array<{
     name: string;
     title: string;
@@ -388,6 +389,7 @@ export interface ListedEventDate {
   time: string;
   location: string;
   isPast: boolean;
+  soldOut: boolean;
 }
 
 export interface ListedEvent extends RawEvent {
@@ -412,7 +414,7 @@ export const buildEventListing = (
     return {
       ...event,
       isPast,
-      soldOut: isPast && event.pastStatus !== "Completed",
+      soldOut: isPast && event.pastStatus === "Sold Out",
     };
   });
 
@@ -460,6 +462,7 @@ export const buildEventListing = (
           time: event.time,
           location: event.location,
           isPast: event.isPast,
+          soldOut: event.soldOut,
         });
       }
     }
@@ -477,7 +480,7 @@ export const buildEventListing = (
       time: representativeDate.time,
       location: representativeDate.location,
       isPast: upcomingDates.length === 0,
-      soldOut: upcomingDates.length === 0,
+      soldOut: eventDates.every((date) => date.soldOut),
       isEventGroup: true,
       eventDates,
     });

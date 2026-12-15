@@ -118,6 +118,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                 type={event.type}
                 registrationLink={event.registrationLink}
                 eventDates={event.eventDates}
+                soldOut={event.soldOut}
                 isPast={event.isPast}
                 speakers={event.speakers}
                 getEventTypeColor={getEventTypeColor}

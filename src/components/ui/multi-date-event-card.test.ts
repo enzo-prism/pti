@@ -31,6 +31,7 @@ describe("grouped Panel of Experts card", () => {
         registrationLink: group.registrationLink,
         eventDates: group.eventDates!,
         isPast: group.isPast,
+        soldOut: group.soldOut,
         getEventTypeColor: () => "",
       }));
       const links = [...markup.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)]
