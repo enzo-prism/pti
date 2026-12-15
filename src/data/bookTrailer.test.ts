@@ -252,7 +252,7 @@ describe("handbook second-edition personal video", () => {
         "https://practicetransitionsinstitute.com/resources/second-book#book-trailer",
       name: "Dental Practice Transitions Handbook Second Edition",
       description: HANDBOOK_PERSONAL_VIDEO.description,
-      uploadDate: "2026-12-03",
+      uploadDate: "2026-12-08T04:33:03Z",
       duration: "PT2M6S",
       contentUrl:
         "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
@@ -279,7 +279,7 @@ describe("handbook second-edition personal video", () => {
       const node = graph.find((candidate) => candidate["@type"] === "VideoObject");
       expect(node).toMatchObject({
         name: HANDBOOK_PERSONAL_VIDEO.name,
-        uploadDate: "2026-12-03",
+        uploadDate: "2026-12-08T04:33:03Z",
         duration: "PT2M6S",
         contentUrl:
           "https://practicetransitionsinstitute.com/videos/njo-handbook-second-edition.mp4",
