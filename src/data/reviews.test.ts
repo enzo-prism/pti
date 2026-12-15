@@ -7,6 +7,13 @@ import {
 } from "./reviews";
 
 describe("reviews dataset", () => {
+  it.each(["roman-s", "elijah-desmond", "jason-schneller", "tim-mcneely"])(
+    "keeps %s as a direct testimonial without a star rating",
+    (slug) => {
+      expect(getReviewBySlug(slug)).toMatchObject({ source: "internal", rating: null });
+    },
+  );
+
   it("has unique ids", () => {
     const ids = reviews.map((review) => review.id);
     expect(new Set(ids).size).toBe(ids.length);

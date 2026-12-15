@@ -11,6 +11,15 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the December 14 Nancy Kay Coy episode with its poster and original links", () => {
+    const post = getPost("nancy-kay-coy-podcast");
+    expect(post).toMatchObject({ date: "2026-12-14", youtubeId: "35AYmBafq7A", featuredImageWidth: 1280, featuredImageHeight: 720 });
+    expect(existsSync(resolve(process.cwd(), "public" + post.featuredImage))).toBe(true);
+    for (const id of ["35AYmBafq7A", "7538279530529042432", "122159972025179596", "Dg8zCtURBsu"]) {
+      expect(post.content).toContain(id);
+    }
+  });
+
   it("publishes Dr. Njo's December 11 Grok Bot shout-out and Hy Smith Loom video posts with his text, graphics and social links, under the default byline", () => {
     const grok = getPost("grok-bot-shout-out-thank-you-dr-glenn-vo");
     expect(grok).toMatchObject({ id: 67, title: "Grok Bot Shout-Out: Thank You, Dr. Glenn Vo", category: "Community Impact", date: "2026-12-11", author: "Michael Njo, DDS" });

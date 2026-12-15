@@ -1,5 +1,6 @@
 "use client";
 
+import type { ListedEventDate } from "@/data/events";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,13 +28,6 @@ const EVENT_REGISTRATION_MAILTO = `mailto:${SITE_CONTACT_EMAIL}?subject=Event Re
 
 const eventTime = (date: string) => parseEventDate(date).getTime();
 
-interface EventDate {
-  date: string;
-  time: string;
-  location: string;
-  isPast: boolean;
-}
-
 interface MultiDateEventCardProps {
   title: string;
   description:
@@ -44,7 +38,8 @@ interface MultiDateEventCardProps {
       };
   type: "webinar" | "seminar" | "workshop" | "conference" | "dinner";
   registrationLink: string;
-  eventDates: EventDate[];
+  eventDates: ListedEventDate[];
+  soldOut: boolean;
   isPast: boolean;
   speakers?: Array<{
     name: string;
@@ -60,6 +55,7 @@ export const MultiDateEventCard = ({
   type,
   registrationLink,
   eventDates,
+  soldOut,
   isPast,
   speakers,
   getEventTypeColor,
@@ -104,7 +100,7 @@ export const MultiDateEventCard = ({
       {/* Status Banner */}
       {isPast ? (
         <div className="absolute top-0 left-0 right-0 z-20 rounded-t-xl bg-gray-700 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-          Sold Out
+          {soldOut ? "Sold Out" : "Completed"}
         </div>
       ) : (
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary/70"></div>
@@ -125,7 +121,7 @@ export const MultiDateEventCard = ({
               </span>
               {isPast ? (
                 <span className="inline-flex max-w-full items-center rounded-full border border-gray-700 bg-gray-700 px-3 py-1 text-center text-xs font-semibold leading-tight text-white">
-                  Sold Out
+                  {soldOut ? "Sold Out" : "Completed"}
                 </span>
               ) : (
                 <span
@@ -327,7 +323,7 @@ export const MultiDateEventCard = ({
                         </div>
                       </div>
                       <span className="text-xs font-semibold uppercase tracking-wide text-gray-600 mt-2 sm:mt-0 sm:ml-3">
-                        Sold Out
+                        {eventDate.soldOut ? "Sold Out" : "Completed"}
                       </span>
                     </div>
                   ))}

@@ -422,19 +422,20 @@ describe("events dataset", () => {
     });
   });
 
-  it("marks every past listing entry as sold out and never an upcoming one", () => {
+  it("requires confirmation before marking a program or individual date sold out", () => {
     const listing = buildEventListing(new Date("2026-11-03T12:00:00-08:00"));
 
     expect(listing.length).toBeGreaterThan(0);
     for (const event of listing) {
-      expect(event.soldOut).toBe(event.isPast);
+      expect(event.soldOut).toBe(false);
+      for (const date of event.eventDates ?? []) expect(date.soldOut).toBe(false);
     }
 
     const sacramento = listing.find(
       (event) => event.id === "pti-seminar-sacramento-2026"
     );
     expect(sacramento?.isPast).toBe(true);
-    expect(sacramento?.soldOut).toBe(true);
+    expect(sacramento?.soldOut).toBe(false);
     expect(sacramento?.location).not.toMatch(/TDIC/);
 
     const panel = listing.find(

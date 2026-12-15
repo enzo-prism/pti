@@ -18,6 +18,7 @@ export interface BlogPost {
   content: string;
   metaTitle?: string;
   metaDescription?: string;
+  youtubeId?: string;
   featuredImage?: string;
   featuredImageAlt?: string;
   featuredImageCaption?: string;

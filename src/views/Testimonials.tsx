@@ -343,7 +343,7 @@ const Testimonials = ({ reviews }: TestimonialsProps) => {
                   className="mb-5 break-inside-avoid rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:mb-6"
                 >
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <Stars rating={review.rating} />
+                    {review.rating !== null && <Stars rating={review.rating} />}
                     <Badge
                       variant="secondary"
                       className="rounded-full font-medium"
