@@ -7,6 +7,7 @@ beforeEach(() => {
   process.env = { ...ORIGINAL_ENV };
   delete process.env.NEXT_PUBLIC_VERCEL_ENV;
   delete process.env.VERCEL_ENV;
+  delete process.env.NEXT_PUBLIC_SITE_ENV;
 });
 
 afterEach(() => {
@@ -42,6 +43,27 @@ describe("SEO helpers", () => {
     expect(metadata.robots).toMatchObject({
       index: false,
       follow: false,
+    });
+  });
+
+  it("noindexes the public preview site even when Vercel env is production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    process.env.NEXT_PUBLIC_VERCEL_ENV = "production";
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+
+    const metadata = buildPageMetadata({
+      title: "FAQ",
+      description: "Answers",
+      path: "/faq",
+    });
+
+    expect(metadata.robots).toMatchObject({
+      index: false,
+      follow: false,
+    });
+    expect(metadata.alternates).toMatchObject({ canonical: "/faq" });
+    expect(metadata.openGraph).toMatchObject({
+      url: "https://practicetransitionsinstitute.com/faq",
     });
   });
 
