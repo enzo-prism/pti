@@ -11,6 +11,28 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes Dr. Njo's December 16 #1 Best Seller Book post as news with his text, graphic and links, under the default byline", () => {
+    const post = getPost("best-seller-book");
+    expect(post).toMatchObject({ id: 69, title: "#1 Best Seller Book", category: "Community Impact", date: "2026-12-16", author: "Michael Njo, DDS" });
+    expect(post.byline).toBeUndefined();
+    for (const text of [
+      "My dear friend and colleague Nancy Coy shared that my new book, Dental Practice Transitions Handbook: A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates, Second Edition, made the #1 Best Seller in Dentistry on Amazon Kindle.",
+      "Thank you to my colleagues, friends, clients, and future clients for ordering my book. Happy reading and learning!",
+    ]) expect(post.content).toContain(text);
+    for (const url of [
+      "https://www.amazon.com/dp/B0HRL1C1LZ",
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid02eHhfAm6wQZafvc77QxuwACRkQ9AhyqVUAWLDT9bdtVRX2wG7u6Thr3HbqREeGrNnl&id=61585387898445",
+      "https://www.instagram.com/njodentalstrategies/p/DhBbYV1pPdo/",
+      "https://www.linkedin.com/feed/update/urn:li:share:7539005232354181126/",
+    ]) expect(post.content).toContain(url);
+    expect(post).toMatchObject({ featuredImage: "/lovable-uploads/drnjo-2026/best-seller-book.webp", featuredImageWidth: 595, featuredImageHeight: 1020 });
+    expect(existsSync(resolve(process.cwd(), "public" + post.featuredImage))).toBe(true);
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    const ids = [...communityImpactPosts, ...blogPosts].map((candidate) => candidate.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("publishes the December 14 Nancy Kay Coy episode with its poster and original links", () => {
     const post = getPost("nancy-kay-coy-podcast");
     expect(post).toMatchObject({ date: "2026-12-14", youtubeId: "35AYmBafq7A", featuredImageWidth: 1280, featuredImageHeight: 720 });
