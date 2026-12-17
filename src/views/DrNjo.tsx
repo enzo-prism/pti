@@ -1,4 +1,6 @@
+import Link from "next/link";
 import Image from "next/image";
+import { ReinventionFilm } from "@/components/ReinventionFilm";
 import { ExternalLink, Mail, Phone } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -159,6 +161,17 @@ const DrNjo = () => {
           </div>
         </div>
       </div>
+
+      <section id="reinvention" aria-labelledby="reinvention-title" className="mx-auto grid max-w-5xl scroll-mt-28 items-center gap-6 px-4 py-10 md:grid-cols-5 md:gap-10">
+        <div className="space-y-3 md:col-span-2">
+          <h2 id="reinvention-title" className="text-3xl font-semibold tracking-tight">Reinvention</h2>
+          <p className="leading-relaxed text-slate-600">After a neck injury changed his plans, Dr. Njo returned to teaching. In this short film, he tells how calls from fellow dentists led him to consulting.</p>
+          <Link href="/blog/reinvention" className="inline-block text-sm font-medium underline underline-offset-4">Read the story behind the film</Link>
+        </div>
+        <div className="md:col-span-3">
+          <ReinventionFilm />
+        </div>
+      </section>
 
       <Section background="light" className="py-12 sm:py-16 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-8 lg:gap-12 items-start">

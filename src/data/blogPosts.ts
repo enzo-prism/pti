@@ -1,3 +1,4 @@
+import type { PhotoMoment } from "@/components/PhotoStory";
 export interface BlogPost {
   id: number;
   title: string;
@@ -18,6 +19,7 @@ export interface BlogPost {
   content: string;
   metaTitle?: string;
   metaDescription?: string;
+  moments?: PhotoMoment[];
   youtubeId?: string;
   featuredImage?: string;
   featuredImageAlt?: string;
@@ -4783,14 +4785,15 @@ export const categories = [
 // pages map posts through this helper and pass the summaries down as props.
 export type BlogPostSummary = Omit<
   BlogPost,
-  "content" | "sources" | "disclaimer" | "metaDescription"
+  "content" | "sources" | "disclaimer" | "metaDescription" | "moments"
 >;
 
 export const toBlogPostSummary = (post: BlogPost): BlogPostSummary => {
-  const { content, sources, disclaimer, metaDescription, ...summary } = post;
+  const { content, sources, disclaimer, metaDescription, moments, ...summary } = post;
   void sources;
   void disclaimer;
   void metaDescription;
+  void moments;
   return summary;
 };
 
