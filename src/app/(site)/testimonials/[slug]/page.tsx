@@ -1,3 +1,4 @@
+import { TonyChoiStory } from "@/components/TonyChoiStory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -158,6 +159,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
               <blockquote className="text-gray-800 whitespace-pre-line leading-relaxed text-lg">
                 {review.quote}
               </blockquote>
+              {review.slug === "tony-choi-fast-practice-sale" && <TonyChoiStory />}
             </CardContent>
           </Card>
 

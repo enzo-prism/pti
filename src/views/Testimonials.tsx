@@ -217,6 +217,11 @@ const Testimonials = ({ reviews }: TestimonialsProps) => {
               navigated a major transition with our team.
             </p>
 
+        <p className="mt-4 text-center text-sm font-medium">
+          <Link className="underline underline-offset-4" href="/blog/tony-choi-practice-sale">
+            Tony Choi’s story · From the seminar to a practice sale
+          </Link>
+        </p>
               <div className="mx-auto mt-7 max-w-2xl rounded-2xl border border-blue-100 bg-white/80 p-5 text-left shadow-sm">
                 <p className="text-sm leading-relaxed text-gray-700">
                   This library includes public Google, Alignable, and Amazon book

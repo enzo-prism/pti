@@ -11,6 +11,29 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("keeps the 20 approved photo entries distinct and the listing payload small", async () => {
+    const { toBlogPostSummary } = await import("./blogPosts");
+    const entries = communityImpactPosts.flatMap((post) => post.moments ?? []);
+    expect(entries).toHaveLength(20);
+    expect(new Set(entries.map((entry) => entry.id)).size).toBe(20);
+    for (const entry of entries) {
+      expect(entry.text && entry.alt && existsSync(resolve("public" + entry.src)), entry.id).toBe(true);
+    }
+    expect(toBlogPostSummary(getPost("when-clients-become-friends"))).not.toHaveProperty("moments");
+  });
+
+  it("preserves Tony’s three post links and the captioned film assets", () => {
+    const post = getPost("tony-choi-practice-sale");
+    for (const id of ["Dg-2IAmRs6z", "7538643969971269632", "pfbid02SZKeruTup"]) {
+      expect(post.content).toContain(id);
+    }
+    expect(getPost("reinvention").featuredImage).toBe("/media/stories/reinvention.webp");
+    for (const ext of ["mp4", "vtt", "webp"]) {
+      expect(existsSync(resolve("public/media/stories/reinvention." + ext))).toBe(true);
+    }
+  });
+
+
   it("publishes Dr. Njo's December 16 #1 Best Seller Book post as news with his text, graphic and links, under the default byline", () => {
     const post = getPost("best-seller-book");
     expect(post).toMatchObject({ id: 69, title: "#1 Best Seller Book", category: "Community Impact", date: "2026-12-16", author: "Michael Njo, DDS" });

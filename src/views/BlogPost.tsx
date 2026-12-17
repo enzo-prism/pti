@@ -1,3 +1,5 @@
+import { PhotoStory } from "@/components/PhotoStory";
+import { ReinventionFilm } from "@/components/ReinventionFilm";
 import Link from "next/link";
 import { EpisodePlayer } from "@/components/EpisodePlayer";
 import {
@@ -280,13 +282,19 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
       </section>
 
       {/* Hero Image */}
-      {(post.featuredImage || post.gradient) && (
+      {post.moments ? (
+        <Section padding="none" className="pb-8">
+          <div className="mx-auto max-w-4xl">
+            <PhotoStory moments={post.moments} />
+          </div>
+        </Section>
+      ) : (post.featuredImage || post.gradient) && (
         <Section padding="none" className="pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
               className={cn(
                 "overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 sm:rounded-[2.25rem] md:rounded-[2.75rem]",
-                post.youtubeId
+                post.youtubeId || post.slug === "reinvention"
                   ? "w-full bg-white"
                   : isIntrinsicHero
                     ? "relative mx-auto w-full max-w-lg bg-white"
@@ -301,7 +309,9 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
                       ),
               )}
             >
-              {post.youtubeId && post.featuredImage ? (
+              {post.slug === "reinvention" ? (
+                <ReinventionFilm />
+              ) : post.youtubeId && post.featuredImage ? (
                 <EpisodePlayer
                   videoId={post.youtubeId}
                   title={post.title}
@@ -344,7 +354,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px]">
             <article className="blog-prose min-w-0 px-1 py-0 sm:rounded-3xl sm:border sm:border-white/80 sm:bg-white sm:px-8 sm:py-10 sm:shadow-sm md:px-12 md:py-12">
-              <div dangerouslySetInnerHTML={{ __html: articleHtml }} />
+              {!post.moments && <div dangerouslySetInnerHTML={{ __html: articleHtml }} />}
 
               {(post.sources?.length || post.disclaimer) && (
                 <section

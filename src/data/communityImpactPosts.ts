@@ -1,8 +1,10 @@
+import { communityStories } from "./CommunityStories";
 import type { BlogPost } from "./blogPosts";
 
 export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
+  ...communityStories,
   {
     id: 69,
     title: "#1 Best Seller Book",
