@@ -4,6 +4,34 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 69,
+    title: "#1 Best Seller Book",
+    excerpt:
+      "Dr. Njo shares that Nancy Coy told him the Dental Practice Transitions Handbook, Second Edition, made the #1 Best Seller in Dentistry on Amazon Kindle.",
+    category: "Community Impact",
+    date: "2026-12-16",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "best-seller-book",
+    author: "Michael Njo, DDS",
+    metaTitle: "#1 Best Seller Book | Dr. Njo",
+    metaDescription:
+      "Dr. Njo shares that Nancy Coy told him the Dental Practice Transitions Handbook, Second Edition, made the #1 Best Seller in Dentistry on Amazon Kindle.",
+    featuredImage: "/lovable-uploads/drnjo-2026/best-seller-book.webp",
+    featuredImageAlt:
+      "Graphic reading “#1 Best Seller in Dentistry, Amazon Kindle · Second Edition” above a portrait of Dr. Njo holding the Dental Practice Transitions Handbook.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 595,
+    featuredImageHeight: 1020,
+    content: `My dear friend and colleague Nancy Coy shared that my new book, Dental Practice Transitions Handbook: A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates, Second Edition, made the #1 Best Seller in Dentistry on Amazon Kindle.
+
+Thank you to my colleagues, friends, clients, and future clients for ordering my book. Happy reading and learning!
+
+[Dental Practice Transitions Handbook, Second Edition, on Amazon](https://www.amazon.com/dp/B0HRL1C1LZ)
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02eHhfAm6wQZafvc77QxuwACRkQ9AhyqVUAWLDT9bdtVRX2wG7u6Thr3HbqREeGrNnl&id=61585387898445) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhBbYV1pPdo/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7539005232354181126/)`,
+  },
+  {
     id: 68,
     title: "Nancy Kay Coy Podcast: Could Your Dental Practice Run Without You?",
     excerpt: "Nancy Kay Coy and Dr. Michael Njo discuss how to build a dental practice that gives its owner more freedom and holds its value.",
