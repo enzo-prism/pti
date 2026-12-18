@@ -296,6 +296,19 @@ describe("community impact posts", () => {
     expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
   });
 
+  it("adds Dr. Njo's December 18 social links to the Diana Fat post without changing its copy or date", () => {
+    const post = getPost("diana-fat-board-of-regents");
+    expect(post.date).toBe("2026-08-28");
+    expect(post.dateModified).toBe("2026-12-18");
+    expect(post.title).toBe("Congratulations, Dr. Diana Fat");
+    for (const href of ["https://www.facebook.com/photo/?fbid=122160320649179596&set=a.122119981017179596", "https://www.instagram.com/njodentalstrategies/p/DhGlf2ytG5O/", "https://www.linkedin.com/feed/update/urn:li:activity:7539367463000621056/"]) {
+      expect(post.content).toContain(href);
+    }
+    expect(post.content).toMatch(/\[Facebook\]\([^)]+\) · \[Instagram\]\([^)]+\) · \[LinkedIn\]\([^)]+\)/);
+    expect(post.content.indexOf("#UniversityOfThePacific")).toBeLessThan(post.content.indexOf("[Facebook]"));
+    expect(post.cta).toBeUndefined();
+  });
+
   it("lists the Practice Blueprint Roseville recap without an upcoming-event CTA", () => {
     const post = getPost("practice-blueprint-roseville-aug-2026");
 
