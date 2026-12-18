@@ -289,6 +289,7 @@ Thank you to my colleagues, friends, clients, and future clients for ordering my
     readTime: "1 min read",
     gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
     slug: "diana-fat-board-of-regents",
+    dateModified: "2026-12-18",
     author: "Practice Transitions Institute",
     metaTitle: "Congratulations, Dr. Diana Fat | PTI",
     metaDescription:
@@ -306,7 +307,9 @@ Thank you to my colleagues, friends, clients, and future clients for ordering my
 
 Diana continues to make a meaningful difference in dentistry, in her community, and now for our alma mater. Congratulations, Diana—this honor is so well deserved!
 
-#UniversityOfThePacific #BoardOfRegents #PacificProud #DentalLeadership`,
+#UniversityOfThePacific #BoardOfRegents #PacificProud #DentalLeadership
+
+[Facebook](https://www.facebook.com/photo/?fbid=122160320649179596&set=a.122119981017179596) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhGlf2ytG5O/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7539367463000621056/)`,
   },
   {
     id: 46,
