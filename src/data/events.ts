@@ -145,6 +145,10 @@ export const rawEvents: RawEvent[] = [
     pastStatus: "Completed",
     relatedLinks: [
       {
+        label: "Read Dr. Njo’s panelist announcement",
+        href: "/blog/dental-entrepreneur-fest-2027-panelist",
+      },
+      {
         label: "LinkedIn",
         href: "https://www.linkedin.com/feed/update/urn:li:activity:7535713930191548416/",
       },
