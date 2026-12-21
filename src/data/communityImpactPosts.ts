@@ -4,6 +4,30 @@ import type { BlogPost } from "./blogPosts";
 export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
+  {
+    id: 79,
+    title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",
+    excerpt: "Dr. Michael Njo will join the Dental Entrepreneur Fest panel on Saturday, January 16, 2027, at the Renaissance Orlando at SeaWorld.",
+    category: "Community Impact",
+    date: "2026-12-21",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "dental-entrepreneur-fest-2027-panelist",
+    author: "Michael Njo, DDS",
+    metaTitle: "Dr. Njo Joins the Dental Entrepreneur Fest 2027 Panel",
+    featuredImage: "/lovable-uploads/drnjo-2026/dental-entrepreneur-fest-2027-panelist.webp",
+    featuredImageAlt: "Dr. Michael Njo, DDS, on the Dental Entrepreneur Fest 2027 panelist flyer with a QR code for the January 16–17 event in Orlando.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1254,
+    featuredImageHeight: 1254,
+    content: `Honored to be joining the panel at Dental Entrepreneur Fest 2027 in Orlando!
+
+On Saturday, January 16, 2027, I'll be at the Renaissance Orlando at SeaWorld alongside practice owners, coaches, consultants, speakers, creators, and dental industry builders to connect, exchange real-world ideas, and talk about what it takes to grow a practice, business, and impact in dentistry.
+
+If you're heading to Orlando—or thinking about joining us—scan the QR code on the flyer or visit [DentalEntrepreneurFest.com](https://dentalentrepreneurfest.com/). I'd love to see you there and connect in person!
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02mEafpHSLstJPjKAjwjR1NrBhY43caS3m8WtuKFYUBeGgtvPUNwSM9Dy68dCSQaBXl&id=61585387898445) · [Instagram](https://www.instagram.com/p/DhOTxtpPYGu/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7540818627487473665/)`,
+  },
   ...communityStories,
   {
     id: 69,

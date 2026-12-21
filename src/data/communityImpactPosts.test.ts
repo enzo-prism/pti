@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { communityImpactPosts } from "./communityImpactPosts";
+import { rawEvents } from "./events";
 import { blogPosts, getBlogMetaDescription, getBlogMetaTitle } from "./blogPosts";
 
 const getPost = (slug: string) => {
@@ -11,6 +12,18 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("links the December 21 panel announcement from the existing festival event", () => {
+    const post = getPost("dental-entrepreneur-fest-2027-panelist");
+    expect(post).toMatchObject({ date: "2026-12-21", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    const festival = rawEvents.filter((event) => event.id === "dental-entrepreneur-fest-2027");
+    expect(festival).toHaveLength(1);
+    expect(festival[0].relatedLinks).toContainEqual(expect.objectContaining({ href: "/blog/" + post.slug }));
+    for (const id of ["dentalentrepreneurfest.com", "pfbid02mEafpHSL", "DhOTxtpPYGu", "7540818627487473665"]) {
+      expect(post.content).toContain(id);
+    }
+  });
+
   it("keeps the 20 approved photo entries distinct and the listing payload small", async () => {
     const { toBlogPostSummary } = await import("./blogPosts");
     const entries = communityImpactPosts.flatMap((post) => post.moments ?? []);
