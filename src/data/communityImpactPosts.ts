@@ -1,3 +1,4 @@
+import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import { communityStories } from "./CommunityStories";
 import type { BlogPost } from "./blogPosts";
 
@@ -220,13 +221,13 @@ Thank you, Howard. Iâ€™ve admired you for a long time. Through Dentaltown, youâ€
     metaTitle: "Dr. Michael Njo Featured on Next Level CEO TV",
     metaDescription:
       "Dr. Michael Njo is featured on Next Level CEO, hosted by Daymond John, discussing practice value, ownership transitions, and independent teams.",
-    featuredImage: "/lovable-uploads/7f7f714e-f3e5-4943-a190-b0a9ed982709.png",
+    featuredImage: DR_NJO_HEADSHOT.src,
     featuredImageAlt:
       "Professional portrait of Dr. Michael Njo, founder of Practice Transitions Institute",
     featuredImageFit: "contain",
     featuredImageAspect: "portrait",
-    featuredImageWidth: 383,
-    featuredImageHeight: 460,
+    featuredImageWidth: DR_NJO_HEADSHOT.width,
+    featuredImageHeight: DR_NJO_HEADSHOT.height,
     sources: [
       {
         name: "Dr. Michael Njo Featured on Next Level CEO TV",

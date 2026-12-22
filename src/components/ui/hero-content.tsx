@@ -62,7 +62,8 @@ export const HeroContent: React.FC<HeroContentProps> = ({ className }) => {
         </Button>
       </div>
       <p className="mx-auto mt-6 max-w-3xl text-sm leading-relaxed text-blue-50 sm:text-base">
-        A dentist&apos;s perspective. A published transition handbook.
+        A dentist&apos;s perspective. A transition handbook that reached{" "}
+        <Link href="/books" className="font-semibold underline underline-offset-4">#1 Best Seller in Dentistry</Link>.
         Client experiences you can read in their own words.{" "}
         <Link href="/drnjo" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Meet Dr. Njo</Link>
         {" · "}<Link href="/case-studies" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Explore client stories</Link>

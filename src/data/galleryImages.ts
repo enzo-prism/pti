@@ -1,3 +1,4 @@
+import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import {
   drNjoGalleryImages,
   type DrNjoGalleryImage,
@@ -95,13 +96,13 @@ const fromDrNjo = (image: DrNjoGalleryImage): GalleryPhoto => {
 const additionalPhotos: GalleryPhoto[] = [
   {
     id: "team-michael-njo",
-    src: "/lovable-uploads/d30c74a1-48bb-404e-9e9d-bc93119a695d.png",
+    src: DR_NJO_HEADSHOT.src,
     alt: "Portrait of Dr. Michael Njo, founder of Practice Transitions Institute",
     caption:
       "Dr. Michael Njo — Founder & Transition Consultant, and author of the Dental Practice Transitions Handbook.",
     category: "team",
-    width: 383,
-    height: 460,
+    width: DR_NJO_HEADSHOT.width,
+    height: DR_NJO_HEADSHOT.height,
     fit: "contain",
     names: ["Dr. Michael Njo"],
   },

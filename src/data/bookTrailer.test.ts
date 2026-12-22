@@ -24,7 +24,7 @@ import {
     SECOND_EDITION_PAPERBACK_URL,
     SECOND_EDITION_PUBLISHED_ISO,
 } from "@/lib/constants";
-import { HANDBOOK_PERSONAL_VIDEO } from "./bookTrailer";
+import { HANDBOOK_PERSONAL_VIDEO, SECOND_EDITION_TRAILER } from "./bookTrailer";
 import { BEST_SELLER_BADGE_LABEL } from "@/components/resources/BestSellerBadge";
 import Resources from "@/views/Resources";
 import { SECOND_EDITION_COVER } from "./handbookCover";
@@ -73,7 +73,18 @@ describe("handbook second-edition personal video", () => {
     expect(readFileSync(captionsFile, "utf8")).toContain("Hy Smith");
   });
 
-  it("does not ship or render the 31s trailer or its posters on /books or /about", () => {
+  it("ships the recut trailer and its poster", async () => {
+    const file = readFileSync(publicPath(SECOND_EDITION_TRAILER.src));
+    expect(file.byteLength).toBe(SECOND_EDITION_TRAILER.byteLength);
+    expect(createHash("sha256").update(file).digest("hex")).toBe(
+      SECOND_EDITION_TRAILER.sha256,
+    );
+    expect(
+      await sharp(publicPath(SECOND_EDITION_TRAILER.posterSrc)).metadata(),
+    ).toMatchObject({ format: "webp", width: 1920, height: 1080 });
+  });
+
+  it("plays only the recut trailer after the personal video, never the original cut", () => {
     expect(
       existsSync(publicPath("/videos/dental-practice-transitions-handbook-trailer.mp4")),
     ).toBe(false);
@@ -100,13 +111,14 @@ describe("handbook second-edition personal video", () => {
       if (view === About) {
         expect(videos).toHaveLength(0);
       } else {
-        expect(videos).toHaveLength(1);
+        expect(videos).toHaveLength(2);
         expect(videos[0]).toContain(HANDBOOK_PERSONAL_VIDEO.src);
+        expect(videos[1]).toContain(SECOND_EDITION_TRAILER.src);
       }
     }
   });
 
-  it("leaves no trailer identifier in source, except this test file", () => {
+  it("leaves no original-cut trailer identifier in source, except this test file", () => {
     const walk = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
         entry.isDirectory()
