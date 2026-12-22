@@ -18,10 +18,13 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { HeroContent } from "@/components/ui/hero-content";
 import { LatestUpdateCard } from "@/components/ui/latest-update-card";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
+import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { blogPosts } from "@/data/blogPosts";
 import { communityImpactPosts } from "@/data/communityImpactPosts";
+import { SECOND_EDITION_COVER } from "@/data/handbookCover";
 import { galleryPhotos, homeGalleryPreview } from "@/data/galleryImages";
 import { getFeaturedReviews, reviews } from "@/data/reviews";
+import { SECOND_EDITION_KINDLE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const transitionPaths = [
@@ -133,6 +136,64 @@ const Home = () => {
                 </Link>
               </ScrollReveal>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        id="handbook"
+        background="light"
+        className="border-b border-slate-100 py-12 md:py-16"
+      >
+        <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-12">
+          <div className="mx-auto w-full max-w-[240px] md:max-w-none">
+            <BestSellerBadge href={SECOND_EDITION_KINDLE_URL} />
+            <Link
+              href="/books"
+              className="block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg transition-shadow duration-200 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              <Image
+                src={SECOND_EDITION_COVER.src}
+                alt={SECOND_EDITION_COVER.alt}
+                width={SECOND_EDITION_COVER.width}
+                height={SECOND_EDITION_COVER.height}
+                className="h-auto w-full object-contain"
+                sizes="(min-width: 1024px) 320px, (min-width: 768px) 30vw, 240px"
+              />
+            </Link>
+          </div>
+          <div className="text-center md:text-left">
+            <BestSellerBadge
+              variant="hero"
+              href={SECOND_EDITION_KINDLE_URL}
+              className="mb-4"
+            />
+            <SectionTitle className="mb-4 text-balance text-2xl sm:text-3xl md:text-4xl">
+              Dental Practice Transitions Handbook, Second Edition
+            </SectionTitle>
+            <p className="text-pretty text-base leading-relaxed text-slate-700 sm:text-lg">
+              Dr. Michael Njo&apos;s practical guide to buying, selling, and
+              transitioning a dental practice reached #1 Best Seller in
+              Dentistry on Amazon. The expanded edition includes a foreword by
+              Dr. Glenn Vo and is available in paperback and Kindle.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+              <Button asChild size="lg">
+                <a
+                  href={SECOND_EDITION_KINDLE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get the Book on Amazon
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/books">
+                  Explore the Book
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </Section>

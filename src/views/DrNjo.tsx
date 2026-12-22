@@ -1,3 +1,4 @@
+import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import Link from "next/link";
 import Image from "next/image";
 import { ReinventionFilm } from "@/components/ReinventionFilm";
@@ -147,7 +148,7 @@ const DrNjo = () => {
                 <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-2xl opacity-75" />
                 <div className="relative aspect-[383/460] rounded-2xl overflow-hidden bg-slate-100 shadow-2xl border border-white/10">
                   <Image
-                    src="/lovable-uploads/7f7f714e-f3e5-4943-a190-b0a9ed982709.png"
+                    src={DR_NJO_HEADSHOT.src}
                     alt="Dr. Michael Njo - Dental Practice Transition Expert"
                     fill
                     sizes="(min-width: 1280px) 384px, (min-width: 1024px) 320px, (min-width: 640px) 288px, 256px"

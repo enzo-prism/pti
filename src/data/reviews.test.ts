@@ -14,6 +14,13 @@ describe("reviews dataset", () => {
     },
   );
 
+  it("posts Roman's December 15 letter in full, not an excerpt", () => {
+    const quote = getReviewBySlug("roman-s")?.quote ?? "";
+    expect(quote).toHaveLength(881);
+    expect(quote).toMatch(/^Good morning Michael,\n\n/);
+    expect(quote).toMatch(/Warmly,\nRoman$/);
+  });
+
   it("has unique ids", () => {
     const ids = reviews.map((review) => review.id);
     expect(new Set(ids).size).toBe(ids.length);

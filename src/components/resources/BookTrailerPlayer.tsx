@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HANDBOOK_PERSONAL_VIDEO } from "@/data/bookTrailer";
+import { HANDBOOK_PERSONAL_VIDEO, SECOND_EDITION_TRAILER } from "@/data/bookTrailer";
 import { BestSellerBadge } from "@/components/resources/BestSellerBadge";
 import { SECOND_EDITION_COVER } from "@/data/handbookCover";
 import { SECOND_EDITION_KINDLE_URL } from "@/lib/constants";
@@ -29,6 +29,29 @@ export function BookTrailerPlayer() {
   );
 }
 
+/** Short music-only trailer, shown below the personal video. */
+export function SecondEditionTrailer() {
+  return (
+    <div id="second-edition-trailer" className="mt-10 scroll-mt-28">
+      <h3 className="mb-2 text-xl font-bold md:text-2xl">{SECOND_EDITION_TRAILER.heading}</h3>
+      <p className="mb-4 text-base leading-relaxed text-gray-700">{SECOND_EDITION_TRAILER.caption}</p>
+      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-black shadow-sm">
+        <video
+          className="aspect-video h-auto w-full"
+          controls
+          playsInline
+          preload="metadata"
+          poster={SECOND_EDITION_TRAILER.posterSrc}
+          title={SECOND_EDITION_TRAILER.label}
+          aria-label={SECOND_EDITION_TRAILER.label}
+        >
+          <source src={SECOND_EDITION_TRAILER.src} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
+
 /** Cover on the left, personal video on the right (stacked cover-first on small screens). */
 export function BookTrailerWithCover() {
   return (
@@ -52,6 +75,7 @@ export function BookTrailerWithCover() {
         <BookTrailerPlayer />
       </div>
       <p className="mt-4 text-sm leading-relaxed text-gray-600">{HANDBOOK_PERSONAL_VIDEO.caption}</p>
+      <SecondEditionTrailer />
     </div>
   );
 }

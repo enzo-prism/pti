@@ -18,3 +18,20 @@ export const HANDBOOK_PERSONAL_VIDEO = {
   byteLength: 16_956_513,
   sha256: "2f99b610b4043dcb54a86a978d3e85961499af019cbf866500685ff7b4762292",
 } as const;
+
+/**
+ * 31s book trailer, recut in December 2026 so the opening keeps the Second
+ * Edition cover on screen beside "When is the right time to buy, sell, or
+ * expand?". Music only, no speech, so it has no captions track. Secondary to
+ * the personal video, which stays the only one with video structured data.
+ */
+export const SECOND_EDITION_TRAILER = {
+  src: "/videos/second-edition-book-trailer.mp4",
+  posterSrc: "/videos/second-edition-book-trailer-poster.webp",
+  heading: "The Second Edition book trailer",
+  label: "Dental Practice Transitions Handbook, Second Edition book trailer",
+  caption:
+    "When is the right time to buy, sell, or expand? A 31-second look at the Second Edition, set to music.",
+  byteLength: 5_994_773,
+  sha256: "5ba13d1b92d188541d16ac2a9f1d5e67faa396f484df52d6f6d293b4a9409d78",
+} as const;

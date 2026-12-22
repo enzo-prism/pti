@@ -1,3 +1,4 @@
+import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import { MICHAEL_NJO_WEBSITE_URL } from "@/lib/constants";
 
 export type AuthorProfile = {
@@ -18,7 +19,7 @@ const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
     role: "Founder, Practice Transitions Institute",
     bio: "Dental practice transition expert, author, and educator with 30+ years in clinical dentistry, guiding dentists through valuations, sales, ownership transitions, and early-career decision making.",
     url: "/drnjo",
-    image: "/lovable-uploads/7f7f714e-f3e5-4943-a190-b0a9ed982709.png",
+    image: DR_NJO_HEADSHOT.src,
     website: MICHAEL_NJO_WEBSITE_URL,
     sameAs: [MICHAEL_NJO_WEBSITE_URL],
   },

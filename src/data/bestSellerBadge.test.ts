@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import About from "@/views/About";
 import Books from "@/views/Books";
+import Home from "@/views/Home";
 import Resources from "@/views/Resources";
 import Handbook from "@/views/Handbook";
 import SecondBook from "@/views/SecondBook";
@@ -62,6 +63,7 @@ describe("#1 Best Seller badge placement", () => {
   });
 
   it.each([
+    ["/", Home, 2],
     ["/books", Books, 3],
     ["/resources/second-book", SecondBook, 2],
     ["/resources", Resources, 1],
@@ -92,7 +94,7 @@ describe("#1 Best Seller badge placement", () => {
     );
   });
 
-  it("only the five audited components render the badge or emit handbook video schema", () => {
+  it("only the six audited components render the badge or emit handbook video schema", () => {
     const walk = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
         entry.isDirectory() ? walk(join(dir, entry.name)) : /\.(ts|tsx)$/.test(entry.name) && !entry.name.includes(".test.") ? [join(dir, entry.name)] : [],
@@ -103,6 +105,7 @@ describe("#1 Best Seller badge placement", () => {
       "src/components/resources/BookTrailerPlayer.tsx",
       "src/components/ui/recommendation-card.tsx",
       "src/views/Books.tsx",
+      "src/views/Home.tsx",
       "src/views/Resources.tsx",
       "src/views/SecondBook.tsx",
     ]);

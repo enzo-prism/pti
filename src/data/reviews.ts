@@ -593,14 +593,14 @@ const googleReviews: ReviewRecord[] = [
 ];
 
 const documentReviews: ReviewRecord[] = [
-  // Personal note received December 15 (excerpt), then three November 2 recommendations.
+  // Personal letter received December 15 (posted in full), then three November 2 recommendations.
   {
     id: "internal-roman-s",
     slug: "roman-s",
     source: "internal",
     category: "consulting",
     rating: null,
-    quote: "Thank you for your help, guidance, and encouragement along the way. I truly appreciate everything you have done for me, and I will never forget it.",
+    quote: "Good morning Michael,\n\nI wanted to sincerely thank you for introducing me to Diana. Working with her and the team has meant so much to me, and I will always be grateful that you made that connection possible.\n\nDuring my time at the clinic, we accomplished so many meaningful things together for the practice and our patients. I’m proud and happy to have been part of that. The wonderful team and warm, supportive atmosphere made coming to work a real pleasure.\n\nAs you know, my main goal now is to earn my dental license. After carefully considering everything, I feel that UNC offers the most secure path toward that goal and is the right choice for me and my family at this stage.\n\nThank you for your help, guidance, and encouragement along the way. I truly appreciate everything you have done for me, and I will never forget it.\n\nWe will definitely stay in touch!\n\nWarmly,\nRoman",
     sourceAuthorName: "Roman S.",
     displayAuthorName: "Roman S.",
     sortOrder: -6,

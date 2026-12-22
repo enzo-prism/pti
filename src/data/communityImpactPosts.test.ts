@@ -188,11 +188,11 @@ describe("community impact posts", () => {
       date: "2026-12-01",
       category: "Community Impact",
       author: "Practice Transitions Institute",
-      featuredImage: "/lovable-uploads/7f7f714e-f3e5-4943-a190-b0a9ed982709.png",
+      featuredImage: "/lovable-uploads/drnjo-2026/dr-njo-headshot-2026.webp",
       featuredImageFit: "contain",
       featuredImageAspect: "portrait",
-      featuredImageWidth: 383,
-      featuredImageHeight: 460,
+      featuredImageWidth: 766,
+      featuredImageHeight: 920,
     });
     expect(post.title).toBe("Dr. Michael Njo Featured on Next Level CEO TV");
     expect(post.content).toContain("Dr. Michael Njo");

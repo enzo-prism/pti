@@ -1,3 +1,4 @@
+import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import DrNjo from "@/views/DrNjo";
 import { StructuredData } from "@/components/StructuredData";
 import { buildPageJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -14,7 +15,7 @@ const personSchema = buildPersonSchema({
   jobTitle: "Founder, Author, Lecturer & Transition Consultant",
   description:
     "Michael Njo, DDS is a dental practice transition expert, author, and lecturer with decades of clinical and consulting experience supporting dentists, students, and GPR residents.",
-  image: "/lovable-uploads/d30c74a1-48bb-404e-9e9d-bc93119a695d.png",
+  image: DR_NJO_HEADSHOT.src,
   sameAs: [`${MICHAEL_NJO_WEBSITE_URL.replace(/\/$/, "")}/michael-njo-dds`],
 });
 
