@@ -12,6 +12,24 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the December 23 Backstage Business Spotlight news post with its card and social links", () => {
+    const post = getPost("backstage-business-spotlight-dec-23");
+    expect(post).toMatchObject({ title: "Backstage Business Spotlight", date: "2026-12-23", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1350 });
+    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/backstage-business-spotlight-dec-23.webp");
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    for (const text of [
+      "Honored to be featured in the Backstage Business Spotlight.",
+      "Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.",
+      "Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.",
+      "pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl",
+      "DhTcYxEx3RY",
+      "7541543183013433344",
+    ]) {
+      expect(post.content).toContain(text);
+    }
+    expect(blogPosts.some((item) => item.slug === "backstage-business-spotlight-michael-njo") || communityImpactPosts.some((item) => item.slug === "backstage-business-spotlight-michael-njo")).toBe(true);
+  });
+
   it("links the December 22 PTI 2027 Seminar Series announcement from the seminar card on /events", async () => {
     const post = getPost("pti-2027-seminar-series");
     expect(post).toMatchObject({ date: "2026-12-22", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1080 });

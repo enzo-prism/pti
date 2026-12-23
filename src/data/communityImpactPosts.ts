@@ -8,6 +8,30 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 81,
+    title: "Backstage Business Spotlight",
+    excerpt: "Honored to be featured in the Backstage Business Spotlight.",
+    category: "Community Impact",
+    date: "2026-12-23",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "backstage-business-spotlight-dec-23",
+    author: "Michael Njo, DDS",
+    metaTitle: "Backstage Business Spotlight",
+    featuredImage: "/lovable-uploads/drnjo-2026/backstage-business-spotlight-dec-23.webp",
+    featuredImageAlt: "The Backstage Pass Backstage Business Spotlight card for Michael Njo, Dental Practice Transition Expert, Practice Transitions Institute, backstagedentistry.com.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1350,
+    content: `Honored to be featured in the Backstage Business Spotlight.
+
+Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.
+
+Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl&id=61585387898445) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhTcYxEx3RY/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541543183013433344/)`,
+  },
+  {
     id: 80,
     title: "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)",
     excerpt: "Don't miss out on end-of-year savings! Join us for our 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" Offer ends December 31, 2026.",
