@@ -1,3 +1,5 @@
+import { PHONE_NUMBER } from "@/lib/constants";
+import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
 import { DR_NJO_HEADSHOT } from "@/data/drNjoHeadshot";
 import { communityStories } from "./CommunityStories";
 import type { BlogPost } from "./blogPosts";
@@ -5,6 +7,45 @@ import type { BlogPost } from "./blogPosts";
 export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
+  {
+    id: 80,
+    title: "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)",
+    excerpt: "Don't miss out on end-of-year savings! Join us for our 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" Offer ends December 31, 2026.",
+    category: "Community Impact",
+    date: "2026-12-22",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "pti-2027-seminar-series",
+    author: "Michael Njo, DDS",
+    metaTitle: "PTI 2027 Seminar Series: End-of-Year Savings",
+    featuredImage: "/lovable-uploads/drnjo-2026/pti-2027-seminar-series.webp",
+    featuredImageAlt: "PTI 2027 Seminar Series graphic for \"Mastering Your Dental Transition\": end-of-year savings, $247 (regular $397), offer ends Dec 31, 2026, with Anaheim Mar 12, San Francisco Jul 30, and Sacramento Oct 15, 2027, led by Michael A. Njo, DDS, and Liz Armato.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1080,
+    content: `Don't miss out on end-of-year savings! 🎉
+
+Join us for our 2027 PTI Seminar Series, "Mastering Your Dental Transition." Whether you're considering buying, expanding, bringing on a partner, or eventually selling, this one-day seminar gives you practical guidance to help you understand your options and make informed decisions about your practice and your future.
+
+You'll learn how to increase practice value, determine when to start planning, evaluate your transition options, protect your financial future, assess today's market, and build the right team.
+
+📅 Choose the location that works for you:
+- Anaheim — March 12, 2027
+- San Francisco — July 30, 2027
+- Sacramento — October 15, 2027
+
+🕗 8:00 AM–3:00 PM, with breakfast, catered lunch, and educational materials included, plus complimentary one-on-one consultations from 3:30–5:00 PM. Liz Armato, COO of Practice Transitions Institute, and I will be leading the day.
+
+💰 End-of-year savings: $247 for the first participant ($150 off the regular $397), and $197 for each additional attendee. Offer ends December 31, 2026.
+
+📞 Call ${PHONE_NUMBER}
+✉️ Email ${SITE_CONTACT_EMAIL}
+🌐 Visit practicetransitionsinstitute.com
+
+[View seminar dates and registration](/events/practice-transition-seminar)
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl&id=61585387898445) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhQ4NPXNbqi/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541180120640843779/)`,
+  },
   {
     id: 79,
     title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",

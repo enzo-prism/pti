@@ -46,6 +46,7 @@ interface MultiDateEventCardProps {
     title: string;
     imageUrl: string;
   }>;
+  relatedLinks?: { label: string; href: string }[];
   getEventTypeColor: (type: string) => string;
 }
 
@@ -58,6 +59,7 @@ export const MultiDateEventCard = ({
   soldOut,
   isPast,
   speakers,
+  relatedLinks,
   getEventTypeColor,
 }: MultiDateEventCardProps) => {
   const [showPastEvents, setShowPastEvents] = useState(false);
@@ -376,6 +378,14 @@ export const MultiDateEventCard = ({
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {relatedLinks && relatedLinks.length > 0 && (
+          <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {relatedLinks.map((link) => (
+              <a key={link.href} href={link.href} className="font-semibold text-primary underline underline-offset-4">{link.label}</a>
+            ))}
           </div>
         )}
 
