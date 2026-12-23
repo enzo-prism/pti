@@ -102,6 +102,15 @@ const practiceTransitionEvents: RawEvent[] = practiceTransitionSeminarEvents.map
       offerPriceCurrency: "USD",
     };
 
+    if (event.date.endsWith("2027")) {
+      mapped.relatedLinks = [
+        {
+          label: "Read the PTI 2027 Seminar Series end-of-year savings announcement",
+          href: "/blog/pti-2027-seminar-series",
+        },
+      ];
+    }
+
     if (event.id !== SACRAMENTO_SEMINAR_EVENT_ID) {
       return mapped;
     }

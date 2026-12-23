@@ -12,6 +12,28 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("links the December 22 PTI 2027 Seminar Series announcement from the seminar card on /events", async () => {
+    const post = getPost("pti-2027-seminar-series");
+    expect(post).toMatchObject({ date: "2026-12-22", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1080 });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    for (const fragment of [
+      "Anaheim — March 12, 2027",
+      "San Francisco — July 30, 2027",
+      "Sacramento — October 15, 2027",
+      "$247 for the first participant ($150 off the regular $397)",
+      "$197 for each additional attendee",
+      "Offer ends December 31, 2026.",
+      "pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl",
+      "DhQ4NPXNbqi",
+      "7541180120640843779",
+    ]) {
+      expect(post.content).toContain(fragment);
+    }
+    const { buildEventListing } = await import("./events");
+    const card = buildEventListing(new Date("2026-12-22T12:00:00-08:00")).find((event) => event.isEventGroup);
+    expect(card?.relatedLinks).toContainEqual(expect.objectContaining({ href: "/blog/" + post.slug }));
+  });
+
   it("links the December 21 panel announcement from the existing festival event", () => {
     const post = getPost("dental-entrepreneur-fest-2027-panelist");
     expect(post).toMatchObject({ date: "2026-12-21", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
