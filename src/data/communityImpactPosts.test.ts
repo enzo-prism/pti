@@ -12,6 +12,26 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the December 24 Justus Williams testimonial news post with its card and social links", () => {
+    const post = getPost("testimonial-justus-williams-dec-24");
+    expect(post).toMatchObject({ title: "Testimonial – Justus Williams", category: "Testimonials", date: "2026-12-24", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1080 });
+    expect(post.featuredImage).toBe("/lovable-uploads/drnjo-2026/testimonial-justus-williams-dec-24.webp");
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    for (const text of [
+      "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+      "“Michael has made this such a smooth process for me. He knew my inexperience, but still guided and protected my decision making. I felt that everything was fairly and graciously handled. I am so grateful for his guidance. I am happy I was able to buy my first practice with Michael.”",
+      "— Justus Williams, Practice Buyer",
+      "[https://practicetransitionsinstitute.com/testimonials](https://practicetransitionsinstitute.com/testimonials)",
+      "pfbid0m6cS5eoMtzSAQKzUpBrTDmkFAtFATSBpRjkY6UR89z93nH9MKHrtjmqBik6dVut3l",
+      "DhWBp2HhZB3",
+      "7541904200218128385",
+    ]) {
+      expect(post.content).toContain(text);
+    }
+    // The quote stays a single entry on the testimonials pages; this post is a separate news item.
+    expect([...blogPosts, ...communityImpactPosts].filter((item) => item.slug === "testimonial-justus-williams-dec-24")).toHaveLength(1);
+  });
+
   it("publishes the December 23 Backstage Business Spotlight news post with its card and social links", () => {
     const post = getPost("backstage-business-spotlight-dec-23");
     expect(post).toMatchObject({ title: "Backstage Business Spotlight", date: "2026-12-23", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1350 });
