@@ -8,6 +8,32 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 82,
+    title: "Testimonial – Justus Williams",
+    excerpt: "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+    category: "Testimonials",
+    date: "2026-12-24",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "testimonial-justus-williams-dec-24",
+    author: "Michael Njo, DDS",
+    metaTitle: "Testimonial – Justus Williams",
+    featuredImage: "/lovable-uploads/drnjo-2026/testimonial-justus-williams-dec-24.webp",
+    featuredImageAlt: "Client Story testimonial card with Justus Williams, Practice Buyer: “Michael has made this such a smooth process for me.” Dental Strategies | Practice Transitions Institute.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1080,
+    content: `Grateful for kind words like these from Justus Williams, who bought his first practice.
+
+“Michael has made this such a smooth process for me. He knew my inexperience, but still guided and protected my decision making. I felt that everything was fairly and graciously handled. I am so grateful for his guidance. I am happy I was able to buy my first practice with Michael.”
+
+— Justus Williams, Practice Buyer
+
+[https://practicetransitionsinstitute.com/testimonials](https://practicetransitionsinstitute.com/testimonials)
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid0m6cS5eoMtzSAQKzUpBrTDmkFAtFATSBpRjkY6UR89z93nH9MKHrtjmqBik6dVut3l&id=61585387898445) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhWBp2HhZB3/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541904200218128385/)`,
+  },
+  {
     id: 81,
     title: "Backstage Business Spotlight",
     excerpt: "Honored to be featured in the Backstage Business Spotlight.",
