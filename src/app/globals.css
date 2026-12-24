@@ -86,8 +86,9 @@
     text-wrap: pretty;
   }
 
-  /* Long email addresses may break on the narrowest phones. */
-  a[href^="mailto:"] {
+  /* Long email addresses and pasted URLs may break on phones. */
+  a[href^="mailto:"],
+  .blog-prose a {
     overflow-wrap: anywhere;
   }
 
