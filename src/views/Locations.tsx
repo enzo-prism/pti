@@ -75,7 +75,7 @@ const Locations = () => {
       </Section>
 
       {/* CTA Section */}
-      <Section background="light" className="mb-8">
+      <Section background="light">
         <Cta
           title="Thinking About a Transition?"
           description="Wherever your practice is, start with a confidential conversation about your goals and timeline — no obligation to sell."

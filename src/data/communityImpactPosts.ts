@@ -541,20 +541,20 @@ This session has taken place. See upcoming seminar dates on the [events page](/e
     metaTitle: "Panel of Experts Dinner | Practice Transitions Institute",
     metaDescription:
       "See highlights from the August 14 Panel of Experts dinner with dentists and referral partners.",
-    featuredImage: "/lovable-uploads/drnjo-2026/IMG_4918.webp",
+    featuredImage: "/lovable-uploads/drnjo-2026/panel-dinner-group.webp",
     featuredImageAlt: "Dr. Michael Njo with dentists and referral partners at the Panel of Experts dinner",
     featuredImageCaption: "Panel of Experts dinner with dentists and referral partners.",
     featuredImageFit: "contain",
     featuredImageAspect: "portrait",
-    featuredImageWidth: 1600,
-    featuredImageHeight: 2133,
+    featuredImageWidth: 1476,
+    featuredImageHeight: 1968,
     content: `On August 14, we enjoyed a great night with dentists and referral partners at the Panel of Experts dinner. Thank you to Provide, Patterson, Sarv Designs, and Carr for including us in this vibrant event. It is always energizing to spend an evening with dentists who have big dreams and a team ready to help realize them.
 
 Dr. Michael Njo was honored to autograph his book, *Dental Practice Transitions Handbook*, during the evening.
 
 The Practice Blueprint dinner followed on August 27 at Fats Asia Bistro in Roseville. [Read the Roseville recap](/blog/practice-blueprint-roseville-aug-2026).
 
-<div class="dinner-photos" style="display:grid;gap:1rem;margin:1.5rem 0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:start;"><img src="/lovable-uploads/drnjo-2026/IMG_4918.webp" width="1600" height="2133" alt="Dr. Michael Njo with dentists and referral partners at the Panel of Experts dinner" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /><img src="/lovable-uploads/drnjo-2026/IMG_4923.webp" width="1600" height="2133" alt="Dr. Michael Njo autographing Dental Practice Transitions Handbook at the Panel of Experts dinner" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /><img src="/lovable-uploads/drnjo-2026/IMG_3346.webp" width="1600" height="2133" alt="Panel of Experts dinner table with dentists and referral partners" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /></div>`,
+<div class="dinner-photos" style="display:grid;gap:1rem;margin:1.5rem 0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:start;"><img src="/lovable-uploads/drnjo-2026/panel-dinner-group.webp" width="1476" height="1968" alt="Dr. Michael Njo with dentists and referral partners at the Panel of Experts dinner" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /><img src="/lovable-uploads/drnjo-2026/IMG_4923.webp" width="1600" height="2133" alt="Dr. Michael Njo autographing Dental Practice Transitions Handbook at the Panel of Experts dinner" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /><img src="/lovable-uploads/drnjo-2026/panel-dinner-table.webp" width="1520" height="2027" alt="Panel of Experts dinner table with dentists and referral partners" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /></div>`,
   },
   {
     id: 42,

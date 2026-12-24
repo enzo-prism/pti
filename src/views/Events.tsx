@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
-import { DrNjoPhotoCard } from "@/components/DrNjoPhotoCard";
+import { PhotoRow } from "@/components/PhotoWall";
 import { EventsListing } from "@/components/events/EventsListing";
 import { eventsSpeakingHighlightImages } from "@/data/drNjoGallery";
 import type { ListedEvent } from "@/data/events";
@@ -19,12 +19,9 @@ interface EventsProps {
 }
 
 const Events = ({ events, workshopReview }: EventsProps) => {
-  const [laDinnerPhoto, rosevilleDinnerPhoto, bookSigningPhoto] =
-    eventsSpeakingHighlightImages;
-
   return (
     <>
-      <div className="min-h-screen bg-white">
+      <div className="bg-white">
         {/* Hero Section */}
         <Section
           background="primary"
@@ -75,21 +72,7 @@ const Events = ({ events, workshopReview }: EventsProps) => {
               </SectionSubtitle>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
-              <DrNjoPhotoCard
-                image={laDinnerPhoto}
-                sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, 100vw"
-                priority
-              />
-              <DrNjoPhotoCard
-                image={rosevilleDinnerPhoto}
-                sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={bookSigningPhoto}
-                sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, 100vw"
-              />
-            </div>
+            <PhotoRow images={eventsSpeakingHighlightImages} />
 
             <div className="mt-8 rounded-[1.75rem] border border-gray-200 bg-white p-6 shadow-sm">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80">
@@ -137,7 +120,7 @@ const Events = ({ events, workshopReview }: EventsProps) => {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
               <SectionTitle>Host a Private Event</SectionTitle>
-              <SectionSubtitle>
+              <SectionSubtitle centered>
                 Looking for customized education for your dental society, study
                 club, or office?
               </SectionSubtitle>

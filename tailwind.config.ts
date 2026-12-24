@@ -66,6 +66,12 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				}
 			},
+			// Tailwind's default line height of 1 makes wrapped display headings
+			// collide, and a responsive size class resets any `leading-*` utility.
+			fontSize: {
+				'5xl': ['3rem', { lineHeight: '1.15' }],
+				'6xl': ['3.75rem', { lineHeight: '1.12' }],
+			},
 			fontFamily: {
 				sans: ['var(--font-inter)', 'sans-serif'],
 				heading: ['var(--font-montserrat)', 'sans-serif'],

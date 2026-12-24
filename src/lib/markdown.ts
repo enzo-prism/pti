@@ -112,5 +112,13 @@ export const sanitizeArticleHtml = (html: string): string =>
     },
   });
 
+/**
+ * Some post bodies are HTML indented to match the surrounding source file.
+ * Markdown reads four or more leading spaces as a code block, which would print
+ * the tags on the page, so lines that open with a tag lose their indentation.
+ */
+const unindentHtmlLines = (source: string): string =>
+  source.replace(/^[ \t]+(?=<\/?[a-z])/gim, "");
+
 export const renderMarkdown = (source: string): string =>
-  sanitizeArticleHtml(markdown.parse(source) as string);
+  sanitizeArticleHtml(markdown.parse(unindentHtmlLines(source)) as string);

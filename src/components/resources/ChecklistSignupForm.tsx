@@ -246,7 +246,7 @@ export const ChecklistSignupForm = () => {
         </div>
       )}
 
-      <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col-reverse gap-3">
         <p className="text-xs text-gray-500 sm:text-sm">
           Resource access is immediate. Marketing emails require the optional
           checkbox above.
@@ -255,7 +255,7 @@ export const ChecklistSignupForm = () => {
           type="submit"
           size="lg"
           disabled={submitState === "submitting"}
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto sm:self-start"
         >
           {submitState === "submitting" ? (
             <>

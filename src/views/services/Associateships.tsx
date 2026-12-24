@@ -15,13 +15,13 @@ const Associateships = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-10 pb-8 md:pt-16 md:pb-16 lg:pt-20 lg:pb-24 bg-gradient-to-br from-white to-accent relative overflow-hidden">
-        <div className="container relative z-10 px-3 sm:px-4">
+      <section className="pt-10 pb-12 md:pt-16 md:pb-16 bg-gradient-to-b from-accent to-white">
+        <div className="container px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 md:mb-6 animate-fade-in leading-tight">
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 animate-fade-in leading-tight">
               Build a Clear Path From Associateship to Ownership
             </h1>
-            <p className="text-sm sm:text-base md:text-lg text-gray-700 mb-4 sm:mb-6 md:mb-8 animate-fade-in animate-delay-200 max-w-3xl mx-auto px-2 leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-700 animate-fade-in animate-delay-100 leading-relaxed">
               PTI helps practice owners and associates align expectations, test fit, establish a valuation method, and coordinate the business terms of a potential buy-in.
             </p>
           </div>
@@ -29,19 +29,19 @@ const Associateships = () => {
       </section>
 
       {/* Overview Section */}
-      <Section className="py-8 sm:py-12 md:py-16">
+      <Section>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 animate-fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 sm:mb-6 animate-fade-in">
               Your Path to Practice Ownership
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-4 animate-fade-in animate-delay-100 px-3 leading-relaxed">
+            <p className="text-base md:text-lg text-gray-600 mb-4 animate-fade-in animate-delay-100 leading-relaxed">
               Whether you&apos;re an associate considering a buy-in or a practice owner planning succession, the path should define responsibilities, compensation, timing, valuation, and what happens if either party changes course.
             </p>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-8 animate-fade-in animate-delay-200 px-3 leading-relaxed">
+            <p className="text-base md:text-lg text-gray-600 mb-6 sm:mb-8 animate-fade-in animate-delay-200 leading-relaxed">
               PTI helps both parties clarify the business terms, then coordinates with each party&apos;s attorney, CPA, and lender as the arrangement is documented and financed.
             </p>
-            <div className="flex justify-center px-3">
+            <div className="flex justify-center">
               <Button asChild size="lg" className="w-full sm:w-auto text-sm sm:text-base">
                 <Link href="/contact">Discuss an Associateship or Buy-In</Link>
               </Button>
@@ -51,15 +51,15 @@ const Associateships = () => {
       </Section>
 
       {/* Process Section */}
-      <Section background="light" className="py-8 sm:py-12 md:py-16">
+      <Section background="light">
         <div className="text-center mb-8 sm:mb-12">
-          <SectionTitle centered className="text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4">Our Associateship Process</SectionTitle>
-          <SectionSubtitle centered className="text-sm sm:text-base md:text-lg px-3">
+          <SectionTitle centered>Our Associateship Process</SectionTitle>
+          <SectionSubtitle centered>
             Creating structured buy-in opportunities with clear expectations
           </SectionSubtitle>
         </div>
         
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4 px-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
           <Card className="bg-white shadow-sm border border-gray-100 animate-fade-in">
             <CardContent className="p-4 sm:p-6">
               <div className="bg-accent rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center mb-3 sm:mb-4">
@@ -111,20 +111,20 @@ const Associateships = () => {
       </Section>
 
       {/* Benefits Section */}
-      <Section className="py-8 sm:py-12 md:py-16">
+      <Section>
         <SectionTitle centered>Associateship Benefits</SectionTitle>
         <SectionSubtitle centered>
           Whether you&apos;re an associate exploring ownership or a practice owner planning for the future, a well-structured associate-to-buy-in path benefits both sides of the equation.
         </SectionSubtitle>
-        <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 px-3">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
           <div className="animate-fade-in">
-            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-6 text-center lg:text-left">For Associates</h3>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-6">For Associates</h3>
             <div className="space-y-4 sm:space-y-6">
               <div className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Reduced Risk</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Test compatibility with the practice before committing to ownership.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Test compatibility with the practice before committing to ownership.</p>
                 </div>
               </div>
               
@@ -132,7 +132,7 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Clear Path to Ownership</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Structured timeline and terms for transition from associate to co-owner.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Structured timeline and terms for transition from associate to co-owner.</p>
                 </div>
               </div>
               
@@ -140,7 +140,7 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Mentorship & Growth</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Learn from established practitioners while building your clinical and business skills.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Learn from established practitioners while building your clinical and business skills.</p>
                 </div>
               </div>
               
@@ -148,20 +148,20 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Established Patient Base</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Join an existing practice with an established reputation and patient flow.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Join an existing practice with an established reputation and patient flow.</p>
                 </div>
               </div>
             </div>
           </div>
           
           <div className="animate-fade-in animate-delay-100">
-            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-6 text-center lg:text-left">For Practice Owners</h3>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-6">For Practice Owners</h3>
             <div className="space-y-4 sm:space-y-6">
               <div className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Succession Planning</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Create a gradual transition plan that preserves your legacy and practice value.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Create a gradual transition plan that preserves your legacy and practice value.</p>
                 </div>
               </div>
               
@@ -169,7 +169,7 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Capacity and Continuity</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">An associate may expand clinical capacity and create a planned path for patient and team continuity.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">An associate may expand clinical capacity and create a planned path for patient and team continuity.</p>
                 </div>
               </div>
               
@@ -177,7 +177,7 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Work-Life Balance</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Reduce your clinical hours while maintaining practice oversight and income.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Reduce your clinical hours while maintaining practice oversight and income.</p>
                 </div>
               </div>
               
@@ -185,7 +185,7 @@ const Associateships = () => {
                 <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-sm sm:text-base md:text-lg mb-1">Phased Retirement</h4>
-                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">Create a structured path to gradually reduce your involvement while ensuring practice continuity.</p>
+                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">Create a structured path to gradually reduce your involvement while ensuring practice continuity.</p>
                 </div>
               </div>
             </div>
@@ -203,13 +203,13 @@ const Associateships = () => {
       />
 
       {/* Testimonial Section */}
-      <Section background="light" className="py-8 sm:py-12 md:py-16">
+      <Section background="light">
         <SectionTitle centered>What Our Clients Say</SectionTitle>
         <SectionSubtitle centered>
           A buyer review presented as recorded in PTI&apos;s review library
         </SectionSubtitle>
         
-        <div className="max-w-2xl mx-auto mt-8 px-3">
+        <div className="max-w-2xl mx-auto mt-8">
           {associateshipReview && (
             <TestimonialCard
               quote={associateshipReview.quote}
@@ -223,8 +223,8 @@ const Associateships = () => {
       </Section>
 
       {/* CTA Section */}
-      <Section className="py-8 sm:py-12 md:py-16">
-        <div className="px-3">
+      <Section>
+        <div >
           <Cta 
             title="Ready to Discuss Your Associateship or Buy-In?"
             description="Start with a confidential conversation about the practice, the people involved, and the ownership path being considered."
@@ -236,17 +236,17 @@ const Associateships = () => {
       </Section>
 
       {/* FAQ Section */}
-      <Section background="light" className="py-8 sm:py-12 md:py-16">
+      <Section background="light">
         <div className="text-center mb-6 sm:mb-8">
-          <SectionTitle centered className="text-xl sm:text-2xl md:text-3xl">Frequently Asked Questions</SectionTitle>
+          <SectionTitle centered>Frequently Asked Questions</SectionTitle>
         </div>
-        <div className="max-w-3xl mx-auto px-3">
+        <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="item-1" className="bg-white rounded-lg shadow-sm border border-gray-100 px-4 sm:px-6">
               <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold text-left py-4 hover:no-underline">
                 How long should an associateship last before a buy-in?
               </AccordionTrigger>
-              <AccordionContent className="text-xs sm:text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
+              <AccordionContent className="text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
                 There is no single timeline that fits every practice. The parties should define the clinical, financial, leadership, and relationship milestones that must be met before a buy-in, then schedule formal review points.
               </AccordionContent>
             </AccordionItem>
@@ -255,7 +255,7 @@ const Associateships = () => {
               <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold text-left py-4 hover:no-underline">
                 How is the buy-in price determined?
               </AccordionTrigger>
-              <AccordionContent className="text-xs sm:text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
+              <AccordionContent className="text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
                 The buy-in price is typically based on a current practice valuation, often adjusted to account for the associate&apos;s contribution to practice growth. We establish the valuation methodology in advance so both parties have clear expectations.
               </AccordionContent>
             </AccordionItem>
@@ -264,7 +264,7 @@ const Associateships = () => {
               <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold text-left py-4 hover:no-underline">
                 What financing options are available for associates?
               </AccordionTrigger>
-              <AccordionContent className="text-xs sm:text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
+              <AccordionContent className="text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
                 Financing may include a conventional bank loan, an SBA-backed loan, seller financing, or a combination. PTI can help organize the questions and coordinate with lenders, while the lender determines eligibility and terms.
               </AccordionContent>
             </AccordionItem>
@@ -273,7 +273,7 @@ const Associateships = () => {
               <AccordionTrigger className="text-sm sm:text-base md:text-lg font-semibold text-left py-4 hover:no-underline">
                 What happens if the associateship doesn&apos;t work out?
               </AccordionTrigger>
-              <AccordionContent className="text-xs sm:text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
+              <AccordionContent className="text-sm md:text-base text-gray-600 pb-4 leading-relaxed">
                 The initial documents should address notice, patient and team communication, compensation, access to information, and other exit terms. Each party should have independent legal advice, including for any restrictive covenant.
               </AccordionContent>
             </AccordionItem>

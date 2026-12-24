@@ -47,6 +47,16 @@ describe("inline post images", () => {
     expect(html).toContain('loading="eager"');
   });
 
+  it("never prints post HTML as a code block", async () => {
+    expect(renderMarkdown("\n      <h2>Title</h2>\n\n      <p>Copy</p>")).not.toContain("<pre");
+
+    const { communityImpactPosts } = await import("@/data/communityImpactPosts");
+    const { blogPosts } = await import("@/data/blogPosts");
+    for (const post of [...communityImpactPosts, ...blogPosts]) {
+      expect(renderMarkdown(post.content), post.slug).not.toMatch(/<pre|&lt;\/?[a-z]/i);
+    }
+  });
+
   it("gives every raw image in post bodies its real pixel size", async () => {
     const { default: sharp } = await import("sharp");
     const { join } = await import("node:path");

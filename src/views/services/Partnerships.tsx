@@ -347,6 +347,8 @@ const Partnerships = () => {
         </div>
       </Section>
 
+      <TransitionStories />
+
       {/* CTA Section */}
       <Section className="mb-8">
         <Cta
@@ -356,7 +358,6 @@ const Partnerships = () => {
           buttonUrl="/contact"
         />
       </Section>
-    <TransitionStories />
     </>
   );
 };

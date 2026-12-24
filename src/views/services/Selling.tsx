@@ -233,6 +233,10 @@ const Selling = () => {
         </div>
       </Section>
 
+      <TransitionStories />
+
+      <TransitionReadingPaths audience="seller" />
+
       {/* Final CTA Section */}
       <Section className="mb-8">
         <Cta 
@@ -242,8 +246,6 @@ const Selling = () => {
           buttonUrl="/contact"
         />
       </Section>
-    <TransitionStories />
-    <TransitionReadingPaths audience="seller" />
     </>
   );
 };

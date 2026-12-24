@@ -179,6 +179,8 @@ const SellingToADso = () => {
         </div>
       </Section>
 
+      <DsoOfferExample />
+
       <ServiceEngagementDetails
         deliverables={[
           "Offer and business-term comparison",
@@ -269,6 +271,10 @@ const SellingToADso = () => {
         </div>
       </Section>
 
+      <TransitionStories />
+
+      <TransitionReadingPaths audience="seller" />
+
       {/* Final CTA Section */}
       <Section className="mb-8">
         <Cta
@@ -278,9 +284,6 @@ const SellingToADso = () => {
           buttonUrl="/contact"
         />
       </Section>
-    <DsoOfferExample />
-      <TransitionStories />
-    <TransitionReadingPaths audience="seller" />
     </>
   );
 };

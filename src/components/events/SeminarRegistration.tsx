@@ -43,7 +43,7 @@ const getFieldId = (field: keyof SeminarFormValues) =>
   `seminar-${field.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
 const getFieldErrorId = (field: keyof SeminarFormValues) => `${getFieldId(field)}-error`;
 const selectClass =
-  "flex min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "select-chevron flex min-h-11 w-full appearance-none rounded-md border border-input bg-background px-3 py-2 pr-10 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const labelClass = "text-base font-medium";
 
 const FieldError = ({

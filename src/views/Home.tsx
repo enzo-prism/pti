@@ -25,7 +25,7 @@ import { SECOND_EDITION_COVER } from "@/data/handbookCover";
 import { galleryPhotos, homeGalleryPreview } from "@/data/galleryImages";
 import { getFeaturedReviews, reviews } from "@/data/reviews";
 import { SECOND_EDITION_KINDLE_URL } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import type { CSSProperties } from "react";
 
 const transitionPaths = [
   {
@@ -177,7 +177,7 @@ const Home = () => {
               Dentistry on Amazon. The expanded edition includes a foreword by
               Dr. Glenn Vo and is available in paperback and Kindle.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               <Button asChild size="lg">
                 <a
                   href={SECOND_EDITION_KINDLE_URL}
@@ -231,29 +231,26 @@ const Home = () => {
           </div>
 
           <ScrollReveal direction="scale" delay={150} intensity="subtle">
-            <div className="grid grid-cols-2 items-start gap-2.5 sm:gap-3 md:grid-cols-4 md:gap-4">
+            {/* Each tile's width is proportional to its photo's aspect ratio, so
+                every row fills edge to edge at one height with no cropping. */}
+            <div className="photo-row gap-2.5 [--row-height:8rem] sm:gap-3 md:flex-nowrap md:gap-4">
               {homeGalleryPreview.map(({ photo }, index) => {
-                const isFeature = index === 0;
                 const isLast = index === homeGalleryPreview.length - 1;
                 return (
                   <Link
                     key={photo.id}
                     href="/gallery"
-                    className={cn(
-                      "group relative overflow-hidden rounded-2xl border border-gray-200 bg-slate-100 shadow-sm transition-shadow duration-300 hover:shadow-lg",
-                      isFeature && "col-span-2",
-                    )}
+                    className="group relative block overflow-hidden rounded-xl bg-slate-100 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:rounded-2xl"
+                    style={
+                      { "--ratio": photo.width / photo.height } as CSSProperties
+                    }
                   >
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      sizes={
-                        isFeature
-                          ? "(min-width: 768px) 580px, 100vw"
-                          : "(min-width: 768px) 290px, 50vw"
-                      }
+                      sizes="(min-width: 768px) 420px, 60vw"
                       className="h-auto w-full object-contain"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -278,7 +275,7 @@ const Home = () => {
       <Section background="light" className="py-12 md:py-20 contain-layout">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6">
           <ScrollReveal direction="blur-in" delay={100} intensity="subtle">
-            <SectionTitle className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-6">
+            <SectionTitle className="text-2xl sm:text-3xl md:text-4xl mb-4 md:mb-6">
               You&apos;ve built something great, now what?
             </SectionTitle>
           </ScrollReveal>
@@ -298,8 +295,8 @@ const Home = () => {
       <Section background="white" className="py-12 md:py-20">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center max-w-6xl mx-auto">
           <ScrollReveal direction="parallax" delay={100} intensity="normal">
-            <div className="order-2 md:order-1">
-              <SectionTitle className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-6">
+            <div>
+              <SectionTitle className="text-2xl sm:text-3xl md:text-4xl mb-4 md:mb-6">
                 The right partner makes all the difference.
               </SectionTitle>
               <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed mb-6 md:mb-8">
@@ -324,7 +321,7 @@ const Home = () => {
             </div>
           </ScrollReveal>
           <ScrollReveal direction="magnetic" delay={200} intensity="subtle">
-            <div className="rounded-xl overflow-hidden shadow-lg order-1 md:order-2">
+            <div className="rounded-xl overflow-hidden shadow-lg">
               <Image
                 src="/lovable-uploads/pti-team-with-dental-professionals.webp"
                 alt="PTI team members with dental professionals"
@@ -341,7 +338,7 @@ const Home = () => {
       <Section background="light" className="py-12 md:py-20">
         <div className="max-w-4xl mx-auto text-center mb-8 md:mb-12">
           <ScrollReveal direction="bounce" delay={100} intensity="normal">
-            <SectionTitle className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-3 md:mb-4">
+            <SectionTitle className="text-2xl sm:text-3xl md:text-4xl mb-3 md:mb-4">
               Our Proven Process
             </SectionTitle>
           </ScrollReveal>
@@ -355,7 +352,7 @@ const Home = () => {
           </ScrollReveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
           {[
             {
               number: 1,
@@ -400,7 +397,7 @@ const Home = () => {
               intensity="subtle"
             >
               <div className="bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-[box-shadow,transform] hover-scale duration-300 h-full flex flex-col">
-                <div className="flex items-start mb-4 md:mb-6">
+                <div className="mb-2 flex items-center">
                   <div className="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 text-lg font-bold flex-shrink-0 shadow-lg">
                     {step.number}
                   </div>
@@ -459,7 +456,7 @@ const Home = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <ScrollReveal direction="up" delay={100} intensity="subtle">
-              <SectionTitle className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-4">
+              <SectionTitle className="text-2xl sm:text-3xl md:text-4xl mb-4">
                 Trusted by Dental Professionals
               </SectionTitle>
             </ScrollReveal>
@@ -498,6 +495,8 @@ const Home = () => {
         </div>
       </Section>
 
+      <TransitionStories />
+
       <Section
         background="primary"
         className="py-8 sm:py-12 md:py-16 lg:py-20 relative overflow-hidden contain-layout"
@@ -505,12 +504,12 @@ const Home = () => {
         <div className="absolute inset-0 gradient-mesh opacity-20 gpu-accelerated" />
         <div className="max-w-4xl mx-auto text-center px-3 sm:px-4 relative">
           <ScrollReveal direction="scale" delay={100} intensity="subtle">
-            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 text-white">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 text-white">
               Ready to Start Your Transition?
             </h2>
           </ScrollReveal>
           <ScrollReveal direction="blur-in" delay={200} intensity="normal">
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white opacity-90 mb-4 sm:mb-6 md:mb-8 leading-relaxed">
+            <p className="text-base md:text-lg lg:text-xl text-white opacity-90 mb-6 md:mb-8 leading-relaxed">
               Bring your goals, questions, and current options. We&apos;ll help
               you identify the most useful next step.
             </p>
@@ -527,7 +526,6 @@ const Home = () => {
           </ScrollReveal>
         </div>
       </Section>
-    <TransitionStories />
     </>
   );
 };

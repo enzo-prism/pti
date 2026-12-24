@@ -18,15 +18,15 @@ export function BookReviewCard({ review, className, style }: BookReviewCardProps
     )}
     style={style}>
       {/* Header with rating and verification */}
-      <div className="flex items-start justify-between mb-4">
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <StarRating rating={review.rating} showRatingNumber={false} />
-          <h3 className="font-semibold text-gray-900 mt-2 mb-1">
+          <h3 className="mt-2 mb-1 text-base font-semibold text-gray-900 md:text-lg">
             {review.reviewTitle}
           </h3>
         </div>
         {review.isVerifiedPurchase && (
-          <Badge variant="secondary" className="text-xs">
+          <Badge variant="secondary" className="shrink-0 text-xs">
             Verified Purchase
           </Badge>
         )}

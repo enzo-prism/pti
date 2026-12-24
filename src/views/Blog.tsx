@@ -11,6 +11,7 @@ import { Calendar, Clock, ArrowRight, ClipboardCheck, Search, X } from "lucide-r
 import Link from "next/link";
 import type { BlogPostSummary } from "@/data/blogPosts";
 import { PRACTICE_SALE_CHECKLIST_PATH } from "@/lib/constants";
+import { topicLabel } from "@/lib/blogTopics";
 import { formatLocalDate } from "@/lib/dateUtils";
 import {
   getFeaturedImageShape,
@@ -21,6 +22,7 @@ import {
   shouldContainFeaturedImage,
 } from "@/lib/featuredImage";
 import { cn } from "@/lib/utils";
+import { ArticleCoverFallback } from "@/components/blog/ArticleCoverFallback";
 
 interface BlogProps {
   posts: BlogPostSummary[];
@@ -129,8 +131,6 @@ const Blog = ({ posts }: BlogProps) => {
     updateFilters({ search: "", topic: selectedTopic }, { immediate: true });
   };
 
-  const topicLabel = (category: string) =>
-    category === "Community Impact" ? "News & Community" : category;
 
   return (
     <>
@@ -163,23 +163,23 @@ const Blog = ({ posts }: BlogProps) => {
             </div>
 
             {/* Search Bar - Mobile Optimized */}
-            <div className="max-w-2xl mx-auto px-4 md:px-0">
+            <div className="mx-auto max-w-2xl">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-blue-100" />
                 <input 
                   type="text" 
                   aria-label="Search PTI articles"
-                  placeholder="Search articles, topics, or categories..."
+                  placeholder="Search articles and topics"
                   value={searchQuery}
                   onChange={(e) => updateSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-12 py-3 md:py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-base md:text-lg"
+                  className="w-full pl-12 pr-12 py-3 md:py-4 bg-white/10 backdrop-blur-sm border border-white/40 rounded-xl text-white placeholder-blue-100 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-base md:text-lg"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={handleClearSearch}
                     aria-label="Clear article search"
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors p-1"
+                    className="absolute right-1 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-blue-100 transition-colors hover:text-white"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -203,7 +203,7 @@ const Blog = ({ posts }: BlogProps) => {
                       onClick={() => updateTopic(category)}
                       aria-pressed={isActive}
                       className={cn(
-                        "rounded-full border border-white/30 px-3 py-1.5 text-blue-100 transition hover:border-white/60 hover:text-white",
+                        "inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 py-1.5 text-blue-100 transition hover:border-white/60 hover:text-white",
                         isActive && "bg-white/15 text-white"
                       )}
                     >
@@ -235,7 +235,7 @@ const Blog = ({ posts }: BlogProps) => {
             <div className="mb-16">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <SectionTitle>{searchQuery || selectedTopic !== "All" ? 'Top Result' : 'Latest Update'}</SectionTitle>
+                  <SectionTitle className="mb-3">{searchQuery || selectedTopic !== "All" ? 'Top Result' : 'Latest Update'}</SectionTitle>
                   <SectionSubtitle className="mb-0">
                     {searchQuery || selectedTopic !== "All" ? 'The newest article matching your filters' : 'The newest insight or community update from PTI'}
                   </SectionSubtitle>
@@ -290,21 +290,16 @@ const Blog = ({ posts }: BlogProps) => {
                       />
                     )
                   ) : (
-                    <div className={`w-full h-full ${featuredPost.gradient}`} />
+                    <ArticleCoverFallback gradient={featuredPost.gradient} />
                   )}
-                  {!isContained ? (
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
-                  ) : null}
-                  <div className="absolute bottom-4 left-4">
-                    <Badge className="bg-white/90 text-primary hover:bg-white">
-                      {featuredPost.category}
-                    </Badge>
-                  </div>
                 </div>
                   );
                 })()}
-                <div className="md:w-3/5 lg:w-3/5 p-4 md:p-6 lg:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4 text-sm text-gray-500">
+                <div className="md:w-3/5 p-4 md:flex md:flex-col md:justify-center md:p-6 lg:p-8">
+                  <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
+                    <Badge variant="secondary" className="text-primary">
+                      {topicLabel(featuredPost.category)}
+                    </Badge>
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-2" />
                       {formatLocalDate(featuredPost.date, { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -339,7 +334,7 @@ const Blog = ({ posts }: BlogProps) => {
                       </div>
                     </div>
                     
-                    <span className="inline-flex min-h-10 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform group-hover:translate-x-1 sm:w-auto">
+                    <span className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform group-hover:translate-x-1 sm:w-auto">
                       Read Article
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </span>
@@ -353,22 +348,24 @@ const Blog = ({ posts }: BlogProps) => {
             {/* Additional Articles Grid */}
             {regularPosts.length > 0 && (
               <>
-                <div className="mb-12">
-                  <SectionTitle>{searchQuery || selectedTopic !== "All" ? 'More Results' : 'Latest Articles'}</SectionTitle>
+                <div className="mb-8">
+                  <SectionTitle className="mb-3">{searchQuery || selectedTopic !== "All" ? 'More Results' : 'Latest Articles'}</SectionTitle>
                   <SectionSubtitle>
                     {searchQuery || selectedTopic !== "All" ? 'Additional articles matching your filters' : 'Expert insights, practical guidance, and PTI community news'}
                   </SectionSubtitle>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                  {regularPosts.map((post, index) => {
+                  {regularPosts.map((post) => {
                     const listingIsContained = shouldContainFeaturedImage(post);
                     return (
-            <Card key={post.id} className="overflow-hidden hover-lift group" style={{ animationDelay: `${index * 100}ms` }}>
-              <Link href={`/blog/${post.slug}`}>
+            <Card key={post.id} className="overflow-hidden hover-lift group">
+              <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
                 <div
                   className={cn(
-                    "relative overflow-hidden",
+                    "relative shrink-0 overflow-hidden",
+                    // Spare height in a row goes to the frame, not to blank card.
+                    (listingIsContained || !post.featuredImage) && "flex-grow",
                     getFeaturedListingFrameClass(post)
                   )}
                 >
@@ -381,33 +378,21 @@ const Blog = ({ posts }: BlogProps) => {
                       className={getFeaturedListingImageClass(post)}
                     />
                   ) : (
-                    <div className={`w-full h-full ${post.gradient}`} />
+                    <ArticleCoverFallback gradient={post.gradient} />
                   )}
-                  {!listingIsContained ? (
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-300"></div>
-                  ) : null}
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="secondary" className="bg-white/90 text-primary">
-                      {post.category}
-                    </Badge>
-                  </div>
-                  <div className="absolute bottom-4 right-4">
-                    <div
-                      className={cn(
-                        "flex items-center rounded-full px-3 py-1 text-sm",
-                        listingIsContained
-                          ? "bg-white/95 text-slate-700 shadow-sm"
-                          : "bg-black/50 text-white backdrop-blur-sm"
-                      )}
-                    >
-                      <Clock className="h-3 w-3 mr-1" />
-                      {post.readTime}
-                    </div>
-                  </div>
                 </div>
-                
-                <CardHeader className="p-4 md:p-6 pb-3">
-                  <CardTitle className="text-base md:text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2">
+
+                <CardHeader className="p-4 md:p-6 pb-3 md:pb-3">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+                    <Badge variant="secondary" className="text-primary">
+                      {topicLabel(post.category)}
+                    </Badge>
+                    <span className="inline-flex items-center">
+                      <Clock className="mr-1 h-3 w-3" aria-hidden="true" />
+                      {post.readTime}
+                    </span>
+                  </div>
+                  <CardTitle className="text-base md:text-lg leading-snug group-hover:text-primary transition-colors line-clamp-3">
                     {post.title}
                   </CardTitle>
                   <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 md:line-clamp-3 mt-2">
@@ -417,7 +402,7 @@ const Blog = ({ posts }: BlogProps) => {
                 
                 <CardContent className="p-4 md:p-6 pt-0">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center text-xs text-gray-500">
+                    <div className="flex items-center text-xs text-gray-600">
                       <Calendar className="h-3 w-3 mr-1" />
                       {formatLocalDate(post.date, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>

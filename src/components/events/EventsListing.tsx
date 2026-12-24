@@ -61,7 +61,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
           <SectionTitle>Upcoming Events</SectionTitle>
-          <SectionSubtitle>
+          <SectionSubtitle className="mb-0">
             Don&apos;t miss our latest educational opportunities
           </SectionSubtitle>
         </div>
@@ -171,9 +171,9 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                 {/* Event Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                   <div className="flex-1">
-                    <div className="flex items-start gap-3 mb-2">
+                    <div className="mb-2 flex flex-wrap items-start gap-2">
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${getEventTypeColor(event.type)}`}
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold capitalize border ${getEventTypeColor(event.type)}`}
                       >
                         {event.type}
                       </span>
@@ -309,7 +309,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                 {event.relatedLinks && (
                   <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                     {event.relatedLinks.map((link) => (
-                      <a key={link.href} href={link.href} className="font-semibold text-primary underline underline-offset-4">{link.label}</a>
+                      <a key={link.href} href={link.href} className="py-3 font-semibold text-primary underline underline-offset-4">{link.label}</a>
                     ))}
                   </div>
                 )}
@@ -376,7 +376,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                   )}
 
                 {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   {!event.isPast ? (
                     event.detailPath ? (
                       <Button

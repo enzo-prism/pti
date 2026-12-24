@@ -56,17 +56,15 @@ export function LatestUpdateCard({ post, className }: LatestUpdateCardProps) {
               className={isContained ? "object-contain" : "object-cover"}
             />
           )}
-          <div className="absolute top-4 left-4">
-            <span className="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
-              Latest Update
-            </span>
-          </div>
         </div>
 
         <div className="p-6 md:p-8 flex flex-col justify-center">
-          <div className="mb-3 flex items-center text-sm text-gray-700">
-            <Calendar className="mr-2 h-4 w-4" aria-hidden="true" />
-            <time dateTime={post.date}>
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-700">
+            <span className="rounded-full bg-primary px-3 py-1 font-medium text-white">
+              Latest Update
+            </span>
+            <time dateTime={post.date} className="inline-flex items-center">
+              <Calendar className="mr-2 h-4 w-4" aria-hidden="true" />
               {formatLocalDate(post.date, { month: "long", day: "numeric", year: "numeric" })}
             </time>
           </div>

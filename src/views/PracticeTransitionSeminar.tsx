@@ -23,7 +23,7 @@ import { PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/lib/constants";
 import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
 
 const cantAttendContactClass =
-  "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4";
+  "py-3 font-semibold text-primary underline underline-offset-4";
 
 interface PracticeTransitionSeminarProps {
   events: PracticeTransitionSeminarEvent[];
@@ -143,7 +143,7 @@ const PracticeTransitionSeminar = ({
             or{" "}
             <a
               href={`mailto:${SITE_CONTACT_EMAIL}`}
-              className={`${cantAttendContactClass} break-all`}
+              className={`${cantAttendContactClass} [overflow-wrap:anywhere]`}
             >
               {SITE_CONTACT_EMAIL}
             </a>{" "}

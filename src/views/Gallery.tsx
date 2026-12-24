@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/section";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { cn } from "@/lib/utils";
+import { nativeWidthStyle } from "@/components/PhotoWall";
 import { galleryCategoryGroups, type GalleryPhoto } from "@/data/galleryImages";
 
 // Flatten in display (grouped) order so lightbox prev/next matches the page.
@@ -138,7 +139,7 @@ const Gallery = () => {
                   >
                     <div
                       className={cn(
-                        "relative",
+                        "relative flex justify-center",
                         photo.fit === "contain" && "bg-slate-50",
                       )}
                     >
@@ -148,6 +149,7 @@ const Gallery = () => {
                         width={photo.width}
                         height={photo.height}
                         sizes={TILE_SIZES}
+                        style={nativeWidthStyle(photo.width)}
                         className="h-auto w-full object-contain"
                       />
                     </div>
@@ -210,20 +212,20 @@ const Gallery = () => {
           </div>
 
           <div
-            className="relative flex flex-1 items-center justify-center px-14 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-20"
+            className="relative flex flex-1 items-center justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-20"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
               onClick={showPrev}
               aria-label="Previous image"
-              className="absolute left-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-6"
+              className="absolute left-2 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bg-white/10 sm:hover:bg-white/20 sm:left-6"
             >
               <ChevronLeft className="h-7 w-7" />
             </button>
 
             <figure className="flex max-h-full max-w-5xl flex-col items-center">
-              <div className="relative h-[70vh] w-[min(88vw,100%)] max-w-5xl">
+              <div className="relative h-[70vh] w-[min(calc(100vw-2rem),64rem)] sm:w-[min(calc(100vw-10rem),64rem)]">
                 <Image
                   src={activePhoto.src}
                   alt={activePhoto.alt}
@@ -239,7 +241,7 @@ const Gallery = () => {
               type="button"
               onClick={showNext}
               aria-label="Next image"
-              className="absolute right-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6"
+              className="absolute right-2 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bg-white/10 sm:hover:bg-white/20 sm:right-6"
             >
               <ChevronRight className="h-7 w-7" />
             </button>

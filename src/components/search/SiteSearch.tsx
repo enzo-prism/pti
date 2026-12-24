@@ -166,7 +166,7 @@ const SiteSearch = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative shrink-0">
+    <div ref={containerRef} className="shrink-0 md:relative">
       <button
         ref={toggleRef}
         type="button"
@@ -189,7 +189,9 @@ const SiteSearch = () => {
       {open ? (
         <div
           id={panelId}
-          className="absolute right-0 top-full z-[90] mt-2 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+          // Below md the panel is placed by the header, not the button, so it
+          // spans the screen instead of running off its left edge.
+          className="absolute inset-x-4 top-full z-[90] mt-2 md:left-auto md:right-0 md:w-96 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
         >
           <div className="p-3">
             <Input
