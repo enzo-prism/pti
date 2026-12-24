@@ -78,21 +78,26 @@ export function RecommendationCard({
 
   return (
     <div className={cn("bg-white rounded-lg shadow-sm p-6 md:p-8", className)}>
-      <div className="flex flex-col gap-6">
+      <div>
+        {/* Portrait and name share a row so the photo lines up with the text. */}
+        <div className="mb-5 flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 sm:text-left">
         <Image
           src={imageUrl}
           alt={name}
           width={160}
           height={192}
-          className="h-48 w-40 rounded-lg bg-slate-100 object-contain object-top shadow-md mx-auto"
+          className="h-48 w-40 rounded-lg bg-slate-100 shrink-0 object-contain object-top shadow-md"
           sizes="160px"
         />
-        <div className="flex-1">
+          <div>
           <h3 className="text-2xl md:text-3xl font-semibold mb-1">{name}</h3>
           <p className="text-gray-700 font-medium mb-1">{title}</p>
           {subtitle && (
-            <p className="text-primary font-medium mb-4">{subtitle}</p>
+            <p className="text-primary font-medium">{subtitle}</p>
           )}
+          </div>
+        </div>
+        <div>
 
           {bio && bio.length > 0 && (
             <div className="space-y-4 mb-4">
@@ -119,7 +124,7 @@ export function RecommendationCard({
           )}
 
           {(bookingUrl || videoUrl || websiteUrl) && (
-            <div className="flex flex-col gap-3 mb-4 sm:flex-row">
+            <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:flex-wrap">
               {bookingUrl && (
                 <BookMeetingButton
                   href={bookingUrl}

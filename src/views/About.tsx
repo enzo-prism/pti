@@ -147,7 +147,7 @@ const About = () => {
               <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary/90 p-8 text-white shadow-xl md:p-10">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[7rem] leading-none text-white/15"
+                  className="pointer-events-none absolute right-5 top-4 h-16 select-none overflow-hidden font-serif text-[7rem] leading-none text-white/15"
                 >
                   &ldquo;
                 </span>
@@ -251,7 +251,7 @@ const About = () => {
             final signature.
           </SectionSubtitle>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="flex flex-wrap justify-center gap-6 md:gap-8">
           {[
             {
               icon: Users,
@@ -291,7 +291,7 @@ const About = () => {
           ].map((item, index) => (
             <div
               key={item.title}
-              className="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-gray-100 animate-fade-in hover:shadow-md transition-shadow text-center"
+              className="w-full bg-white p-4 md:w-[calc(50%-1rem)] md:p-6 lg:w-[calc((100%-4rem)/3)] rounded-xl shadow-sm border border-gray-100 animate-fade-in hover:shadow-md transition-shadow text-center"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <item.icon
@@ -337,10 +337,10 @@ const About = () => {
           ].map((stat, index) => (
             <div
               key={stat.label}
-              className="animate-fade-in p-4 rounded-lg"
+              className="animate-fade-in rounded-lg p-2 sm:p-4"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className={`text-2xl md:text-4xl font-bold ${stat.numberColor} mb-2`}>
+              <div className={`text-xl sm:text-2xl lg:text-4xl font-bold ${stat.numberColor} mb-2`}>
                 {stat.number}
               </div>
               <p className="text-gray-700 text-xs md:text-base font-medium">

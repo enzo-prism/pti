@@ -34,7 +34,10 @@ export function TestimonialCard({
     style={style}>
       <Quote className="text-primary mb-3 h-6 w-6 opacity-60" />
       <blockquote className="mb-4 flex-grow">
-        <p className="text-gray-700 italic text-sm md:text-base line-clamp-6 md:line-clamp-none">{quote}</p>
+        <p className={cn(
+          "text-gray-700 italic text-sm md:text-base",
+          reviewHref && "line-clamp-6"
+        )}>{quote}</p>
       </blockquote>
       <div className="flex items-center">
         {imageUrl && (
@@ -58,10 +61,10 @@ export function TestimonialCard({
         </div>
       </div>
       {reviewHref && (
-        <div className="mt-4 pt-3 border-t border-gray-100">
+        <div className="mt-4 pt-1 border-t border-gray-100">
           <Link
             href={reviewHref}
-            className="text-sm font-medium text-primary hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline"
           >
             Read full review
           </Link>

@@ -1,9 +1,11 @@
 import Link from "next/link";
+import SiteLayout from "@/app/(site)/layout";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-50 px-4 text-center">
+    <SiteLayout>
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 bg-gray-50 px-4 py-16 text-center">
       <div>
         <p className="text-sm uppercase tracking-[0.3em] text-gray-500">
           Page not found
@@ -18,6 +20,7 @@ export default function NotFound() {
       <Button asChild>
         <Link href="/">Back to homepage</Link>
       </Button>
-    </div>
+      </div>
+    </SiteLayout>
   );
 }

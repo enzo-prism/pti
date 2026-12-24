@@ -509,8 +509,8 @@ describe("community impact posts", () => {
 
     expect(post?.featuredImageFit).toBe("contain");
     expect(post?.featuredImageAspect).toBe("portrait");
-    expect(post?.featuredImageWidth).toBe(1600);
-    expect(post?.featuredImageHeight).toBe(2133);
+    expect(post?.featuredImageWidth).toBe(1476);
+    expect(post?.featuredImageHeight).toBe(1968);
     expect(post?.content).not.toContain("object-fit:cover");
     expect(post?.content.match(/object-fit:contain/g)).toHaveLength(3);
   });

@@ -54,7 +54,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t-4 border-primary bg-[#06243f] text-white print:hidden">
-      <div className="container mx-auto px-4 py-12 sm:px-6 md:py-16">
+      <div className="container py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -94,7 +94,7 @@ const Footer = () => {
           {/* Explore */}
           <nav aria-label="Footer">
             <h2 className={headingClass}>Explore</h2>
-            <ul className="space-y-1">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-1">
               {exploreLinks.map((link) => (
                 <li key={link.path}>
                   <Link href={link.path} className={linkClass}>
@@ -122,15 +122,15 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h2 className={headingClass}>Get in Touch</h2>
-            <ul className="space-y-3.5">
+            <ul className="space-y-2">
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+                <Phone className="mt-3.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
                 <a href={`tel:${PHONE_NUMBER_TEL}`} className={linkClass}>
                   {PHONE_NUMBER}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+                <Mail className="mt-3.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
                 <span className="min-w-0">
                   <a
                     href={`mailto:${SITE_CONTACT_EMAIL}`}
@@ -138,7 +138,7 @@ const Footer = () => {
                   >
                     {SITE_CONTACT_EMAIL}
                   </a>
-                  <span className="mt-1 block text-xs text-white/70">
+                  <span className="block text-xs text-white/70">
                     Established PTI client inbox
                   </span>
                 </span>

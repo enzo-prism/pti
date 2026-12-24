@@ -11,7 +11,7 @@ import {
   SectionTitle,
 } from "@/components/ui/section";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { DrNjoPhotoCard } from "@/components/DrNjoPhotoCard";
+import { PhotoWall } from "@/components/PhotoWall";
 import {
   drNjoLeadershipCommunityImages,
   drNjoRelationshipImages,
@@ -28,29 +28,6 @@ import {
 } from "@/lib/constants";
 import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
 import { SecondEditionPublishedEyebrow } from "@/components/resources/SecondEditionFormats";
-
-const [
-  handbookCoverSpread,
-  handbookSecondEditionComingSoon,
-  dentalLifestylesFeature,
-  panelDinnerBookSigning,
-  poeRosevilleCollage,
-  dugoniCollaboration,
-  gprResidencyPresentation,
-  dugoniSymposiumKeynote,
-  sfSeminarPresenting,
-  backstageRetreatBookSigning,
-  backstageQuote,
-] = drNjoSpeakingAuthorshipImages;
-
-const [
-  communityGroupPhoto,
-  strategyMeetingPhoto,
-  mayflowerTrio,
-  officeSelfieGroup,
-  blackTieMedalPortrait,
-  ...additionalLeadershipPhotos
-] = drNjoLeadershipCommunityImages;
 
 const DrNjo = () => {
   return (
@@ -167,7 +144,7 @@ const DrNjo = () => {
         <div className="space-y-3 md:col-span-2">
           <h2 id="reinvention-title" className="text-3xl font-semibold tracking-tight">Reinvention</h2>
           <p className="leading-relaxed text-slate-600">After a neck injury changed his plans, Dr. Njo returned to teaching. In this short film, he tells how calls from fellow dentists led him to consulting.</p>
-          <Link href="/blog/reinvention" className="inline-block text-sm font-medium underline underline-offset-4">Read the story behind the film</Link>
+          <Link href="/blog/reinvention" className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">Read the story behind the film</Link>
         </div>
         <div className="md:col-span-3">
           <ReinventionFilm />
@@ -175,7 +152,7 @@ const DrNjo = () => {
       </section>
 
       <Section background="light" className="py-12 sm:py-16 md:py-20">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-8 lg:gap-12 items-start">
+        <div className="mx-auto max-w-6xl space-y-8 lg:space-y-10">
           <ScrollReveal direction="up" delay={0}>
             <div className="space-y-5">
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
@@ -185,6 +162,7 @@ const DrNjo = () => {
                 A public body of work built around education, clarity, and
                 trust.
               </h2>
+              <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                 Dr. Njo&apos;s authority is grounded in practical education. He
                 speaks with dentists and residents about contracts, ownership,
@@ -197,6 +175,7 @@ const DrNjo = () => {
                 teaches from lived experience, communicates clearly, and helps
                 dentists make high-stakes career decisions with more confidence.
               </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div className="rounded-xl border border-gray-200 bg-white p-4">
@@ -231,71 +210,19 @@ const DrNjo = () => {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" delay={100}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <DrNjoPhotoCard
-                image={handbookCoverSpread}
-                className="sm:col-span-2"
-                priority
-                sizes="(min-width: 1024px) 44vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={handbookSecondEditionComingSoon}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={dentalLifestylesFeature}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={dugoniCollaboration}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={dugoniSymposiumKeynote}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={gprResidencyPresentation}
-                className="sm:col-span-2"
-                sizes="(min-width: 1024px) 44vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={sfSeminarPresenting}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={panelDinnerBookSigning}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={poeRosevilleCollage}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={backstageRetreatBookSigning}
-                sizes="(min-width: 1024px) 20vw, 100vw"
-              />
-              <DrNjoPhotoCard
-                image={backstageQuote}
-                className="sm:col-span-2"
-                sizes="(min-width: 1024px) 44vw, 100vw"
-              />
-              <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
-                <Button asChild>
-                  <a href={HANDBOOK_PATH}>View the Handbook</a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={SECOND_BOOK_PATH}>Second edition, paperback &amp; Kindle</a>
-                </Button>
-                <Button asChild variant="outline" className="sm:col-span-2">
-                  <a href={PODCAST_INTERVIEW_PATH}>
-                    Listen to the podcast interview
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </ScrollReveal>
+          <PhotoWall images={drNjoSpeakingAuthorshipImages} />
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+            <Button asChild>
+              <a href={HANDBOOK_PATH}>View the Handbook</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={SECOND_BOOK_PATH}>Second edition, paperback &amp; Kindle</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={PODCAST_INTERVIEW_PATH}>Listen to the podcast interview</a>
+            </Button>
+          </div>
         </div>
       </Section>
 
@@ -314,52 +241,7 @@ const DrNjo = () => {
             </div>
           </ScrollReveal>
 
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-            <ScrollReveal direction="scale" delay={80} intensity="subtle">
-              <DrNjoPhotoCard
-                image={officeSelfieGroup}
-                priority
-                sizes="(min-width: 1280px) 36vw, (min-width: 1024px) 44vw, 100vw"
-              />
-            </ScrollReveal>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                communityGroupPhoto,
-                strategyMeetingPhoto,
-                mayflowerTrio,
-                blackTieMedalPortrait,
-              ].map((image, index) => (
-                <ScrollReveal
-                  key={image.id}
-                  direction="scale"
-                  delay={140 + index * 80}
-                  intensity="subtle"
-                >
-                  <DrNjoPhotoCard
-                    image={image}
-                    sizes="(min-width: 1280px) 20vw, (min-width: 640px) 44vw, 100vw"
-                  />
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {additionalLeadershipPhotos.map((image, index) => (
-              <ScrollReveal
-                key={image.id}
-                direction="scale"
-                delay={120 + index * 60}
-                intensity="subtle"
-              >
-                <DrNjoPhotoCard
-                  image={image}
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 100vw"
-                />
-              </ScrollReveal>
-            ))}
-          </div>
+          <PhotoWall images={drNjoLeadershipCommunityImages} />
         </div>
       </Section>
 
@@ -371,30 +253,13 @@ const DrNjo = () => {
                 Relationships Built Over Time
               </SectionTitle>
               <SectionSubtitle className="mb-0">
-                These photos stay intentionally lower-emphasis. They are here to
-                show the human side of trust, friendship, and long-view
-                professional relationships without pulling focus from the work
-                itself.
+                The long-term, trust-based relationships built well beyond the
+                transaction.
               </SectionSubtitle>
             </div>
           </ScrollReveal>
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {drNjoRelationshipImages.map((image, index) => (
-              <ScrollReveal
-                key={image.id}
-                direction="scale"
-                delay={100 + index * 80}
-                intensity="subtle"
-              >
-                <DrNjoPhotoCard
-                  image={image}
-                  sizes="(min-width: 1024px) 28vw, 100vw"
-                  frameClassName="bg-white/90"
-                />
-              </ScrollReveal>
-            ))}
-          </div>
+          <PhotoWall images={drNjoRelationshipImages} />
         </div>
       </Section>
 

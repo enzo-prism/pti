@@ -60,7 +60,7 @@ const Handbook = () => {
               the resource many seminar attendees start with before a
               consultation.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="lg">
                 <a
                   href={DENTAL_TRANSITIONS_HANDBOOK_URL}

@@ -58,7 +58,7 @@ async function checkSharedPolicies() {
   const partnerships = await source("src/views/services/Partnerships.tsx");
   const home = await source("src/views/Home.tsx");
   const gallery = await source("src/views/Gallery.tsx");
-  const photoCard = await source("src/components/DrNjoPhotoCard.tsx");
+  const photoWall = await source("src/components/PhotoWall.tsx");
   const blogPost = await source("src/views/BlogPost.tsx");
 
   if (!featuredImage.includes('post.featuredImageFit !== "cover"')) {
@@ -92,7 +92,7 @@ async function checkSharedPolicies() {
   }
   if (
     gallery.includes("group-hover:scale") ||
-    photoCard.includes("group-hover:scale")
+    photoWall.includes("group-hover:scale")
   ) {
     errors.push("Editorial gallery images must not be zoom-cropped on hover.");
   }
@@ -112,11 +112,11 @@ async function checkSharedPolicies() {
     errors.push("Gallery tiles and lightbox must not show caption or name-bar text.");
   }
   if (
-    photoCard.includes("{image.caption}") ||
-    photoCard.includes("<figcaption") ||
-    photoCard.includes("<PhotoNameOverlay")
+    photoWall.includes("photo.caption") ||
+    photoWall.includes("<figcaption") ||
+    photoWall.includes("<PhotoNameOverlay")
   ) {
-    errors.push("DrNjoPhotoCard must not render captions or name bars under photos.");
+    errors.push("PhotoWall must not render captions or name bars under photos.");
   }
   if (blogPost.includes("featuredImageCaption")) {
     errors.push("Blog heroes must not show featuredImageCaption under the photo.");

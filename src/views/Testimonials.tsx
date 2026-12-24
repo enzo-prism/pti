@@ -99,7 +99,7 @@ const GoogleReviewButton = ({
     rel="noopener noreferrer"
     onClick={() => trackSelectCta("leave_google_review", location)}
     className={cn(
-      "inline-flex items-center justify-center gap-2.5 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-gray-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
+      "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-gray-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
       className
     )}
   >
@@ -195,7 +195,7 @@ const Testimonials = ({ reviews }: TestimonialsProps) => {
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
+                  <Link href="/" className="inline-flex min-h-11 items-center">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -357,7 +357,7 @@ const Testimonials = ({ reviews }: TestimonialsProps) => {
                     </Badge>
                   </div>
 
-                  <blockquote className="whitespace-pre-line text-[0.95rem] leading-relaxed text-gray-700">
+                  <blockquote className="line-clamp-[10] whitespace-pre-line text-[0.95rem] leading-relaxed text-gray-700">
                     <span
                       aria-hidden="true"
                       className="mr-0.5 font-serif text-xl leading-none text-primary/30"
@@ -382,21 +382,21 @@ const Testimonials = ({ reviews }: TestimonialsProps) => {
                     <div className="min-w-0">
                       <Link
                         href={`/testimonials/${review.slug}`}
-                        className="block truncate font-semibold text-gray-900 transition-colors hover:text-primary"
+                        className="block font-semibold leading-snug text-gray-900 transition-colors hover:text-primary"
                       >
                         {review.storyTitle ?? review.displayAuthorName}
                       </Link>
                       {(review.role || review.company) && (
-                        <p className="truncate text-sm text-gray-500">
+                        <p className="text-sm text-gray-500">
                           {review.role}
                           {review.role && review.company ? " • " : ""}
                           {review.company}
                         </p>
                       )}
+                      <p className="mt-0.5 text-xs font-medium text-gray-500">
+                        {REVIEW_SOURCE_LABELS[review.source]}
+                      </p>
                     </div>
-                    <span className="ml-auto shrink-0 self-start text-xs font-medium text-gray-500">
-                      {REVIEW_SOURCE_LABELS[review.source]}
-                    </span>
                   </footer>
                 </article>
               ))}

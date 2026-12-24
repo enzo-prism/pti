@@ -69,7 +69,7 @@ const PodcastInterview = () => {
               </a>
               .
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="lg">
                 <a
                   href={PODCAST_INTERVIEW.appleEpisodeUrl}

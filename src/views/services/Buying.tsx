@@ -188,6 +188,10 @@ const Buying = () => (
       </div>
     </Section>
 
+    <TransitionStories />
+
+    <TransitionReadingPaths audience="buyer" />
+
     <Section className="mb-8">
       <Cta
         title="Considering a Practice Purchase?"
@@ -196,8 +200,6 @@ const Buying = () => (
         buttonUrl="/contact"
       />
     </Section>
-  <TransitionStories />
-    <TransitionReadingPaths audience="buyer" />
     </>
 );
 

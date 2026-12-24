@@ -14,7 +14,7 @@ const labelClasses =
 // Values sit on their own row and can wrap safely when cards reflow into a
 // narrow container.
 const valueClasses =
-  "mt-3 block min-w-0 max-w-full whitespace-normal [overflow-wrap:anywhere] text-sm font-bold leading-snug text-gray-900 sm:text-base lg:text-lg";
+  "mt-3 block min-w-0 max-w-full whitespace-normal [overflow-wrap:anywhere] text-sm font-bold leading-snug min-[360px]:text-base text-gray-900";
 const helperClasses = "mt-1 block text-xs text-gray-500 sm:text-sm";
 const chevronClasses =
   "h-5 w-5 shrink-0 text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-primary";
@@ -50,7 +50,9 @@ export const ContactChannels = () => {
           <span className={labelClasses}>Email us</span>
           <ChevronRight className={chevronClasses} aria-hidden="true" />
         </div>
-        <span className={valueClasses}>{SITE_CONTACT_EMAIL}</span>
+        <span className={valueClasses}>
+          {SITE_CONTACT_EMAIL}
+        </span>
         <span className={helperClasses}>
           PTI&apos;s established client inbox
         </span>

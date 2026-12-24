@@ -40,12 +40,12 @@ export const HeroContent: React.FC<HeroContentProps> = ({ className }) => {
         ownership transitions with clear guidance and personal support.
       </p>
 
-      <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+      <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button
           asChild
           variant="secondary"
           size="lg"
-          className="group min-h-12 bg-white px-7 text-base shadow-lg hover:-translate-y-0.5 hover:bg-white hover:shadow-xl motion-reduce:transform-none"
+          className="group min-h-12 bg-white px-5 text-base shadow-lg sm:px-7 hover:-translate-y-0.5 hover:bg-white hover:shadow-xl motion-reduce:transform-none"
         >
           <Link href="/contact">
             Book a Confidential Consultation
@@ -56,17 +56,17 @@ export const HeroContent: React.FC<HeroContentProps> = ({ className }) => {
           asChild
           variant="outline"
           size="lg"
-          className="min-h-12 border-white/70 bg-transparent px-7 text-base text-white hover:bg-white/10 hover:text-white"
+          className="min-h-12 border-white/70 bg-transparent px-5 text-base text-white sm:px-7 hover:bg-white/10 hover:text-white"
         >
           <Link href="/services">Explore Transition Services</Link>
         </Button>
       </div>
       <p className="mx-auto mt-6 max-w-3xl text-sm leading-relaxed text-blue-50 sm:text-base">
         A dentist&apos;s perspective. A transition handbook that reached{" "}
-        <Link href="/books" className="font-semibold underline underline-offset-4">#1 Best Seller in Dentistry</Link>.
+        <Link href="/books" className="py-3 font-semibold underline underline-offset-4">#1 Best Seller in Dentistry</Link>.
         Client experiences you can read in their own words.{" "}
-        <Link href="/drnjo" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Meet Dr. Njo</Link>
-        {" · "}<Link href="/case-studies" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Explore client stories</Link>
+        <Link href="/drnjo" className="py-3 font-semibold underline underline-offset-4">Meet Dr. Njo</Link>
+        {" · "}<Link href="/case-studies" className="py-3 font-semibold underline underline-offset-4">Explore client stories</Link>
       </p>
     </div>
   );

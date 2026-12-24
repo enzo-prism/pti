@@ -377,7 +377,7 @@ const drNjoGalleryIndex: Record<string, DrNjoGalleryImage> = {
   },
   panelDinnerGroup: {
     id: "panelDinnerGroup",
-    src: "/lovable-uploads/drnjo-2026/IMG_4918.webp",
+    src: "/lovable-uploads/drnjo-2026/panel-dinner-group.webp",
     alt: "Dr. Michael Njo with dentists and referral partners at the Los Angeles Panel of Experts dinner",
     caption:
       "Los Angeles Panel of Experts dinner with dentists and referral partners.",
@@ -401,7 +401,7 @@ const drNjoGalleryIndex: Record<string, DrNjoGalleryImage> = {
   },
   panelDinnerTable: {
     id: "panelDinnerTable",
-    src: "/lovable-uploads/drnjo-2026/IMG_3346.webp",
+    src: "/lovable-uploads/drnjo-2026/panel-dinner-table.webp",
     alt: "Los Angeles Panel of Experts dinner table with dentists and referral partners",
     caption:
       "The Los Angeles Panel of Experts dinner table.",
@@ -534,7 +534,7 @@ export const aboutGalleryImages = pickImages(
   "dugoniGroupPhoto"
 );
 
-/** Order matters: `DrNjo.tsx` destructures this list positionally. */
+/** Shown in this order by `PhotoWall` on the Dr. Njo page. */
 export const drNjoSpeakingAuthorshipImages = pickImages(
   "handbookCoverSpread",
   "handbookSecondEditionComingSoon",
@@ -549,7 +549,7 @@ export const drNjoSpeakingAuthorshipImages = pickImages(
   "backstageQuote"
 );
 
-/** Order matters: `DrNjo.tsx` destructures this list positionally. */
+/** Shown in this order by `PhotoWall` on the Dr. Njo page. */
 export const drNjoLeadershipCommunityImages = pickImages(
   "dugoniGroupPhoto",
   "conferenceRoomMeeting",

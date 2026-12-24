@@ -15,10 +15,10 @@
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 215.4 19% 40%;
     --accent: 187 56% 89%;
     --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72.2% 45%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
@@ -61,6 +61,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-semibold;
+    /* Even out wrapped headings so no line is left with a single word. */
+    text-wrap: balance;
   }
 
   h1 {
@@ -81,6 +83,12 @@
 
   p {
     @apply leading-relaxed;
+    text-wrap: pretty;
+  }
+
+  /* Long email addresses may break on the narrowest phones. */
+  a[href^="mailto:"] {
+    overflow-wrap: anywhere;
   }
 
   .section {
@@ -102,6 +110,11 @@
   /* Button text contrast enhancement */
   a, button {
     @apply font-medium;
+  }
+
+  /* A linked heading keeps the weight of the heading around it. */
+  :is(h1, h2, h3, h4, h5, h6) a {
+    font-weight: inherit;
   }
 
   /* Mobile optimization */
@@ -239,26 +252,6 @@
     background-size: 160% 160%, 180% 180%, 170% 170%;
     transform: translateZ(0);
     backface-visibility: hidden;
-    pointer-events: none;
-  }
-
-  /* Glowing Effects Layer */
-  .hero-gradient::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-      /* Soft glowing orbs that drift */
-      radial-gradient(ellipse 200px 100px at 20% 20%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 30%, transparent 70%),
-      radial-gradient(ellipse 150px 80px at 80% 80%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 70%),
-      radial-gradient(ellipse 120px 60px at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 50%, transparent 80%),
-      /* Additional subtle streak */
-      linear-gradient(75deg, transparent 0%, transparent 35%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.04) 56%, transparent 70%, transparent 100%);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 250% 250%;
-    filter: blur(0.5px);
     pointer-events: none;
   }
 
@@ -710,6 +703,28 @@
 
 /* Update layout for mobile devices */
 @layer components {
+  /** Same arrow in every browser; Safari otherwise draws its own select. */
+  .select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23536074' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+
+  /*
+   * Photos of mixed shapes in gap-free rows without cropping. Each child sets
+   * --ratio (width / height); widths in proportion to it give a row one height.
+   */
+  .photo-row {
+    --row-height: 14rem;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .photo-row > * {
+    flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * var(--row-height));
+    min-width: 0;
+  }
+
   .mobile-container {
     @apply px-4 w-full;
   }
@@ -730,19 +745,40 @@
     @apply max-w-none text-base leading-7 md:text-lg md:leading-8;
   }
 
+  .blog-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .blog-prose > :last-child {
+    margin-bottom: 0;
+  }
+
   .blog-prose :where(h2) {
-    @apply text-foreground font-semibold tracking-tight;
+    @apply text-2xl leading-snug text-foreground font-semibold tracking-tight md:text-3xl md:leading-snug;
     margin-top: 2.75rem;
+    margin-bottom: 1rem;
     scroll-margin-top: 6rem;
   }
 
   .blog-prose :where(h3) {
-    @apply text-foreground font-semibold;
+    @apply text-xl leading-snug text-foreground font-semibold md:text-2xl md:leading-snug;
     margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .blog-prose :where(h4) {
+    @apply text-lg leading-snug text-foreground font-semibold md:text-xl md:leading-snug;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .blog-prose :where(p) {
     @apply text-muted-foreground;
+    margin-bottom: 1.25rem;
+  }
+
+  .blog-prose :where(hr) {
+    margin: 2.5rem 0;
   }
 
   .blog-prose :where(a) {
@@ -764,9 +800,29 @@
     margin: 2.5rem auto;
   }
 
+  .blog-prose :where(blockquote > :last-child, li > p:last-child) {
+    margin-bottom: 0;
+  }
+
   .blog-prose :where(ul, ol) {
     @apply pl-6;
-    margin-top: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .blog-prose :where(ul) {
+    list-style: disc outside;
+  }
+
+  .blog-prose :where(ol) {
+    list-style: decimal outside;
+  }
+
+  .blog-prose :where(li > ul, li > ol) {
+    margin: 0.35rem 0 0;
+  }
+
+  .blog-prose :where(li)::marker {
+    @apply text-primary;
   }
 
   .blog-prose :where(li) {

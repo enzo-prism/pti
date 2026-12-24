@@ -25,6 +25,7 @@ import {
   toSeriesPostLink,
   type BlogPost,
 } from "@/data/blogPosts";
+import { topicLabel } from "@/lib/blogTopics";
 import { formatLocalDate } from "@/lib/dateUtils";
 import {
   getFeaturedImageShape,
@@ -37,6 +38,7 @@ import { SeriesNavigation } from "@/components/ui/series-navigation";
 import { renderMarkdown } from "@/lib/markdown";
 import { BookMeetingButton } from "@/components/BookMeetingButton";
 import { cn } from "@/lib/utils";
+import { ArticleCoverFallback } from "@/components/blog/ArticleCoverFallback";
 import { getAuthorProfile } from "@/data/authors";
 import { buildAbsoluteUrl, SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
 import { PRACTICE_SALE_CHECKLIST_PATH } from "@/lib/constants";
@@ -68,7 +70,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
   const authorUrl = authorProfile?.url;
   const authorWebsite = authorProfile?.website;
 
-  const relatedPosts = getRelatedPosts(post.id, post.category, 2);
+  const relatedPosts = getRelatedPosts(post.id, post.category, 3);
   const seriesPosts = post.series ? getSeriesPosts(post.series.id) : [];
   const metaItems = [
     { icon: User, label: authorName, helper: "Author" },
@@ -148,24 +150,24 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
         <Button
           asChild
           variant="secondary"
-          className="h-auto min-h-10 w-full justify-center whitespace-normal rounded-full bg-white px-4 py-2.5 text-center leading-snug text-primary hover:bg-slate-100 sm:flex-1"
+          className="w-full rounded-full bg-white px-4 text-primary hover:bg-slate-100 sm:whitespace-normal"
         >
           <Link
             href={PRACTICE_SALE_CHECKLIST_PATH}
-            className="flex min-w-0 items-center justify-center gap-2 text-sm font-semibold md:text-base"
+            className="text-sm font-semibold leading-snug"
           >
-            <span className="min-w-0">Get the Sale Readiness Checklist</span>
+            Get the Sale Readiness Checklist
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>
         <Button
           asChild
           variant="secondary"
-          className="w-full justify-center rounded-full bg-white text-primary hover:bg-slate-100 sm:flex-1"
+          className="w-full rounded-full bg-white text-primary hover:bg-slate-100"
         >
           <Link
             href="/events"
-            className="flex items-center justify-center gap-2 text-sm font-semibold md:text-base"
+            className="text-sm font-semibold"
           >
             Browse PTI Events <ArrowRight className="h-4 w-4" />
           </Link>
@@ -173,18 +175,18 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
         <Button
           asChild
           variant="secondary"
-          className="w-full justify-center rounded-full bg-white text-primary hover:bg-slate-100 sm:flex-1"
+          className="w-full rounded-full bg-white text-primary hover:bg-slate-100"
         >
           <Link
             href="/services"
-            className="flex items-center justify-center gap-2 text-sm font-semibold md:text-base"
+            className="text-sm font-semibold"
           >
             Explore PTI Services <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>
         <a
           href={emailShareHref}
-          className="flex items-center justify-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/10 sm:col-span-2 md:col-span-1"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/10 sm:col-span-2 md:col-span-1"
         >
           <Share2 className="h-4 w-4" /> Share via Email
         </a>
@@ -258,7 +260,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
 
           <div className="mt-6 space-y-5">
             <Badge variant="outline" className="text-xs sm:text-sm">
-              {post.category}
+              {topicLabel(post.category)}
             </Badge>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-slate-900">
               {post.title}
@@ -353,8 +355,8 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
       <Section padding="none" className="bg-slate-50/80 py-14 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px]">
-            <article className="blog-prose min-w-0 px-1 py-0 sm:rounded-3xl sm:border sm:border-white/80 sm:bg-white sm:px-8 sm:py-10 sm:shadow-sm md:px-12 md:py-12">
-              {!post.moments && <div dangerouslySetInnerHTML={{ __html: articleHtml }} />}
+            <article className="min-w-0 px-1 py-0 sm:rounded-3xl sm:border sm:border-white/80 sm:bg-white sm:px-8 sm:py-10 sm:shadow-sm md:px-12 md:py-12">
+              {!post.moments && <div className="blog-prose" dangerouslySetInnerHTML={{ __html: articleHtml }} />}
 
               {(post.sources?.length || post.disclaimer) && (
                 <section
@@ -368,7 +370,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
                     Sources and editorial note
                   </h2>
                   {post.sources?.length ? (
-                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 sm:text-base">
                       {post.sources.map((source) => (
                         <li key={source.url}>
                           <a
@@ -426,18 +428,18 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
               )}
 
               <div className="mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900 md:text-xl">
                   About the Author
                 </h3>
                 <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
                   {authorImage && (
-                    <div className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-white shadow-sm">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-slate-100 ring-2 ring-white shadow-sm">
                       <Image
                         src={authorImage}
                         alt={authorName}
                         width={64}
                         height={64}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top"
                         sizes="64px"
                       />
                     </div>
@@ -535,19 +537,20 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
               Explore more stories guiding dentists through career-defining
               transitions.
             </SectionSubtitle>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="flex flex-wrap justify-center gap-6">
               {relatedPosts.map((relatedPost) => (
                 <Card
                   key={relatedPost.id}
-                  className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group w-full overflow-hidden rounded-3xl md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <Link
                     href={`/blog/${relatedPost.slug}`}
-                    className="block h-full"
+                    className="flex h-full flex-col"
                   >
                     <div
                       className={cn(
-                        "relative overflow-hidden",
+                        "relative shrink-0 overflow-hidden",
+                        shouldContainFeaturedImage(relatedPost) && "flex-grow",
                         getFeaturedListingFrameClass(relatedPost),
                       )}
                     >
@@ -566,19 +569,14 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
                           )}
                         />
                       ) : (
-                        <div
-                          className={`h-full w-full ${relatedPost.gradient}`}
-                        />
+                        <ArticleCoverFallback gradient={relatedPost.gradient} />
                       )}
-                      {shouldContainFeaturedImage(relatedPost) ? null : (
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0" />
-                      )}
-                      <Badge className="absolute left-4 top-4 bg-white/90 text-primary">
-                        {relatedPost.category}
-                      </Badge>
                     </div>
 
                     <CardHeader className="space-y-3 px-5 py-5">
+                      <Badge variant="secondary" className="w-fit text-primary">
+                        {topicLabel(relatedPost.category)}
+                      </Badge>
                       <div className="flex items-center justify-between text-xs text-slate-500">
                         <span>
                           {formatLocalDate(relatedPost.date, {
@@ -600,7 +598,7 @@ export const BlogPostView = ({ post }: BlogPostViewProps) => {
                       </p>
                     </CardHeader>
 
-                    <CardContent className="px-5 pb-6 pt-0">
+                    <CardContent className="mt-auto px-5 pb-6 pt-0">
                       <div className="flex items-center justify-between text-xs text-slate-500">
                         <span>By {relatedPost.byline ?? relatedPost.author}</span>
                         <span className="inline-flex items-center gap-1 text-primary font-medium">

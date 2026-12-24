@@ -50,7 +50,7 @@ const Faq = () => {
         </div>
       </Section>
 
-      <Section background="light" className="mb-8">
+      <Section background="light">
         <Cta
           title="Still have questions?"
           description="Schedule a complimentary consultation with our team of experts to explore your options and create a personalized transition plan."

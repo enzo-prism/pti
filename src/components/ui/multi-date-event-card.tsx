@@ -117,7 +117,7 @@ export const MultiDateEventCard = ({
           <div className="flex-1">
             <div className="mb-3 flex flex-wrap items-start gap-x-2 gap-y-2">
               <span
-                className={`inline-flex max-w-full items-center rounded-full border px-3 py-1 text-center text-xs font-semibold leading-tight ${getEventTypeColor(type)}`}
+                className={`inline-flex max-w-full items-center rounded-full border px-3 py-1 text-center text-xs font-semibold capitalize leading-tight ${getEventTypeColor(type)}`}
               >
                 {type}
               </span>
@@ -382,15 +382,15 @@ export const MultiDateEventCard = ({
         )}
 
         {relatedLinks && relatedLinks.length > 0 && (
-          <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <div className="mb-2 flex flex-wrap gap-x-4 text-sm">
             {relatedLinks.map((link) => (
-              <a key={link.href} href={link.href} className="font-semibold text-primary underline underline-offset-4">{link.label}</a>
+              <a key={link.href} href={link.href} className="inline-flex min-h-11 items-center py-1 font-semibold text-primary underline underline-offset-4">{link.label}</a>
             ))}
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
           {!isPast && (
             <>
               {registrationLink.startsWith("tel:") ? (

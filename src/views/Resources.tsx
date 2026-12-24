@@ -153,14 +153,14 @@ const Resources = () => {
           Everything below is free to use — start wherever you are in your journey
         </SectionSubtitle>
 
-        <div className="grid md:grid-cols-2 gap-6 mt-8 max-w-5xl mx-auto">
+        <div className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-6">
           {resources.map((resource) => (
             <Link
               key={resource.href}
               href={resource.href}
               target={resource.href.startsWith("http") ? "_blank" : undefined}
               rel={resource.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="group bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
+              className="group w-full bg-white p-6 rounded-lg shadow-sm border border-gray-100 md:w-[calc(50%-0.75rem)] hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
             >
               <div className="bg-accent rounded-full w-12 h-12 flex items-center justify-center mb-4">
                 {resource.icon}
@@ -178,8 +178,10 @@ const Resources = () => {
         </div>
       </Section>
 
+      <TransitionStories />
+
       {/* CTA Section */}
-      <Section background="light" className="mb-8">
+      <Section background="light">
         <Cta
           title="Not Sure Where to Start?"
           description="Tell us about your practice and your timeline. A confidential conversation is the fastest way to a clear plan — with no obligation."
@@ -187,7 +189,6 @@ const Resources = () => {
           buttonUrl="/contact"
         />
       </Section>
-    <TransitionStories />
     </>
   );
 };
