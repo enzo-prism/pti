@@ -12,6 +12,17 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("keeps the Christmas greeting in the news feed with the complete square graphic", () => {
+    const post = getPost("merry-christmas-2026");
+    expect(post).toMatchObject({ date: "2026-12-25", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect(post.content).toContain("After all, the greatest gift we can give one another is our time.");
+    for (const id of ["122161059249179596", "DhYmGDKv5kt", "7542266577489084416"]) {
+      expect(post.content).toContain(id);
+    }
+    expect([...blogPosts, ...communityImpactPosts].filter((item) => item.slug === post.slug || item.id === post.id)).toHaveLength(1);
+  });
+
   it("publishes the December 24 Justus Williams testimonial news post with its card and social links", () => {
     const post = getPost("testimonial-justus-williams-dec-24");
     expect(post).toMatchObject({ title: "Testimonial – Justus Williams", category: "Testimonials", date: "2026-12-24", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1080 });

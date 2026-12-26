@@ -8,6 +8,39 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 83,
+    title: "Merry Christmas 2026",
+    excerpt: "A note of thanks from Dr. Michael Njo to clients, colleagues, friends and their families.",
+    category: "Holidays and Personal",
+    date: "2026-12-25",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "merry-christmas-2026",
+    author: "Michael Njo, DDS",
+    metaTitle: "Merry Christmas 2026",
+    featuredImage: "/lovable-uploads/drnjo-2026/merry-christmas-2026.webp",
+    featuredImageAlt: "A Christmas tree and a cabin in the snow. Merry Christmas! Wishing you peace, joy, and time with the people you love. Practice Transitions Institute™ and Dental Strategies™.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1254,
+    featuredImageHeight: 1254,
+    content: `Merry Christmas! 🎄
+
+As we celebrate this Christmas season, I am reminded of how blessed I am to have so many wonderful people in my life.
+
+To our clients, colleagues, friends and their families, thank you for your friendship, trust and continued support throughout the year.
+
+Whatever your traditions may be, may this holiday season bring you peace, joy, good health and meaningful time with those you love.
+
+After all, the greatest gift we can give one another is our time.
+
+With gratitude,<br />
+Michael A. Njo, DDS<br />
+Practice Transitions Institute™<br />
+Dental Strategies™
+
+[Facebook](https://www.facebook.com/photo/?fbid=122161059249179596&set=a.122119981017179596) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhYmGDKv5kt/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7542266577489084416/)`,
+  },
+  {
     id: 82,
     title: "Testimonial – Justus Williams",
     excerpt: "Grateful for kind words like these from Justus Williams, who bought his first practice.",
