@@ -486,7 +486,7 @@ export const EventsListing = ({ events }: EventsListingProps) => {
                         </Button>
                       </>
                     )
-                  ) : (
+                  ) : event.soldOut ? null : (
                     <Button
                       className="w-full sm:w-auto"
                       variant="outline"

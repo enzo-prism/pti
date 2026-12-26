@@ -422,12 +422,32 @@ describe("events dataset", () => {
     });
   });
 
+  it("keeps the El Segundo sellout distinct from Roseville and future dinners", () => {
+    const cutoff = new Date("2026-12-25T12:00:00-08:00");
+    const listing = buildEventListing(cutoff);
+    const id = "practice-blueprint-dinner-el-segundo-2026";
+    expect(listing.find((event) => event.id === id)).toMatchObject({
+      date: "August 13, 2026",
+      location: "El Segundo, CA",
+      time: "6:00 PM - 9:00 PM",
+      isPast: true,
+      soldOut: true,
+    });
+    expect(listing.find((event) => event.id === "practice-blueprint-dinner-roseville-2026")).toMatchObject({
+      date: "August 27, 2026",
+      isPast: true,
+      soldOut: false,
+    });
+    expect(getUpcomingRawEvents(cutoff).some((event) => event.id === id)).toBe(false);
+  });
+
   it("requires confirmation before marking a program or individual date sold out", () => {
     const listing = buildEventListing(new Date("2026-11-03T12:00:00-08:00"));
 
-    expect(listing.length).toBeGreaterThan(0);
+    expect(listing.filter((event) => event.soldOut).map((event) => event.id)).toEqual([
+      "practice-blueprint-dinner-el-segundo-2026",
+    ]);
     for (const event of listing) {
-      expect(event.soldOut).toBe(false);
       for (const date of event.eventDates ?? []) expect(date.soldOut).toBe(false);
     }
 
