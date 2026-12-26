@@ -11,12 +11,15 @@ import {
   getAnalyticsConsent,
   type AnalyticsConsent,
 } from "@/lib/consent";
+import { isDevPreviewSite } from "@/lib/siteEnv";
 
 export function AnalyticsProviders() {
   const [consent, setConsent] = useState<AnalyticsConsent>("unset");
   const [onCanonicalHost, setOnCanonicalHost] = useState(false);
 
   useEffect(() => {
+    if (isDevPreviewSite()) return;
+
     setConsent(getAnalyticsConsent());
     setOnCanonicalHost(isCanonicalProductionHost());
     captureLeadAttribution();
@@ -36,7 +39,7 @@ export function AnalyticsProviders() {
       window.removeEventListener(ANALYTICS_CONSENT_EVENT, handleConsentChange);
   }, []);
 
-  if (!onCanonicalHost) return null;
+  if (isDevPreviewSite() || !onCanonicalHost) return null;
 
   return (
     <>

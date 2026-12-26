@@ -13,6 +13,9 @@ const nextConfig = {
     ];
   },
   async headers() {
+    const isDevPreview =
+      (process.env.NEXT_PUBLIC_SITE_ENV ?? "").trim().toLowerCase() === "dev";
+
     return [
       {
         source: "/:path*",
@@ -36,6 +39,14 @@ const nextConfig = {
             key: "Cross-Origin-Opener-Policy",
             value: "same-origin-allow-popups",
           },
+          ...(isDevPreview
+            ? [
+                { key: "X-Robots-Tag", value: "noindex, nofollow" },
+                // Vercel injects the toolbar on some deployments; skip it on
+                // the public preview host if the platform honors this header.
+                { key: "x-vercel-skip-toolbar", value: "1" },
+              ]
+            : []),
         ],
       },
     ];

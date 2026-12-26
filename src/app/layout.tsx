@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
+import { PreviewSiteBanner } from "@/components/layout/PreviewSiteBanner";
 import { CookieConsent } from "@/components/privacy/CookieConsent";
 import {
   SITE_NAME,
@@ -10,6 +11,7 @@ import {
   DEFAULT_LOCALE,
   buildAbsoluteUrl,
 } from "@/lib/siteMetadata";
+import { isDevPreviewSite } from "@/lib/siteEnv";
 import "./globals.css";
 
 const inter = Inter({
@@ -34,6 +36,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_SITE_URL),
   title: SITE_NAME,
   description: BUSINESS_DESCRIPTION,
+  ...(isDevPreviewSite()
+    ? {
+        robots: {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+            "max-video-preview": -1,
+            "max-image-preview": "large" as const,
+            "max-snippet": -1,
+          },
+        },
+      }
+    : {}),
   verification: {
     google: "u-64wsMP5_rIftFuscp4Wt8aHZXkRIS5n1xbMjFUqr0",
   },
@@ -127,6 +144,7 @@ export default function RootLayout({
       className={`${inter.variable} ${montserrat.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <PreviewSiteBanner />
         {children}
         <AnalyticsProviders />
         <CookieConsent />

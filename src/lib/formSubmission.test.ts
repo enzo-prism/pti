@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { submitLeadForm } from "./formSubmission";
+import { liveLeadFormAction, submitLeadForm } from "./formSubmission";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  delete process.env.NEXT_PUBLIC_SITE_ENV;
+});
+
 describe("confirmed form acceptance", () => {
   it("accepts the provider confirmation for multipart and JSON submissions", async () => {
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true, next: "/thanks" }) });
@@ -20,5 +24,23 @@ describe("confirmed form acceptance", () => {
   ])("rejects unconfirmed acceptance instead of counting a lead", async (response) => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
     await expect(submitLeadForm("https://formspree.io/f/example", "{}")).rejects.toThrow();
+  });
+
+  it("does not POST to the provider on the public preview site", async () => {
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    await expect(
+      submitLeadForm("https://formspree.io/f/example", "{}")
+    ).resolves.toBeUndefined();
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("omits the native Formspree action on the public preview site", () => {
+    expect(liveLeadFormAction("https://formspree.io/f/example")).toBe(
+      "https://formspree.io/f/example"
+    );
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+    expect(liveLeadFormAction("https://formspree.io/f/example")).toBeUndefined();
   });
 });
