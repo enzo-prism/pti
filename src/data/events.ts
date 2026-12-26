@@ -259,6 +259,20 @@ export const rawEvents: RawEvent[] = [
     type: "dinner",
     registrationLink: ROSEVILLE_AVAILABILITY_MAILTO,
   },
+  // Keep this confirmed sellout separate from the August 27 Roseville dinner.
+  {
+    id: "practice-blueprint-dinner-el-segundo-2026",
+    title: "The Practice Blueprint Dinner",
+    date: "August 13, 2026",
+    time: "6:00 PM - 9:00 PM",
+    location: "El Segundo, CA",
+    description:
+      "The El Segundo dinner program covered financing, site selection and practice growth.",
+    type: "dinner",
+    registrationLink: "/contact",
+    standalone: true,
+    pastStatus: "Sold Out",
+  },
   {
     id: 3,
     title: "2025 & Beyond – Essential Financial & Practice-Transition Insights for Dentists",
