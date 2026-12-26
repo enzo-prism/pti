@@ -81,6 +81,11 @@ describe("sitemap metadata", () => {
     );
 
     expect(homeEntry?.lastModified).toBeInstanceOf(Date);
+    // The homepage's Latest Update displays the newest post by publication date.
+    const newestPublication = Math.max(
+      ...[...communityImpactPosts, ...blogPosts].map((post) => Date.parse(post.date))
+    );
+    expect(Number(homeEntry?.lastModified)).toBeGreaterThanOrEqual(newestPublication);
     expect(homeEntry?.changeFrequency).toBe("weekly");
     expect(homeEntry?.priority).toBe(1);
 
