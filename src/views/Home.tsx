@@ -63,12 +63,10 @@ const transitionPaths = [
 ];
 
 const Home = () => {
-  const latestPost =
-    communityImpactPosts.length + blogPosts.length > 0
-      ? [...communityImpactPosts, ...blogPosts].sort(
-          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-        )[0]
-      : null;
+  // Keep the Christmas greeting in the blog and feed, off the homepage.
+  const latestPost = [...communityImpactPosts, ...blogPosts]
+    .filter((post) => post.slug !== "merry-christmas-2026")
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
   const featuredTestimonials = getFeaturedReviews("home");
   const remainingGalleryCount = Math.max(
     galleryPhotos.length - homeGalleryPreview.length,
