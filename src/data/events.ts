@@ -1,6 +1,8 @@
 import {
   getSeminarRegistrationPrice,
   getSeminarDetailPath,
+  PRACTICE_TRANSITION_SEMINAR_PATH,
+  PRACTICE_TRANSITION_SEMINAR_REGISTER_PATH,
   practiceTransitionSeminarEvents,
   practiceTransitionSeminarLearningPoints,
 } from "@/data/practiceTransitionSeminar";
@@ -500,8 +502,17 @@ export const buildEventListing = (
     const representativeDate =
       upcomingDates[0] ?? eventDates[eventDates.length - 1];
 
+    // A city form accepts only its own date. Keep the choice open for a series.
+    const needsSeminarPicker =
+      upcomingDates.length > 1 &&
+      detailedEvent.type === "seminar" &&
+      detailedEvent.detailPath?.startsWith(`${PRACTICE_TRANSITION_SEMINAR_PATH}/`);
+
     listing.push({
       ...detailedEvent,
+      registrationLink: needsSeminarPicker
+        ? PRACTICE_TRANSITION_SEMINAR_REGISTER_PATH
+        : detailedEvent.registrationLink,
       id: sortedGroup[0].id,
       date: representativeDate.date,
       time: representativeDate.time,

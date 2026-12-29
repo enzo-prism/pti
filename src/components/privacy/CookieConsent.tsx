@@ -75,7 +75,9 @@ export function CookieConsent() {
   }, [isOpen]);
 
   const chooseConsent = (choice: Exclude<AnalyticsConsent, "unset">) => {
-    const isWithdrawingConsent = choice === "declined";
+    // The provider handles an initial decline in place. Only a withdrawal
+    // needs a reload to unload previously accepted replay scripts.
+    const isWithdrawingConsent = consent === "accepted" && choice === "declined";
     saveAnalyticsConsent(choice);
     setConsent(choice);
     setIsOpen(false);

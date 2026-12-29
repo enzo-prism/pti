@@ -4,6 +4,29 @@ import { describe, expect, it } from "vitest";
 import { buildEventListing } from "@/data/events";
 import { MultiDateEventCard } from "@/components/ui/multi-date-event-card";
 
+describe("practice transition seminar registration", () => {
+  it.each([
+    ["2026-12-30", 3, "/events/practice-transition-seminar#register"],
+    ["2027-03-13", 2, "/events/practice-transition-seminar#register"],
+    ["2027-07-31", 1, "/events/practice-transition-seminar/october-15-2027-sacramento#register"],
+    ["2027-10-16", 0, null],
+  ] as const)("offers the remaining dates on %s", (date, count, href) => {
+    const group = buildEventListing(new Date(`${date}T18:00:00Z`)).find(
+      (event) => event.isEventGroup && event.type === "seminar"
+    );
+    if (!group?.eventDates) throw new Error("Missing grouped seminar");
+    expect(group.eventDates.filter((event) => !event.isPast)).toHaveLength(count);
+
+    const markup = renderToStaticMarkup(createElement(MultiDateEventCard, {
+      ...group,
+      eventDates: group.eventDates,
+      getEventTypeColor: () => "",
+    }));
+    const links = [...markup.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Register for a Seminar<\/a>/g)];
+    expect(links.map((link) => link[1])).toEqual(href ? [href] : []);
+  });
+});
+
 describe("grouped Panel of Experts card", () => {
   it.each(["2026-11-09T12:00:00-08:00", "2027-10-01T12:00:00-07:00"])(
     "keeps neutral copy and availability actions as of %s",

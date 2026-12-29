@@ -73,10 +73,10 @@ Verify the stable public domain, not only an ephemeral Vercel URL:
 
 On the canonical host:
 
-1. Reset privacy choices from the footer.
-2. Before a decision, confirm GA loads with the regional Consent Mode defaults and advertising consent denied; Hotjar and Vercel Analytics remain absent.
-3. Decline and confirm provider requests stop after the privacy reload.
-4. Reset, accept, and confirm the configured providers load with analytics storage granted.
+1. Start in a fresh browser context. Opening Cookie Preferences in the footer should leave any existing choice in place.
+2. Before a decision, confirm GA uses the regional Consent Mode defaults with advertising consent denied. Hotjar and Vercel Analytics should be absent.
+3. Select a seminar, then decline. Confirm the page does not reload, the selection survives and no new analytics events fire. Reload manually and check that providers stay off.
+4. Reopen preferences, accept, and confirm the configured providers load. Reopen and decline. Confirm the reload unloads previously allowed scripts. Repeat with blocked storage writes, including a read-only prior acceptance. A tab can remember a decline in session storage when local storage is read-only. If both are blocked, the current history entry carries the decline through the reload. A new visit may lose the choice if storage is unavailable.
 5. Do not submit a live lead solely to test analytics. Use non-submitting CTA/form-start interactions and confirm event properties contain no personal data.
 
 Preview hosts intentionally keep analytics disabled.

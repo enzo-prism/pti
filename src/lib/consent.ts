@@ -3,6 +3,10 @@ export const ANALYTICS_CONSENT_EVENT = "pti:analytics-consent-change";
 export const OPEN_COOKIE_PREFERENCES_EVENT = "pti:open-cookie-preferences";
 
 export type AnalyticsConsent = "accepted" | "declined" | "unset";
+type Choice = Exclude<AnalyticsConsent, "unset">;
+
+// Keep an explicit choice effective in this document if storage refuses it.
+let inPageChoice: Choice | undefined;
 
 export const parseAnalyticsConsent = (
   value: string | null | undefined
@@ -17,6 +21,27 @@ export const parseAnalyticsConsent = (
 export const getAnalyticsConsent = (): AnalyticsConsent => {
   if (typeof window === "undefined") {
     return "unset";
+  }
+  if (inPageChoice) return inPageChoice;
+
+  // A tab can still remember a refusal when persistent storage is read-only.
+  try {
+    if (window.sessionStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) === "declined") {
+      return "declined";
+    }
+  } catch {
+    // Try the current history entry next.
+  }
+
+  // Only a decline may travel through the reload that unloads replay scripts.
+  // A read-only browser may still return an older acceptance from localStorage.
+  try {
+    if (window.history?.state?.[ANALYTICS_CONSENT_STORAGE_KEY] === "declined") {
+      inPageChoice = "declined";
+      return inPageChoice;
+    }
+  } catch {
+    // The browser may still allow localStorage.
   }
 
   try {
@@ -34,16 +59,43 @@ export const isGoogleAnalyticsAllowed = (): boolean => getAnalyticsConsent() !==
 export const hasAnalyticsConsent = (): boolean =>
   getAnalyticsConsent() === "accepted";
 
-export const saveAnalyticsConsent = (consent: Exclude<AnalyticsConsent, "unset">) => {
+export const saveAnalyticsConsent = (consent: Choice) => {
   if (typeof window === "undefined") {
     return;
   }
 
+  const key = ANALYTICS_CONSENT_STORAGE_KEY;
+  let saved = false;
   try {
-    window.localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, consent);
+    window.localStorage.setItem(key, consent);
+    saved = window.localStorage.getItem(key) === consent;
   } catch {
-    // Storage can be unavailable in privacy modes. The current page still
-    // receives the event and defaults back to no analytics after navigation.
+    // A write may throw or silently fail.
+  }
+  inPageChoice = saved ? undefined : consent;
+  const carryDecline = !saved && consent === "declined";
+  try {
+    if (carryDecline) window.sessionStorage.setItem(key, "declined");
+    else window.sessionStorage.removeItem(key);
+  } catch {
+    // The history fallback also works when both storage APIs are blocked.
+  }
+  if (carryDecline) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // The history entry takes precedence over a stale acceptance.
+    }
+  }
+  try {
+    if (carryDecline || window.history.state?.[key]) {
+      const state = { ...window.history.state };
+      if (carryDecline) state[key] = "declined";
+      else delete state[key];
+      window.history.replaceState(state, "");
+    }
+  } catch {
+    // Never prevent the consent event or the script-unloading reload.
   }
 
   window.dispatchEvent(
