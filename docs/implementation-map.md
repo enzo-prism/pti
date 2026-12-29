@@ -38,7 +38,7 @@ This document records the site architecture through the November 6, 2026 SEO/AEO
 - `src/components/analytics/AnalyticsProviders.tsx` is the only provider mount.
 - `src/lib/consent.ts` owns the versioned browser preference.
 - Google Analytics loads unless declined, with Consent Mode v2 denying analytics storage by default in the EEA/UK/CH and granting it elsewhere. Advertising consent stays denied. Hotjar and Vercel Analytics require explicit acceptance. All providers remain limited to the canonical production host.
-- Blog search updates the URL with `history.replaceState` after typing settles, producing one page view per search rather than one per keystroke. The valuation calculator records one `calculate_practice_value` event after input settles.
+- Blog search updates the URL with `history.replaceState` after typing settles, producing one page view per search rather than one per keystroke. The valuation calculator records at most one `calculate_practice_value` event per mount after a valid result remains stable for 1.2 seconds. Only the practice type and collections bucket are passed to the consent-aware tracker.
 - `src/components/privacy/` owns the banner and footer preference control. Privacy-policy changes must stay aligned with the providers actually mounted.
 
 ## Editorial rendering and QA

@@ -35,9 +35,6 @@ export function PracticeValueCalculator() {
   const [practiceType, setPracticeType] = useState<PracticeType>("general");
   const [marginInput, setMarginInput] = useState(String(DEFAULT_MARGIN));
   const hasTrackedRef = useRef(false);
-  const trackTimerRef = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(trackTimerRef.current), []);
 
   const collections = parseNumber(collectionsInput);
   const marginPct = (() => {
@@ -51,22 +48,19 @@ export function PracticeValueCalculator() {
     return calculatePracticeValue(collections, marginPct, practiceType);
   }, [collections, practiceType, marginPct]);
 
-  // Record one calculation once the visitor stops typing. Tracking the first
-  // keystroke would bucket almost every entry by its first digit.
-  const handleCollectionsChange = (value: string) => {
-    setCollectionsInput(value);
-    if (hasTrackedRef.current) return;
-    window.clearTimeout(trackTimerRef.current);
-    const parsed = parseNumber(value);
-    if (!parsed) return;
-    trackTimerRef.current = window.setTimeout(() => {
+  // Count the first stable result. Any change to the displayed scenario
+  // cancels the pending event, including an edit that clears the result.
+  useEffect(() => {
+    if (!result || !collections || hasTrackedRef.current) return;
+    const timer = window.setTimeout(() => {
       hasTrackedRef.current = true;
       trackEvent("calculate_practice_value", {
         practice_type: practiceType,
-        collections_bucket: collectionsBucket(parsed),
+        collections_bucket: collectionsBucket(collections),
       });
     }, CALCULATION_SETTLE_MS);
-  };
+    return () => window.clearTimeout(timer);
+  }, [collections, practiceType, result]);
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -99,7 +93,7 @@ export function PracticeValueCalculator() {
                   placeholder="1,200,000"
                   className="h-11 pl-7 text-base md:text-sm"
                   value={collectionsInput}
-                  onChange={(event) => handleCollectionsChange(event.target.value)}
+                  onChange={(event) => setCollectionsInput(event.target.value)}
                   aria-describedby="collections-help"
                   aria-invalid={collectionsInput !== "" && collections === null}
                 />

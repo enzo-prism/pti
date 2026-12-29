@@ -70,7 +70,9 @@ describe("handbook second-edition personal video", () => {
 
     expect(existsSync(captionsFile)).toBe(true);
     expect(readFileSync(captionsFile, "utf8")).toMatch(/^WEBVTT/m);
-    expect(readFileSync(captionsFile, "utf8")).toContain("Hy Smith");
+    const captions = readFileSync(captionsFile, "utf8");
+    expect(captions).toContain("Hy Smith");
+    expect(captions).toContain("or selling one you've spent a lifetime of");
   });
 
   it("ships the recut trailer and its poster", async () => {
