@@ -87,6 +87,20 @@ describe("reviews dataset", () => {
     ]);
   });
 
+  it.each([
+    ["rick-nichols-fourth-transition", "being financially prepared in advance", 266],
+    ["dr-lee-boese-major-decisions", "both the business and the people involved", 2300],
+    ["jon-sierk-pediatric-consulting", "deliver an exceptional patient experience.", 1191],
+    ["diana-fat-dds-practice-transition", "His leadership coaching had an equally meaningful impact.", 1297],
+    ["colin-du-dmd-practice-ownership-dream", "retain a highly experienced team", 1738],
+    ["kevin-barry-seminar-detail", "became counsel for countless people", 360],
+  ] as const)("keeps the checked Google wording on %s", (slug, passage, length) => {
+    const review = getReviewBySlug(slug);
+    expect(review?.source).toBe("google");
+    expect(review?.quote).toContain(passage);
+    expect(review?.quote).toHaveLength(length);
+  });
+
   it("includes John Senat's full buyer testimonial near the top", () => {
     const review = getReviewBySlug("john-senat-practice-purchase");
     expect(review).toMatchObject({
