@@ -8,6 +8,24 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 84,
+    title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",
+    excerpt: "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
+    category: "Community Impact",
+    date: "2026-12-29",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "dental-entrepreneur-fest-2027-kickoff",
+    author: "Michael Njo, DDS",
+    metaTitle: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",
+    featuredImage: "/lovable-uploads/drnjo-2026/dental-entrepreneur-fest-2027-panelist.webp",
+    featuredImageAlt: "Dr. Michael Njo, DDS, on the Dental Entrepreneur Fest 2027 panelist flyer with a QR code for the January 16–17 event in Orlando.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1254,
+    featuredImageHeight: 1254,
+    content: "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.\n\nI'm excited to be on the panel alongside fellow practice owners, coaches, consultants, speakers, and industry builders. Whether you're growing a practice, building a dental business, or exploring what's next in your career, it's a great room to exchange ideas, ask real questions, and discover new collaborations.\n\nCheck out [DentalEntrepreneurFest.com](https://dentalentrepreneurfest.com/) or scan the QR code on the graphic to grab your spot—hope to see you in Orlando!\n\n[Facebook](https://www.facebook.com/photo/?fbid=122161460715179596) · [Instagram](https://www.instagram.com/p/Dhi6iP6Bbsz/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7543716609631350785/)",
+  },
+  {
     id: 83,
     title: "Merry Christmas 2026",
     excerpt: "A note of thanks from Dr. Michael Njo to clients, colleagues, friends and their families.",

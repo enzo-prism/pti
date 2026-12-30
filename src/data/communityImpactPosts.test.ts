@@ -12,6 +12,24 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the December 29 Festival invitation and links it from the existing January 16 event", () => {
+    const post = getPost("dental-entrepreneur-fest-2027-kickoff");
+    expect(post).toMatchObject({ title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando", date: "2026-12-29", featuredImage: "/lovable-uploads/drnjo-2026/dental-entrepreneur-fest-2027-panelist.webp", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect([...blogPosts, ...communityImpactPosts].filter((item) => item.slug === post.slug || item.id === post.id)).toHaveLength(1);
+    const readable = post.content.replace("[DentalEntrepreneurFest.com](https://dentalentrepreneurfest.com/)", "DentalEntrepreneurFest.com");
+    expect(readable.split("\n\n").slice(0, 3)).toEqual([
+      "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
+      "I'm excited to be on the panel alongside fellow practice owners, coaches, consultants, speakers, and industry builders. Whether you're growing a practice, building a dental business, or exploring what's next in your career, it's a great room to exchange ideas, ask real questions, and discover new collaborations.",
+      "Check out DentalEntrepreneurFest.com or scan the QR code on the graphic to grab your spot—hope to see you in Orlando!",
+    ]);
+    for (const href of ["https://www.facebook.com/photo/?fbid=122161460715179596", "https://www.instagram.com/p/Dhi6iP6Bbsz/", "https://www.linkedin.com/feed/update/urn:li:share:7543716609631350785/"]) expect(post.content).toContain(href);
+    const festival = rawEvents.filter((event) => event.date === "January 16, 2027" && event.title === "Dental Entrepreneur Fest 2027");
+    expect(festival).toHaveLength(1);
+    expect(festival[0].relatedLinks).toContainEqual(expect.objectContaining({ href: "/blog/" + post.slug }));
+    expect(festival[0].relatedLinks).toContainEqual(expect.objectContaining({ href: "/blog/dental-entrepreneur-fest-2027-panelist" }));
+  });
+
   it("keeps the Christmas greeting in the news feed with the complete square graphic", () => {
     const post = getPost("merry-christmas-2026");
     expect(post).toMatchObject({ date: "2026-12-25", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
