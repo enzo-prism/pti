@@ -23,7 +23,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/events/practice-transition-seminar/july-30-2027-san-francisco", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-06" },
   { path: "/events/practice-transition-seminar/october-15-2027-sacramento", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-06" },
 
-  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-12-29" },
+  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-12-31" },
   { path: "/services", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-09-27" },
   { path: "/services/value", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-06" },
   { path: "/services/selling", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-29" },
@@ -48,7 +48,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: "/events/practice-transition-seminar", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-11-06" },
   { path: "/events/leadership-retreat", changeFrequency: "monthly", priority: 0.4, lastModified: "2026-08-17" },
   { path: "/testimonials", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-29" },
-  { path: "/books", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-22" },
+  { path: "/books", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-31" },
   { path: "/gallery", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-22" },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-06" },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-10-13" },
