@@ -8,6 +8,43 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 87,
+    title: "Happy New Year 2027",
+    excerpt: "A New Year message from Dr. Michael Njo to clients, colleagues, friends and their families.",
+    category: "Holidays and Personal",
+    date: "2027-01-01",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "happy-new-year-2027",
+    author: "Michael Njo, DDS",
+    metaTitle: "Happy New Year 2027",
+    featuredImage: "/lovable-uploads/drnjo-2027/happy-new-year-2027.webp",
+    featuredImageAlt: "Gold fireworks above the Golden Gate Bridge and San Francisco skyline. Happy New Year 2027! Wishing you good health, happiness, and time for what matters most. Practice Transitions Institute™ and Dental Strategies™.",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1254,
+    featuredImageHeight: 1254,
+    content: `Happy New Year 2027! 🥂
+
+As we close another chapter and welcome a new year, I find myself reflecting on the relationships, experiences, opportunities and lessons that have made this past year so meaningful.
+
+To our clients, colleagues, friends and their families, thank you for allowing us to be a part of your personal and professional journeys. Your friendship and trust mean more to me than you know.
+
+As you establish your goals for 2027, I encourage you to give as much thought to your personal aspirations as you do to your professional ones. Make time for your family, nurture your friendships, prioritize your health and create memories along the way.
+
+As I have shared with so many of you over the years, “Retire as you go.” Don't wait until retirement to enjoy the life you are working so hard to build.
+
+May 2027 bring you and your loved ones an abundance of blessings, good health, happiness, prosperity and fulfillment.
+
+Here's to another wonderful year together!
+
+With gratitude and warmest wishes,<br />
+Michael A. Njo, DDS<br />
+Practice Transitions Institute™<br />
+Dental Strategies™
+
+[Facebook](https://www.facebook.com/permalink.php?story_fbid=pfbid02cNeLRpcMj2knmpBsgZTq4E8ED74GQ7rckcR7Dkvy7QnA1g9p1k56ykygv4NLFGbsl&id=61585387898445) · [Instagram](https://www.instagram.com/njodentalstrategies/p/DhqoWHnhRcw/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7544803077573488641/)`,
+  },
+  {
     id: 85,
     title:
       "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
