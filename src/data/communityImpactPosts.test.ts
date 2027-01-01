@@ -12,6 +12,54 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("archives the December 30 seminar reminder without presenting the expired $150 offer as live", async () => {
+    const post = getPost("pti-2027-seminar-series-dec-30");
+    expect(post).toMatchObject({
+      id: 85,
+      title: "PTI 2027 Seminar Series — December 30 Update",
+      category: "Community Impact",
+      date: "2026-12-30",
+      author: "Michael Njo, DDS",
+      featuredImage: "/lovable-uploads/drnjo-2026/sf-seminar-jul-2026-presenting.webp",
+      featuredImageFit: "contain",
+      featuredImageAspect: "portrait",
+      featuredImageWidth: 1200,
+      featuredImageHeight: 1600,
+    });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect(existsSync(resolve("public/lovable-uploads/drnjo-2026/pti-2027-seminar-series-dec-30.webp"))).toBe(true);
+    expect(post.excerpt).toContain("the $150 early-bird offer ended December 31");
+    expect(post.excerpt).not.toMatch(/don't miss out|last chance to save/i);
+    expect(post.title).not.toMatch(/last chance to save/i);
+    expect(post.content).toContain("This page archives my December 30, 2026 social post");
+    expect(post.content).toContain("The $150 early-bird offer in that post ended December 31, 2026.");
+    expect(post.content).toContain("registration remains open at the standard rate");
+    expect(post.content).toContain('src="/lovable-uploads/drnjo-2026/pti-2027-seminar-series-dec-30.webp"');
+    expect(post.content).toContain('width="1080" height="1080"');
+    expect(post.content).not.toMatch(/don't miss out/i);
+    expect(post.content).not.toMatch(/offer ends december 31/i);
+    for (const fragment of [
+      "Anaheim — Friday, March 12, 2027",
+      "San Francisco — Friday, July 30, 2027",
+      "Sacramento — Friday, October 15, 2027",
+      "[View seminar dates and registration](/events/practice-transition-seminar)",
+      "https://www.facebook.com/photo/?fbid=122161558767179596",
+      "https://www.instagram.com/p/DhlewGwNUj9/",
+      "https://www.linkedin.com/feed/update/urn:li:share:7544079229693444096/",
+    ]) {
+      expect(post.content).toContain(fragment);
+    }
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    expect([...blogPosts, ...communityImpactPosts].filter((item) => item.slug === post.slug || item.id === post.id)).toHaveLength(1);
+    const { buildEventListing } = await import("./events");
+    const card = buildEventListing(new Date("2027-01-01T12:00:00-08:00")).find((event) => event.isEventGroup);
+    expect(card?.relatedLinks).toContainEqual(
+      expect.objectContaining({ href: "/blog/" + post.slug })
+    );
+    expect(JSON.stringify(card?.relatedLinks)).not.toMatch(/end-of-year savings/i);
+  });
+
   it("publishes the December 29 Festival invitation and links it from the existing January 16 event", () => {
     const post = getPost("dental-entrepreneur-fest-2027-kickoff");
     expect(post).toMatchObject({ title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando", date: "2026-12-29", featuredImage: "/lovable-uploads/drnjo-2026/dental-entrepreneur-fest-2027-panelist.webp", featuredImageFit: "contain", featuredImageWidth: 1254, featuredImageHeight: 1254 });
@@ -81,15 +129,25 @@ describe("community impact posts", () => {
 
   it("links the December 22 PTI 2027 Seminar Series announcement from the seminar card on /events", async () => {
     const post = getPost("pti-2027-seminar-series");
-    expect(post).toMatchObject({ date: "2026-12-22", featuredImageFit: "contain", featuredImageWidth: 1080, featuredImageHeight: 1080 });
+    expect(post).toMatchObject({
+      date: "2026-12-22",
+      dateModified: "2027-01-01",
+      featuredImageFit: "contain",
+      featuredImageWidth: 1080,
+      featuredImageHeight: 1080,
+    });
     expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect(post.excerpt).not.toMatch(/don't miss out/i);
+    expect(post.content).not.toMatch(/don't miss out/i);
+    expect(post.content).not.toMatch(/offer ends december 31/i);
     for (const fragment of [
       "Anaheim — March 12, 2027",
       "San Francisco — July 30, 2027",
       "Sacramento — October 15, 2027",
       "$247 for the first participant ($150 off the regular $397)",
       "$197 for each additional attendee",
-      "Offer ends December 31, 2026.",
+      "ended December 31, 2026",
+      "/blog/pti-2027-seminar-series-dec-30",
       "pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl",
       "DhQ4NPXNbqi",
       "7541180120640843779",

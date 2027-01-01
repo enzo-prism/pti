@@ -107,7 +107,11 @@ const practiceTransitionEvents: RawEvent[] = practiceTransitionSeminarEvents.map
     if (event.date.endsWith("2027")) {
       mapped.relatedLinks = [
         {
-          label: "Read the PTI 2027 Seminar Series end-of-year savings announcement",
+          label: "Read the December 30 PTI 2027 Seminar Series update",
+          href: "/blog/pti-2027-seminar-series-dec-30",
+        },
+        {
+          label: "Read the December 22 PTI 2027 Seminar Series announcement",
           href: "/blog/pti-2027-seminar-series",
         },
       ];
