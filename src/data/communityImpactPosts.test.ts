@@ -12,10 +12,52 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("publishes the December 31 Mouthpiece life-cycles article with the scan, square graphic, and social links", () => {
+    const post = getPost("mouthpiece-life-cycles-of-a-dentist");
+    expect(post).toMatchObject({
+      id: 85,
+      title:
+        "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
+      category: "Community Impact",
+      date: "2026-12-31",
+      author: "Michael Njo, DDS",
+      featuredImage: "/lovable-uploads/drnjo-2026/mouthpiece-fall-2026-life-cycles-square.webp",
+      featuredImageFit: "contain",
+      featuredImageWidth: 1080,
+      featuredImageHeight: 1080,
+    });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect(
+      existsSync(
+        resolve("public/lovable-uploads/drnjo-2026/mouthpiece-fall-2026-life-cycles-page1.webp"),
+      ),
+    ).toBe(true);
+    expect([...blogPosts, ...communityImpactPosts].filter((item) => item.slug === post.slug || item.id === post.id)).toHaveLength(1);
+    expect(getBlogMetaTitle(post)).toBe("Mouthpiece: Life Cycles of a Dentist");
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+    expect(post.excerpt).toBe(
+      'My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of Mouthpiece from The Peninsula Dental Society.',
+    );
+    for (const text of [
+      "eight life cycles: Formation, Launch, the Ownership Decision, Growth, Peak Performance, Conversion, Exit, and Renewal",
+      "A transition isn't one transaction at the end of a career.",
+      "give your career an annual checkup",
+      'src="/lovable-uploads/drnjo-2026/mouthpiece-fall-2026-life-cycles-page1.webp"',
+      'width="1236"',
+      'height="1600"',
+      "https://www.facebook.com/photo/?fbid=122161668717179596",
+      "https://www.instagram.com/p/DhoDy31uNC5/",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/",
+    ]) {
+      expect(post.content).toContain(text);
+    }
+  });
+
   it("archives the December 30 seminar reminder without presenting the expired $150 offer as live", async () => {
     const post = getPost("pti-2027-seminar-series-dec-30");
     expect(post).toMatchObject({
-      id: 85,
+      id: 86,
       title: "PTI 2027 Seminar Series — December 30 Update",
       category: "Community Impact",
       date: "2026-12-30",
