@@ -12,6 +12,39 @@ const getPost = (slug: string) => {
 };
 
 describe("community impact posts", () => {
+  it("features the New Year greeting as the latest post with its complete square graphic and social links", () => {
+    const post = getPost("happy-new-year-2027");
+    expect(post).toMatchObject({
+      id: 87,
+      title: "Happy New Year 2027",
+      category: "Holidays and Personal",
+      date: "2027-01-01",
+      author: "Michael Njo, DDS",
+      featuredImage: "/lovable-uploads/drnjo-2027/happy-new-year-2027.webp",
+      featuredImageFit: "contain",
+      featuredImageWidth: 1254,
+      featuredImageHeight: 1254,
+    });
+    expect(existsSync(resolve("public" + post.featuredImage))).toBe(true);
+    expect([...communityImpactPosts, ...blogPosts].sort((a, b) => b.date.localeCompare(a.date))[0].slug).toBe(post.slug);
+    expect([...communityImpactPosts, ...blogPosts].filter((item) => item.slug === post.slug || item.id === post.id)).toHaveLength(1);
+    for (const fragment of [
+      "Happy New Year 2027! 🥂",
+      "“Retire as you go.”",
+      "May 2027 bring you and your loved ones an abundance of blessings",
+      "With gratitude and warmest wishes,",
+      "Practice Transitions Institute™",
+      "Dental Strategies™",
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid02cNeLRpcMj2knmpBsgZTq4E8ED74GQ7rckcR7Dkvy7QnA1g9p1k56ykygv4NLFGbsl&id=61585387898445",
+      "https://www.instagram.com/njodentalstrategies/p/DhqoWHnhRcw/",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7544803077573488641/",
+    ]) {
+      expect(post.content).toContain(fragment);
+    }
+    expect(getBlogMetaTitle(post).length).toBeLessThanOrEqual(60);
+    expect(getBlogMetaDescription(post).length).toBeLessThanOrEqual(160);
+  });
+
   it("publishes the December 31 Mouthpiece life-cycles article with the scan, square graphic, and social links", () => {
     const post = getPost("mouthpiece-life-cycles-of-a-dentist");
     expect(post).toMatchObject({
