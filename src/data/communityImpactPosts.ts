@@ -182,7 +182,7 @@ You'll learn how to increase practice value, determine when to start planning, e
 
 🕗 8:00 AM–3:00 PM, with breakfast, catered lunch, and educational materials included, plus complimentary one-on-one consultations from 3:30–5:00 PM. Liz Armato, COO of Practice Transitions Institute, and I will be leading the day.
 
-The end-of-year savings of $247 for the first participant ($150 off the regular $397), and $197 for each additional attendee, ended December 31, 2026. Registration remains open at the standard rate.
+The end-of-year savings of $247 for the first participant ($150 off the regular $397) ended December 31, 2026. Registration remains open at the standard rate, and additional attendees are $197 each.
 
 [See the December 30 update](/blog/pti-2027-seminar-series-dec-30)
 

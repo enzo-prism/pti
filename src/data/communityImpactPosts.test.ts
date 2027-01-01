@@ -140,12 +140,13 @@ describe("community impact posts", () => {
     expect(post.excerpt).not.toMatch(/don't miss out/i);
     expect(post.content).not.toMatch(/don't miss out/i);
     expect(post.content).not.toMatch(/offer ends december 31/i);
+    expect(post.content).not.toMatch(/\$197 for each additional attendee, ended/i);
     for (const fragment of [
       "Anaheim — March 12, 2027",
       "San Francisco — July 30, 2027",
       "Sacramento — October 15, 2027",
       "$247 for the first participant ($150 off the regular $397)",
-      "$197 for each additional attendee",
+      "additional attendees are $197 each",
       "ended December 31, 2026",
       "/blog/pti-2027-seminar-series-dec-30",
       "pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl",
