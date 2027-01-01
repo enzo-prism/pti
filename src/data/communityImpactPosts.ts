@@ -8,6 +8,37 @@ export const communityImpactPosts: Array<
   BlogPost & { featuredImageWidth?: number; featuredImageHeight?: number }
 > = [
   {
+    id: 85,
+    title:
+      "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
+    excerpt:
+      'My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of Mouthpiece from The Peninsula Dental Society.',
+    category: "Community Impact",
+    date: "2026-12-31",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "mouthpiece-life-cycles-of-a-dentist",
+    author: "Michael Njo, DDS",
+    metaTitle: "Mouthpiece: Life Cycles of a Dentist",
+    featuredImage: "/lovable-uploads/drnjo-2026/mouthpiece-fall-2026-life-cycles-square.webp",
+    featuredImageAlt:
+      "Instagram graphic for Dr. Michael Njo’s Mouthpiece article, The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
+    featuredImageFit: "contain",
+    featuredImageWidth: 1080,
+    featuredImageHeight: 1080,
+    content: `My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of *Mouthpiece* from The Peninsula Dental Society.
+
+A dental career isn't one straight line. It moves through eight life cycles: Formation, Launch, the Ownership Decision, Growth, Peak Performance, Conversion, Exit, and Renewal. Each stage should prepare you for the one that follows.
+
+A transition isn't one transaction at the end of a career. It's the result of hundreds, if not thousands, of decisions made along the way. The question isn't whether your career looks traditional. It's whether today's decisions are building the life, and the options, you'll want tomorrow.
+
+As we head into a new year, give your career an annual checkup. What comes next for you?
+
+<div style="margin:1.5rem 0;"><img src="/lovable-uploads/drnjo-2026/mouthpiece-fall-2026-life-cycles-page1.webp" width="1236" height="1600" alt="Page 41 of Mouthpiece, Fall 2026: The Life Cycles of a Dentist: Are You Preparing for What Comes Next? by Michael Njo, DDS" style="width:100%;height:auto;object-fit:contain;border-radius:1rem;" /></div>
+
+[Facebook](https://www.facebook.com/photo/?fbid=122161668717179596) · [Instagram](https://www.instagram.com/p/DhoDy31uNC5/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/)`,
+  },
+  {
     id: 84,
     title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",
     excerpt: "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
