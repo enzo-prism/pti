@@ -39,6 +39,51 @@ As we head into a new year, give your career an annual checkup. What comes next 
 [Facebook](https://www.facebook.com/photo/?fbid=122161668717179596) · [Instagram](https://www.instagram.com/p/DhoDy31uNC5/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/)`,
   },
   {
+    id: 86,
+    title: "PTI 2027 Seminar Series — December 30 Update",
+    excerpt:
+      "December 30, 2026 update: the $150 early-bird offer ended December 31. 2027 seminar dates in Anaheim, San Francisco, and Sacramento remain open.",
+    category: "Community Impact",
+    date: "2026-12-30",
+    readTime: "1 min read",
+    gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
+    slug: "pti-2027-seminar-series-dec-30",
+    author: "Michael Njo, DDS",
+    metaTitle: "PTI 2027 Seminar Series — December 30 Update",
+    featuredImage: "/lovable-uploads/drnjo-2026/sf-seminar-jul-2026-presenting.webp",
+    featuredImageAlt:
+      "Dr. Michael Njo presenting Mastering Your Dental Transition to dentists seated around a boardroom table.",
+    featuredImageFit: "contain",
+    featuredImageAspect: "portrait",
+    featuredImageWidth: 1200,
+    featuredImageHeight: 1600,
+    content: `This page archives my December 30, 2026 social post about the 2027 PTI Seminar Series, "Mastering Your Dental Transition." The $150 early-bird offer in that post ended December 31, 2026.
+
+The December 30, 2026 social graphic (the $150 offer shown on it ended December 31, 2026):
+
+<div style="margin:1.5rem 0;"><img src="/lovable-uploads/drnjo-2026/pti-2027-seminar-series-dec-30.webp" width="1080" height="1080" alt="December 30, 2026 PTI social graphic for a last-chance $150 reminder. The end-of-year offer ended December 31, 2026. Cities: Anaheim, San Francisco, and Sacramento." style="max-width:540px;width:100%;height:auto;object-fit:contain;border-radius:1rem;" /></div>
+
+The 2027 dates are still ahead, and registration remains open at the standard rate.
+
+Whether you're considering buying, expanding, bringing on a partner, or eventually selling, this one-day seminar gives you practical guidance to help you understand your options and make informed decisions about your practice and your future.
+
+You'll learn how to increase practice value, determine when to start planning, evaluate your transition options, protect your financial future, assess today's market, and build the right team.
+
+📅 Choose the location that works for you:
+- Anaheim — Friday, March 12, 2027
+- San Francisco — Friday, July 30, 2027
+- Sacramento — Friday, October 15, 2027
+
+🕗 8:00 AM–3:00 PM, with breakfast, catered lunch, and educational materials included, plus complimentary one-on-one consultations from 3:30–5:00 PM. Liz Armato, COO of Practice Transitions Institute, and I will be leading the day.
+
+[View seminar dates and registration](/events/practice-transition-seminar)
+
+📞 Call ${PHONE_NUMBER}
+✉️ Email ${SITE_CONTACT_EMAIL}
+
+[Facebook](https://www.facebook.com/photo/?fbid=122161558767179596) · [Instagram](https://www.instagram.com/p/DhlewGwNUj9/) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7544079229693444096/)`,
+  },
+  {
     id: 84,
     title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",
     excerpt: "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
@@ -141,23 +186,23 @@ Grateful to The Backstage Pass for the spotlight. You can learn more at backstag
   },
   {
     id: 80,
-    title: "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)",
-    excerpt: "Don't miss out on end-of-year savings! Join us for our 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" Offer ends December 31, 2026.",
+    title: "PTI 2027 Seminar Series — Mastering Your Dental Transition",
+    excerpt:
+      "On December 22, 2026, Dr. Njo announced the 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" The $150 early-bird offer ended December 31, 2026.",
     category: "Community Impact",
     date: "2026-12-22",
+    dateModified: "2027-01-01",
     readTime: "1 min read",
     gradient: "bg-gradient-to-br from-primary via-sky-600 to-emerald-500",
     slug: "pti-2027-seminar-series",
     author: "Michael Njo, DDS",
-    metaTitle: "PTI 2027 Seminar Series: End-of-Year Savings",
+    metaTitle: "PTI 2027 Seminar Series Announcement",
     featuredImage: "/lovable-uploads/drnjo-2026/pti-2027-seminar-series.webp",
-    featuredImageAlt: "PTI 2027 Seminar Series graphic for \"Mastering Your Dental Transition\": end-of-year savings, $247 (regular $397), offer ends Dec 31, 2026, with Anaheim Mar 12, San Francisco Jul 30, and Sacramento Oct 15, 2027, led by Michael A. Njo, DDS, and Liz Armato.",
+    featuredImageAlt: "December 22, 2026 PTI graphic for the 2027 Seminar Series, \"Mastering Your Dental Transition\": end-of-year savings of $247 (regular $397) that ended Dec 31, 2026, with Anaheim Mar 12, San Francisco Jul 30, and Sacramento Oct 15, 2027, led by Michael A. Njo, DDS, and Liz Armato.",
     featuredImageFit: "contain",
     featuredImageWidth: 1080,
     featuredImageHeight: 1080,
-    content: `Don't miss out on end-of-year savings! 🎉
-
-Join us for our 2027 PTI Seminar Series, "Mastering Your Dental Transition." Whether you're considering buying, expanding, bringing on a partner, or eventually selling, this one-day seminar gives you practical guidance to help you understand your options and make informed decisions about your practice and your future.
+    content: `On December 22, 2026, I announced our 2027 PTI Seminar Series, "Mastering Your Dental Transition." Whether you're considering buying, expanding, bringing on a partner, or eventually selling, this one-day seminar gives you practical guidance to help you understand your options and make informed decisions about your practice and your future.
 
 You'll learn how to increase practice value, determine when to start planning, evaluate your transition options, protect your financial future, assess today's market, and build the right team.
 
@@ -168,7 +213,9 @@ You'll learn how to increase practice value, determine when to start planning, e
 
 🕗 8:00 AM–3:00 PM, with breakfast, catered lunch, and educational materials included, plus complimentary one-on-one consultations from 3:30–5:00 PM. Liz Armato, COO of Practice Transitions Institute, and I will be leading the day.
 
-💰 End-of-year savings: $247 for the first participant ($150 off the regular $397), and $197 for each additional attendee. Offer ends December 31, 2026.
+The end-of-year savings of $247 for the first participant ($150 off the regular $397) ended December 31, 2026. Registration remains open at the standard rate, and additional attendees are $197 each.
+
+[See the December 30 update](/blog/pti-2027-seminar-series-dec-30)
 
 📞 Call ${PHONE_NUMBER}
 ✉️ Email ${SITE_CONTACT_EMAIL}
