@@ -74,6 +74,7 @@ beforeEach(() => {
   delete process.env.NEXT_PUBLIC_VERCEL_ENV;
   delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   delete process.env.NEXT_PUBLIC_HOTJAR_ID;
+  delete process.env.NEXT_PUBLIC_SITE_ENV;
   mockBrowser();
 });
 
@@ -128,6 +129,16 @@ describe("analytics gating", () => {
     process.env.NEXT_PUBLIC_VERCEL_ENV = "production";
     const productionAnalytics = await loadAnalytics();
     expect(productionAnalytics.shouldEnableAnalytics()).toBe(true);
+  });
+
+  it("disables analytics when NEXT_PUBLIC_SITE_ENV is dev even on a production Vercel deploy", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    process.env.NEXT_PUBLIC_VERCEL_ENV = "production";
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+
+    const analytics = await loadAnalytics();
+    expect(analytics.shouldEnableAnalytics()).toBe(false);
+    expect(analytics.isCanonicalProductionHost()).toBe(false);
   });
 
   it("disables analytics on non-canonical hosts", async () => {

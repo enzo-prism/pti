@@ -1,7 +1,7 @@
 "use client";
 
 import { addLeadAttribution } from "@/lib/leadAttribution";
-import { submitLeadForm } from "@/lib/formSubmission";
+import { liveLeadFormAction, submitLeadForm } from "@/lib/formSubmission";
 
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -28,6 +28,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { BookMeetingButton } from "@/components/BookMeetingButton";
+import { PreviewFormNotice } from "@/components/forms/PreviewFormNotice";
 import { cn } from "@/lib/utils";
 import { PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/lib/constants";
 import { SITE_CONTACT_EMAIL } from "@/lib/siteMetadata";
@@ -198,6 +199,7 @@ export const ContactForm = () => {
           A member of the PTI team will be in touch within one business day.
           Prefer to talk sooner? Book a time or give us a call.
         </p>
+        <PreviewFormNotice className="mx-auto mt-4 max-w-md text-left" />
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <BookMeetingButton
             location="contact_form_success"
@@ -241,11 +243,12 @@ export const ContactForm = () => {
           Tell us a little about your practice and what you&apos;re hoping to
           do. We&apos;ll follow up personally — no automated sales pitch.
         </p>
+        <PreviewFormNotice className="mt-4" />
       </div>
 
       <Form {...form}>
         <form
-          action={FORMSPREE_ENDPOINT}
+          action={liveLeadFormAction(FORMSPREE_ENDPOINT)}
           method="POST"
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}

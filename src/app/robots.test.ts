@@ -7,6 +7,7 @@ beforeEach(() => {
   process.env = { ...ORIGINAL_ENV };
   delete process.env.NEXT_PUBLIC_VERCEL_ENV;
   delete process.env.VERCEL_ENV;
+  delete process.env.NEXT_PUBLIC_SITE_ENV;
 });
 
 afterEach(() => {
@@ -41,6 +42,23 @@ describe("robots metadata", () => {
         },
       ],
     });
+  });
+
+  it("blocks the public preview site even when Vercel env is production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    process.env.NEXT_PUBLIC_VERCEL_ENV = "production";
+    process.env.NEXT_PUBLIC_SITE_ENV = "dev";
+
+    expect(robots()).toEqual({
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    });
+    expect(robots()).not.toHaveProperty("sitemap");
+    expect(robots()).not.toHaveProperty("host");
   });
 
   it("treats production environment values case-insensitively", () => {

@@ -24,4 +24,9 @@ describe("site metadata helpers", () => {
       "https://example.com/page"
     );
   });
+
+  it("keeps canonical URLs on the production host regardless of SITE_ENV", () => {
+    expect(CANONICAL_SITE_URL).toBe(FALLBACK_SITE_URL);
+    expect(CANONICAL_SITE_URL).not.toContain("dev.practicetransitionsinstitute.com");
+  });
 });
